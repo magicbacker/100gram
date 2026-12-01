@@ -97,6 +97,7 @@ jobs:
         run: |
           echo "apiId=$API_ID" >> local.properties
           echo "apiHash=$API_HASH" >> local.properties
+          { echo "mapsApiKey="; echo "sentryDsn="; echo "helperBotId=0"; echo "helperBotUsername="; } >> local.properties
           if [ -n "$KEYSTORE_JKS" ]; then
             echo "$KEYSTORE_JKS" | base64 --decode > "$GITHUB_WORKSPACE/keystore.jks"
             echo "storeFile=$GITHUB_WORKSPACE/keystore.jks" >> local.properties

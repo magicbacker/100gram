@@ -17,6 +17,7 @@ git submodule update --init --recursive --depth 1
   echo "sdk.dir=$SDK"
   echo "apiId=$API_ID"
   echo "apiHash=$API_HASH"
+  echo "mapsApiKey=${MAPS_API_KEY:-}"; echo "sentryDsn="; echo "helperBotId=0"; echo "helperBotUsername="
   [ -n "${STORE_FILE:-}" ] && echo "storeFile=$STORE_FILE" && echo "storePassword=$STORE_PASSWORD" && echo "keyAlias=$KEY_ALIAS" && echo "keyPassword=$KEY_PASSWORD"
 } > local.properties
 [ -f TMessagesProj_App/google-services.json ] || bash Tools/100gram/placeholder-google-services.sh > TMessagesProj_App/google-services.json
