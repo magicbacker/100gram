@@ -3,9 +3,9 @@
 #ifdef NDEBUG
 #define LOG_DISABLED
 #endif
-#define PACKAGE_NAME "tw.nekomimi.nekogram"_iobfs.c_str()
-#define CERT_HASH 0x693cc8c5
-#define CERT_SIZE 0x2d7
+#define PACKAGE_NAME "org.hundredgram.android"_iobfs.c_str() // 100gram
+#define CERT_HASH 0x610402ba // 100gram: CRC32 of the 100gram release certificate (SHA-256 83:47:CF:27:...:45:57:53)
+#define CERT_SIZE 0x515 // 100gram
 
 #ifdef __cplusplus
 extern "C" {

@@ -143,3 +143,12 @@ git remote add upstream https://github.com/Nekogram/Nekogram.git
 git fetch upstream && git merge upstream/main   # конфликты только в строках с // 100gram
 grep -rn "// 100gram" TMessagesProj/src/main/java | wc -l   # контроль числа врезок
 ```
+
+## Signature check (colorado)
+
+Nekogram's native library (`TMessagesProj/jni/colorado`) verifies the APK on start-up and kills the
+process (`SIGKILL`, no Java stack trace) unless the APK path contains the package name and the v2
+signing certificate matches `CERT_SIZE`/`CERT_HASH` in `colorado.h`. 100gram sets these to
+`org.hundredgram.android` and the 100gram release certificate (SHA-256 `83:47:CF:27:…:45:57:53`).
+If you sign with another key, recompute both values (size and CRC32 of the DER certificate from
+the APK Signature Scheme v2 block) or the app will close immediately after launch.
