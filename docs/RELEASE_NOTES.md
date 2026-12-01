@@ -1,10 +1,16 @@
-## 🥃 100gram v1.0.0
+## 🥃 100gram v1.0.1
 
-Первый релиз **100gram** — Android-клиента Telegram на базе [Nekogram](https://github.com/Nekogram/Nekogram) (Nekogram 13.2.2 / Telegram 7303).
+**100gram** — Android-клиент Telegram на базе [Nekogram](https://github.com/Nekogram/Nekogram) (Nekogram 13.2.2 / Telegram 7303).
 
 **Автор: Tool Exe** · лицензия GPL v2 · основано на Nekogram и Telegram for Android ([NOTICE](https://github.com/magicbacker/100gram/blob/main/NOTICE.md)).
 
-### ✨ Что нового
+### 🔧 Изменения в 1.0.1
+- **Исправлен вылет при запуске** (нативная проверка подписи Nekogram ожидала чужой пакет и ключ).
+- **Push-уведомления через Firebase (FCM)**: сообщения приходят, даже когда приложение закрыто.
+  Совет: отключите для 100gram оптимизацию батареи — тогда уведомления приходят без задержек.
+- Обновление ставится поверх 1.0.0, данные сохраняются.
+
+### ✨ Возможности
 - **Ребрендинг**: приложение `org.hundredgram.android`, отдельный раздел **100gram Preferences** в настройках.
 - **👻 Ghost Mode**: не отправлять «печатает…», отметки о прочтении и статус «в сети», скрытый просмотр историй.
 - **🛡 Anti-Recall**: удалённые собеседником сообщения сохраняются локально (зашифрованы AES-GCM через Android Keystore).
@@ -38,7 +44,7 @@ APK собираются автоматически (GitHub Actions) и прик
 ```
 Проверка: `apksigner verify --print-certs <файл>.apk`
 
-> 100gram устанавливается рядом с Telegram и Nekogram (отдельный пакет). Push-уведомления через FCM требуют собственного `google-services.json`; без него сообщения приходят, пока приложение активно.
+> 100gram устанавливается рядом с Telegram и Nekogram (отдельный пакет).
 
 ### 📚 Документация
 - [README](https://github.com/magicbacker/100gram/blob/main/README.md) — сборка и настройка

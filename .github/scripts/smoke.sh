@@ -20,4 +20,5 @@ RT=$(ls $ANDROID_HOME/cmdline-tools/*/bin/retrace 2>/dev/null | head -1)
 if [ -f smoke/mapping.txt ] && [ -n "$RT" ]; then
   echo "=== RETRACED CRASH"; "$RT" smoke/mapping.txt smoke/crash.txt > smoke/crash-retraced.txt 2>&1; head -150 smoke/crash-retraced.txt
 fi
+echo "=== FIREBASE"; grep -E "FirebaseApp|Firebase-Installations|FirebaseMessaging|FCM|API key not valid" smoke/logcat.txt | head -20
 exit 0
