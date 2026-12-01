@@ -86,7 +86,7 @@ android {
         universalApk true
 
         reset()
-        include "armeabi-v7a", "arm64-v8a"
+        include(*(["armeabi-v7a", "arm64-v8a"] + (rootProject.hasProperty("hgX86") ? ["x86_64"] : []))) // 100gram
     }
     namespace 'org.telegram.messenger.regular'
 
