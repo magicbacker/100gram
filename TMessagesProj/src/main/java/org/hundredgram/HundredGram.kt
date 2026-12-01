@@ -1,0 +1,95 @@
+package org.hundredgram
+
+import android.app.Activity
+import android.app.Application
+import android.content.Context
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.view.WindowManager
+import org.hundredgram.db.HundredGramDatabase
+import org.hundredgram.features.applock.AppLock
+import org.hundredgram.features.icebox.Icebox
+import java.lang.ref.WeakReference
+
+/**
+ * 100gram entry point. Everything 100gram-specific lives under org.hundredgram.*;
+ * upstream (Nekogram / Telegram) sources only call [HundredGramHooks].
+ *
+ * Author: Tool Exe. Licensed under GPLv3 (inherits Nekogram / Telegram-Android licensing).
+ */
+object HundredGram {
+    const val APP_NAME = "100gram"
+    const val AUTHOR = "Tool Exe"
+    const val REPO_URL = "https://github.com/magicbacker/100gram"
+
+    @Volatile
+    private var appContext: Context? = null
+    private var currentActivity: WeakReference<Activity>? = null
+    private var startedActivities = 0
+
+    val mainHandler: Handler by lazy { Handler(Looper.getMainLooper()) }
+
+    val context: Context
+        get() = appContext ?: error("HundredGram.init() was not called")
+
+    val isInitialized: Boolean
+        get() = appContext != null
+
+    val topActivity: Activity?
+        get() = currentActivity?.get()?.takeUnless { it.isFinishing }
+
+    @Synchronized
+    fun init(context: Context) {
+        if (appContext != null) return
+        val app = context.applicationContext ?: context
+        appContext = app
+        HundredGramConfig.init(app)
+        HundredGramDatabase.get(app)
+        Icebox.load()
+        AppLock.onProcessStart()
+        (app as? Application)?.registerActivityLifecycleCallbacks(Lifecycle)
+    }
+
+    fun runOnUi(block: () -> Unit) {
+        if (Looper.myLooper() == Looper.getMainLooper()) block() else mainHandler.post(block)
+    }
+
+    fun applyWindowPolicy(activity: Activity) {
+        val secure = HundredGramConfig.streamerMode || HundredGramConfig.secureScreen || AppLock.isEnabled
+        if (secure) {
+            activity.window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        } else {
+            activity.window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        }
+    }
+
+    private object Lifecycle : Application.ActivityLifecycleCallbacks {
+        override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {
+            applyWindowPolicy(activity)
+        }
+
+        override fun onActivityStarted(activity: Activity) {
+            startedActivities++
+        }
+
+        override fun onActivityResumed(activity: Activity) {
+            currentActivity = WeakReference(activity)
+            applyWindowPolicy(activity)
+            AppLock.onActivityResumed(activity)
+        }
+
+        override fun onActivityPaused(activity: Activity) = Unit
+
+        override fun onActivityStopped(activity: Activity) {
+            startedActivities = maxOf(0, startedActivities - 1)
+            if (startedActivities == 0) AppLock.onBackground()
+        }
+
+        override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) = Unit
+
+        override fun onActivityDestroyed(activity: Activity) {
+            if (currentActivity?.get() === activity) currentActivity = null
+        }
+    }
+}

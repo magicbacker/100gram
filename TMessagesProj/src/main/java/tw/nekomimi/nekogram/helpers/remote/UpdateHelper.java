@@ -138,8 +138,7 @@ public class UpdateHelper extends BaseRemoteHelper {
     }
 
     public void checkNewVersionAvailable(Delegate delegate) {
-        load(delegate);
-        ConfigHelper.getInstance().load();
+        delegate.onTLResponse(null, null); // 100gram: updates ship via GitHub Releases, Nekogram channel disabled
     }
 
     public static class Update {

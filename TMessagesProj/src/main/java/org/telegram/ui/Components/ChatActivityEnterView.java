@@ -6088,6 +6088,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                 if (ignorePrevTextChange) {
                     return;
                 }
+                if (org.hundredgram.HundredGramHooks.onComposerTextChanged(editable)) return; // 100gram
                 if (prevText != null) {
                     ignorePrevTextChange = true;
                     editable.replace(0, editable.length(), prevText);

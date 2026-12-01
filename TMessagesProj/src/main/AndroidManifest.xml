@@ -378,7 +378,7 @@
             <intent-filter>
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
-                <data android:mimeType="vnd.android.cursor.item/vnd.tw.nekomimi.nekogram.android.profile"/>
+                <data android:mimeType="vnd.android.cursor.item/vnd.org.hundredgram.android.profile"/>
             </intent-filter>
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW"/>
@@ -434,8 +434,8 @@
             <intent-filter>
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
-                <data android:mimeType="vnd.android.cursor.item/vnd.tw.nekomimi.nekogram.android.call"/>
-                <data android:mimeType="vnd.android.cursor.item/vnd.tw.nekomimi.nekogram.android.call.video"/>
+                <data android:mimeType="vnd.android.cursor.item/vnd.org.hundredgram.android.call"/>
+                <data android:mimeType="vnd.android.cursor.item/vnd.org.hundredgram.android.call.video"/>
             </intent-filter>
         </activity-alias>
         <activity
@@ -897,6 +897,18 @@
         <!-- https://issuetracker.google.com/issues/476788722 -->
         <uses-library android:name="org.apache.http.legacy" android:required="false" />
 
+        <!-- 100gram -->
+        <activity
+            android:name="org.hundredgram.ui.HundredGramSettingsActivity"
+            android:exported="false"
+            android:label="100gram Preferences"
+            android:configChanges="orientation|screenSize|keyboardHidden" />
+        <activity
+            android:name="org.hundredgram.features.applock.LockActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.Material.NoActionBar" />
     </application>
 
 </manifest>

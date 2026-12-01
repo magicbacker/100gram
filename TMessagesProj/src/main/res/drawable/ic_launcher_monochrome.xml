@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 100gram launcher icon: monochrome (Material You themed icons, Android 13+). Author: Tool Exe. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M37,30 L71,30 L66,76 L42,76 Z"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M41.8,76 L66.2,76 L65.6,82 Q65.4,83 64.4,83 L43.6,83 Q42.6,83 42.4,82 Z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M37,30 Q54,33.4 71,30 Q54,26.6 37,30 Z"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M39.39,52 L68.61,52 L67.30,64 L40.70,64 Z"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M44.3,55.9 L46,54.5 L46,61.5 M48.3,58 A2.2,3.5 0 1,1 52.7,58 A2.2,3.5 0 1,1 48.3,58 Z M54.1,58 A2.2,3.5 0 1,1 58.5,58 A2.2,3.5 0 1,1 54.1,58 Z M60,58.8 A2,2 0 1,1 64,58.8 A2,2 0 1,1 60,58.8 Z M64,56.6 L64,61.8 Q64,63.4 62.1,63.4 Q60.9,63.4 60.3,62.7"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

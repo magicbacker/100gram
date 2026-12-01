@@ -1669,6 +1669,7 @@ public class DialogsAdapter extends RecyclerListView.SelectionAdapter implements
                 array = new ArrayList<>();
             }
         }
+        array = org.hundredgram.HundredGramHooks.filterDialogs(array, currentAccount, d -> d.id); // 100gram
 
         dialogsCount = array.size();
         isEmpty = false;
