@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# 100gram smoke test: install, launch, capture crash. Author: Tool Exe.
+set -x
+PKG=org.hundredgram.android
+mkdir -p smoke
+adb install -r -g apk/*.apk 2>&1 | tee smoke/install.txt
+adb logcat -c
+adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1
+sleep 40
+adb shell pidof $PKG > smoke/pid.txt || echo "NOT RUNNING" > smoke/pid.txt
+adb logcat -d -v threadtime > smoke/logcat.txt
+adb logcat -d -b crash > smoke/crash.txt
+adb shell screencap -p /sdcard/s.png && adb pull /sdcard/s.png smoke/screen.png
+echo "=== pid: $(cat smoke/pid.txt)"
+echo "=== CRASH BUFFER"; cat smoke/crash.txt | head -150
+echo "=== FATAL in logcat"; grep -n -A 60 "FATAL EXCEPTION" smoke/logcat.txt | head -200
+echo "=== AndroidRuntime/100gram"; grep -E "AndroidRuntime|hundredgram|100gram" smoke/logcat.txt | head -80
+exit 0
