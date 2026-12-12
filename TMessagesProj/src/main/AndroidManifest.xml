@@ -899,15 +899,11 @@
 
         <!-- 100gram -->
         <activity
-            android:name="org.hundredgram.ui.HundredGramSettingsActivity"
-            android:exported="false"
-            android:label="100gram Preferences"
-            android:configChanges="orientation|screenSize|keyboardHidden" />
-        <activity
             android:name="org.hundredgram.features.applock.LockActivity"
             android:exported="false"
             android:launchMode="singleTop"
             android:excludeFromRecents="true"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode"
             android:theme="@android:style/Theme.Material.NoActionBar" />
     </application>
 

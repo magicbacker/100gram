@@ -1,9 +1,11 @@
 package org.hundredgram.features.soberlock
 
-import android.widget.Toast
 import org.hundredgram.HundredGram
 import org.hundredgram.HundredGramConfig
+import org.hundredgram.TelegramBridge
 import org.hundredgram.db.HundredGramDatabase
+import org.hundredgram.ui.SoberQuizAlert
+import org.telegram.messenger.R
 import java.util.Calendar
 
 /**
@@ -41,15 +43,24 @@ object SoberLock {
             isWithin(nowMinute(cal), HundredGramConfig.soberStartMinute, HundredGramConfig.soberEndMinute)
     }
 
+    /** Global switch state (manual or inside the schedule window), regardless of chat targeting. */
+    fun isActiveNow(now: Long = System.currentTimeMillis()): Boolean {
+        if (now < HundredGramConfig.soberUnlockedUntil) return false
+        if (HundredGramConfig.soberManual) return true
+        val cal = Calendar.getInstance().apply { timeInMillis = now }
+        return HundredGramConfig.soberScheduleEnabled &&
+            isWithin(nowMinute(cal), HundredGramConfig.soberStartMinute, HundredGramConfig.soberEndMinute)
+    }
+
     fun blockOutgoing(dialogId: Long): Boolean {
         if (!isActiveFor(dialogId)) return false
-        notifyBlocked("Трезвый режим: отправка в этот чат заблокирована")
+        notifyBlocked(TelegramBridge.string(R.string.HgSoberBlockedSend))
         return true
     }
 
     fun blockCall(userId: Long): Boolean {
         if (!HundredGramConfig.soberBlockCalls || !isActiveFor(userId)) return false
-        notifyBlocked("Трезвый режим: звонки заблокированы")
+        notifyBlocked(TelegramBridge.string(R.string.HgSoberBlockedCall))
         return true
     }
 
@@ -59,12 +70,7 @@ object SoberLock {
 
     private fun notifyBlocked(text: String) {
         HundredGram.runOnUi {
-            val activity = HundredGram.topActivity
-            if (activity != null) {
-                SoberQuizDialog.show(activity, text)
-            } else {
-                Toast.makeText(HundredGram.context, text, Toast.LENGTH_SHORT).show()
-            }
+            if (!SoberQuizAlert.showBlocked(text)) TelegramBridge.showBulletin(text, error = true)
         }
     }
 }

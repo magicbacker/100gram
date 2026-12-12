@@ -29,19 +29,40 @@ object Duress {
         HundredGramConfig.duressActive && hidden.contains(key(account, dialogId))
 
     fun toggleSecret(account: Int, dialogId: Long): Boolean {
+        val nowHidden = !isMarked(account, dialogId)
+        setSecret(account, dialogId, nowHidden)
+        return nowHidden
+    }
+
+    fun isMarked(account: Int, dialogId: Long): Boolean {
         ensureLoaded()
-        val db = HundredGramDatabase.instanceOrNull ?: return false
+        return hidden.contains(key(account, dialogId))
+    }
+
+    fun setSecret(account: Int, dialogId: Long, secret: Boolean) {
+        ensureLoaded()
+        val db = HundredGramDatabase.instanceOrNull ?: return
         val k = key(account, dialogId)
-        return if (hidden.remove(k)) {
-            db.duressHidden.remove(account, dialogId); false
+        if (secret) {
+            if (hidden.add(k)) db.duressHidden.add(account, dialogId)
         } else {
-            hidden.add(k); db.duressHidden.add(account, dialogId); true
+            if (hidden.remove(k)) db.duressHidden.remove(account, dialogId)
         }
+        if (HundredGramConfig.duressActive) TelegramBridge.reloadDialogs(account)
+    }
+
+    /** Dialog ids marked "secret" for [account], for the settings screen. */
+    fun markedDialogs(account: Int): List<Long> {
+        ensureLoaded()
+        val prefix = "$account:"
+        return hidden.filter { it.startsWith(prefix) }.mapNotNull { it.substring(prefix.length).toLongOrNull() }
     }
 
     fun setActive(active: Boolean) {
         if (HundredGramConfig.duressActive == active) return
         HundredGramConfig.duressActive = active
-        for (account in 0 until 16) TelegramBridge.reloadDialogs(account)
+        // was `0 until 16`: Telegram has only UserConfig.MAX_ACCOUNT_COUNT (8) NotificationCenter
+        // slots, so unlocking with/after the duress PIN crashed with ArrayIndexOutOfBounds.
+        TelegramBridge.reloadAllDialogs()
     }
 }

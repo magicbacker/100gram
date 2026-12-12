@@ -1,8 +1,6 @@
 package org.hundredgram
 
-import android.app.Activity
 import android.content.Context
-import android.content.Intent
 import android.text.Editable
 import org.hundredgram.features.LocalCommands
 import org.hundredgram.features.duress.Duress
@@ -10,7 +8,6 @@ import org.hundredgram.features.ghost.GhostMode
 import org.hundredgram.features.icebox.Icebox
 import org.hundredgram.features.soberlock.SoberLock
 import org.hundredgram.features.toast.ToastEngine
-import org.hundredgram.ui.HundredGramSettingsActivity
 
 /**
  * The ONLY surface upstream Java code talks to. Every method is a single-line call site
@@ -25,12 +22,6 @@ object HundredGramHooks {
     /** ApplicationLoader.onCreate() */
     @JvmStatic
     fun init(context: Context) = safe(Unit) { HundredGram.init(context) }
-
-    /** NekoSettingsActivity row click */
-    @JvmStatic
-    fun openSettings(activity: Activity?) = safe(Unit) {
-        activity?.startActivity(Intent(activity, HundredGramSettingsActivity::class.java))
-    }
 
     /** MessagesController.sendTyping() */
     @JvmStatic

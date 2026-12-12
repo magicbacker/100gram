@@ -46,6 +46,7 @@ object AppLock {
         val real = HundredGramConfig.pinHash
         val realSalt = HundredGramConfig.pinSalt
         if (real != null && realSalt != null && constantEq(hash(pin, realSalt), real)) {
+            if (HundredGramConfig.pinLength == 0) HundredGramConfig.pinLength = pin.length
             locked = false
             Duress.setActive(false)
             return Result.OK
@@ -53,11 +54,25 @@ object AppLock {
         val duress = HundredGramConfig.duressHash
         val duressSalt = HundredGramConfig.duressSalt
         if (duress != null && duressSalt != null && constantEq(hash(pin, duressSalt), duress)) {
+            if (HundredGramConfig.duressLength == 0) HundredGramConfig.duressLength = pin.length
             locked = false
             Duress.setActive(true)
             return Result.DURESS
         }
         return Result.WRONG
+    }
+
+    /** Side-effect-free checks used by the settings screen to keep the two PINs distinct. */
+    fun isRealPin(pin: String): Boolean {
+        val real = HundredGramConfig.pinHash ?: return false
+        val salt = HundredGramConfig.pinSalt ?: return false
+        return constantEq(hash(pin, salt), real)
+    }
+
+    fun isDuressPin(pin: String): Boolean {
+        val duress = HundredGramConfig.duressHash ?: return false
+        val salt = HundredGramConfig.duressSalt ?: return false
+        return constantEq(hash(pin, salt), duress)
     }
 
     /** Biometric success never reveals hidden chats if duress mode is already active. */
@@ -69,22 +84,26 @@ object AppLock {
         val salt = newSalt()
         HundredGramConfig.pinSalt = salt
         HundredGramConfig.pinHash = hash(pin, salt)
+        HundredGramConfig.pinLength = pin.length
     }
 
     fun setDuressPin(pin: String?) {
         if (pin.isNullOrEmpty()) {
             HundredGramConfig.duressHash = null
             HundredGramConfig.duressSalt = null
+            HundredGramConfig.duressLength = 0
             return
         }
         val salt = newSalt()
         HundredGramConfig.duressSalt = salt
         HundredGramConfig.duressHash = hash(pin, salt)
+        HundredGramConfig.duressLength = pin.length
     }
 
     fun clear() {
         HundredGramConfig.pinHash = null
         HundredGramConfig.pinSalt = null
+        HundredGramConfig.pinLength = 0
         HundredGramConfig.appLockEnabled = false
         locked = false
     }

@@ -148,7 +148,7 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
 
         items.add(UItem.asCustomShadow(topView, 200 - 12));
 
-        items.add(UItem.asButton(hundredGramRow, R.drawable.msg_settings, "100gram Preferences")); // 100gram
+        items.add(UItem.asButton(hundredGramRow, R.drawable.settings_100gram, LocaleController.getString(R.string.HgPreferences))); // 100gram
         items.add(UItem.asButton(generalRow, R.drawable.msg_media, LocaleController.getString(R.string.General)).slug("general"));
         items.add(UItem.asButton(appearanceRow, R.drawable.msg_theme, LocaleController.getString(R.string.ChangeChannelNameColor2)).slug("appearance"));
         items.add(UItem.asButton(chatRow, R.drawable.msg_discussion, LocaleController.getString(R.string.Chat)).slug("chat"));
@@ -189,7 +189,7 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
         }
         var id = item.id;
         if (id == hundredGramRow) {
-            org.hundredgram.HundredGramHooks.openSettings(getParentActivity()); // 100gram
+            presentFragment(new org.hundredgram.ui.HundredGramSettingsActivity()); // 100gram
         } else if (id == chatRow) {
             presentFragment(new NekoChatSettingsActivity());
         } else if (id == generalRow) {

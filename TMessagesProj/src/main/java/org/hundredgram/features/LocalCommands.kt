@@ -1,11 +1,13 @@
 package org.hundredgram.features
 
-import android.widget.Toast
-import org.hundredgram.HundredGram
+import org.hundredgram.HundredGramConfig
+import org.hundredgram.TelegramBridge
 import org.hundredgram.features.duress.Duress
 import org.hundredgram.features.ghost.GhostMode
 import org.hundredgram.features.icebox.Icebox
-import org.hundredgram.HundredGramConfig
+import org.telegram.messenger.R
+import java.text.DateFormat
+import java.util.Date
 
 /**
  * Local "..commands" typed into any chat. They are intercepted before sending and never
@@ -26,19 +28,25 @@ object LocalCommands {
             "ice", "лёд", "лед" -> {
                 val duration = parts.getOrNull(1)?.let { Icebox.parseDuration(it) } ?: 3_600_000L
                 Icebox.freeze(account, dialogId, duration)
-                "❄️ Чат заморожен до автоматического возврата"
+                val until = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT)
+                    .format(Date(System.currentTimeMillis() + duration))
+                TelegramBridge.format(R.string.HgCmdIce, until)
             }
             "sober", "трезв" -> {
                 val set = HundredGramConfig.soberDialogs.toMutableSet()
                 val added = if (dialogId in set) { set.remove(dialogId); false } else { set.add(dialogId); true }
                 HundredGramConfig.soberDialogs = set
-                if (added) "🥃 Чат добавлен в Трезвый режим" else "Чат убран из Трезвого режима"
+                TelegramBridge.string(if (added) R.string.HgCmdSoberOn else R.string.HgCmdSoberOff)
             }
-            "ghost", "призрак" -> if (GhostMode.toggleWhitelist(dialogId)) "👻 Чат в белом списке Ghost Mode" else "Чат убран из белого списка"
-            "secret", "секрет" -> if (Duress.toggleSecret(account, dialogId)) "🔒 Чат будет скрыт при ложном PIN" else "Чат больше не скрывается"
+            "ghost", "призрак" -> TelegramBridge.string(
+                if (GhostMode.toggleWhitelist(dialogId)) R.string.HgCmdGhostOn else R.string.HgCmdGhostOff
+            )
+            "secret", "секрет" -> TelegramBridge.string(
+                if (Duress.toggleSecret(account, dialogId)) R.string.HgCmdSecretOn else R.string.HgCmdSecretOff
+            )
             else -> return false
         }
-        HundredGram.runOnUi { Toast.makeText(HundredGram.context, reply, Toast.LENGTH_SHORT).show() }
+        TelegramBridge.showBulletin(reply)
         return true
     }
 }

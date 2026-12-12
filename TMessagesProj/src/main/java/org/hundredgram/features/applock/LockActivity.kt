@@ -1,92 +1,250 @@
 package org.hundredgram.features.applock
 
+import android.animation.ObjectAnimator
 import android.app.Activity
-import android.graphics.Color
+import android.graphics.Canvas
+import android.graphics.Paint
 import android.hardware.biometrics.BiometricPrompt
 import android.os.Build
 import android.os.Bundle
 import android.os.CancellationSignal
-import android.text.InputType
 import android.util.TypedValue
 import android.view.Gravity
+import android.view.HapticFeedbackConstants
+import android.view.View
 import android.view.WindowManager
-import android.widget.Button
-import android.widget.EditText
+import android.widget.FrameLayout
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import org.hundredgram.HundredGramConfig
+import org.telegram.messenger.AndroidUtilities
+import org.telegram.messenger.LocaleController
+import org.telegram.messenger.R
+import org.telegram.ui.ActionBar.Theme
+import java.util.concurrent.Executors
 
-/** Full-screen lock. Black Label palette; Back sends the task to background. */
+/**
+ * Full-screen 100gram lock, laid out like Telegram's own passcode screen: app icon, title,
+ * PIN dots, round keypad with a fingerprint key. Colours come from the current Telegram theme.
+ * Back sends the task to the background.
+ */
 class LockActivity : Activity() {
 
-    private lateinit var input: EditText
-    private lateinit var status: TextView
+    private val pin = StringBuilder()
+    private lateinit var title: TextView
+    private lateinit var dots: DotsView
+    private val verifier = Executors.newSingleThreadExecutor { r -> Thread(r, "100gram-lock") }
+    @Volatile
+    private var attempt = 0
+    private var finished = false
+
+    private val textColor by lazy { Theme.getColor(Theme.key_windowBackgroundWhiteBlackText) }
+    private val grayColor by lazy { Theme.getColor(Theme.key_windowBackgroundWhiteGrayText) }
+    private val accentColor by lazy { Theme.getColor(Theme.key_featuredStickers_addButton) }
+    private val redColor by lazy { Theme.getColor(Theme.key_text_RedRegular) }
+    private val bgColor by lazy { Theme.getColor(Theme.key_windowBackgroundWhite) }
+
+    private val biometricAvailable: Boolean
+        get() = HundredGramConfig.appLockBiometric && Build.VERSION.SDK_INT >= 28
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
-        val pad = dp(28)
+        window.statusBarColor = bgColor
+        window.navigationBarColor = bgColor
+        if (Build.VERSION.SDK_INT >= 23 && !Theme.isCurrentThemeDark()) {
+            @Suppress("DEPRECATION")
+            window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or
+                (if (Build.VERSION.SDK_INT >= 26) View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR else 0)
+        }
+
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            gravity = Gravity.CENTER
-            setBackgroundColor(Color.BLACK)
-            setPadding(pad, pad, pad, pad)
+            gravity = Gravity.CENTER_HORIZONTAL
+            setBackgroundColor(bgColor)
         }
-        root.addView(TextView(this).apply {
-            text = "100g"
-            setTextColor(Color.parseColor("#DDEFFF"))
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 44f)
+
+        root.addView(View(this), LinearLayout.LayoutParams(1, 0, 1f))
+
+        root.addView(ImageView(this).apply {
+            setImageResource(R.mipmap.ic_launcher)
+        }, LinearLayout.LayoutParams(dp(76), dp(76)))
+
+        title = TextView(this).apply {
+            text = LocaleController.getString(R.string.HgLockEnterPin)
+            setTextColor(textColor)
+            setTextSize(TypedValue.COMPLEX_UNIT_DIP, 18f)
+            typeface = AndroidUtilities.bold()
             gravity = Gravity.CENTER
+        }
+        root.addView(title, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
+            topMargin = dp(20)
         })
-        status = TextView(this).apply {
-            text = "Введите PIN"
-            setTextColor(Color.parseColor("#9FB4C7"))
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
-            gravity = Gravity.CENTER
-            setPadding(0, dp(12), 0, dp(12))
-        }
-        root.addView(status)
-        input = EditText(this).apply {
-            inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_VARIATION_PASSWORD
-            setTextColor(Color.WHITE)
-            gravity = Gravity.CENTER
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 24f)
-        }
-        root.addView(input, LinearLayout.LayoutParams(dp(220), LinearLayout.LayoutParams.WRAP_CONTENT))
-        root.addView(Button(this).apply {
-            text = "Открыть"
-            setOnClickListener { submit() }
+
+        dots = DotsView()
+        root.addView(dots, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(24)).apply {
+            topMargin = dp(22)
         })
-        if (HundredGramConfig.appLockBiometric && Build.VERSION.SDK_INT >= 28) {
-            root.addView(Button(this).apply {
-                text = "Биометрия"
-                setOnClickListener { biometric() }
-            })
-        }
+
+        root.addView(View(this), LinearLayout.LayoutParams(1, 0, 0.6f))
+        root.addView(createKeypad(), LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
+            bottomMargin = dp(36)
+        })
         setContentView(root)
     }
 
     override fun onPostCreate(savedInstanceState: Bundle?) {
         super.onPostCreate(savedInstanceState)
-        if (HundredGramConfig.appLockBiometric && Build.VERSION.SDK_INT >= 28) biometric()
+        if (biometricAvailable) biometric()
     }
 
-    private fun submit() {
-        when (AppLock.verify(input.text.toString())) {
-            AppLock.Result.OK, AppLock.Result.DURESS -> finishUnlocked()
-            AppLock.Result.WRONG -> {
-                status.text = "Неверный PIN"
-                input.setText("")
+    override fun onDestroy() {
+        super.onDestroy()
+        verifier.shutdownNow()
+    }
+
+    // ---- keypad -------------------------------------------------------------------------------
+
+    private fun createKeypad(): View {
+        val grid = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        val letters = arrayOf("", "ABC", "DEF", "GHI", "JKL", "MNO", "PQRS", "TUV", "WXYZ")
+        for (row in 0 until 4) {
+            val line = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+            for (col in 0 until 3) {
+                val key: View = when {
+                    row < 3 -> digitKey(row * 3 + col + 1, letters[row * 3 + col])
+                    col == 1 -> digitKey(0, "+")
+                    col == 0 -> if (biometricAvailable) iconKey(R.drawable.fingerprint) { biometric() } else View(this)
+                    else -> iconKey(R.drawable.filled_clear) { backspace() }.also {
+                        it.setOnLongClickListener { pin.setLength(0); dots.setCount(0, true); true }
+                    }
+                }
+                line.addView(key, LinearLayout.LayoutParams(dp(KEY), dp(KEY)).apply {
+                    leftMargin = dp(GAP_H); rightMargin = dp(GAP_H); topMargin = dp(GAP_V); bottomMargin = dp(GAP_V)
+                })
+            }
+            grid.addView(line)
+        }
+        return grid
+    }
+
+    private fun keyBackground() = Theme.createSimpleSelectorCircleDrawable(
+        dp(KEY), Theme.multAlpha(textColor, 0.06f), Theme.multAlpha(textColor, 0.16f)
+    )
+
+    private fun digitKey(digit: Int, sub: String): View {
+        val box = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER
+            background = keyBackground()
+            isClickable = true
+            contentDescription = digit.toString()
+            setOnClickListener {
+                it.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
+                type(digit)
+            }
+        }
+        box.addView(TextView(this).apply {
+            text = digit.toString()
+            setTextColor(textColor)
+            setTextSize(TypedValue.COMPLEX_UNIT_DIP, 30f)
+            gravity = Gravity.CENTER
+        })
+        box.addView(TextView(this).apply {
+            text = sub
+            setTextColor(grayColor)
+            setTextSize(TypedValue.COMPLEX_UNIT_DIP, 10f)
+            letterSpacing = 0.12f
+            gravity = Gravity.CENTER
+        })
+        return box
+    }
+
+    private fun iconKey(icon: Int, onClick: () -> Unit): View = FrameLayout(this).apply {
+        background = keyBackground()
+        isClickable = true
+        setOnClickListener {
+            it.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
+            onClick()
+        }
+        addView(ImageView(this@LockActivity).apply {
+            setImageResource(icon)
+            setColorFilter(textColor)
+            scaleType = ImageView.ScaleType.CENTER_INSIDE
+        }, FrameLayout.LayoutParams(dp(28), dp(28), Gravity.CENTER))
+    }
+
+    // ---- input & verification -----------------------------------------------------------------
+
+    private fun type(digit: Int) {
+        if (finished || pin.length >= MAX_LEN) return
+        pin.append(digit)
+        dots.setCount(pin.length, true)
+        resetTitle()
+        maybeVerify()
+    }
+
+    private fun backspace() {
+        if (finished || pin.isEmpty()) return
+        pin.setLength(pin.length - 1)
+        dots.setCount(pin.length, true)
+        resetTitle()
+    }
+
+    /**
+     * Confirms automatically once the entered length matches the real or duress PIN. PINs set
+     * before the length was stored are checked at every length from 4 digits on.
+     */
+    private fun maybeVerify() {
+        val len = pin.length
+        if (len < 4) return
+        val realLen = HundredGramConfig.pinLength
+        val duressLen = if (HundredGramConfig.duressHash != null) HundredGramConfig.duressLength else -1
+        val lengthsKnown = realLen > 0 && duressLen != 0
+        if (lengthsKnown && len != realLen && len != duressLen) {
+            if (len >= maxOf(realLen, duressLen)) wrong()
+            return
+        }
+        val candidate = pin.toString()
+        val myAttempt = ++attempt
+        verifier.execute {
+            val result = AppLock.verify(candidate)
+            runOnUiThread {
+                if (finished) return@runOnUiThread
+                // a correct PIN always unlocks, even if more digits were typed meanwhile
+                if (result == AppLock.Result.OK || result == AppLock.Result.DURESS) {
+                    finishUnlocked()
+                } else if (myAttempt == attempt) {
+                    if (lengthsKnown && len >= maxOf(realLen, duressLen)) wrong()
+                    else if (!lengthsKnown && len >= MAX_LEN) wrong()
+                }
             }
         }
     }
 
+    private fun wrong() {
+        attempt++
+        title.text = LocaleController.getString(R.string.HgLockWrongPin)
+        title.setTextColor(redColor)
+        dots.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+        ObjectAnimator.ofFloat(dots, View.TRANSLATION_X, 0f, -dp(10).toFloat(), dp(10).toFloat(), -dp(7).toFloat(), dp(7).toFloat(), -dp(3).toFloat(), 0f)
+            .setDuration(380).start()
+        pin.setLength(0)
+        dots.setCount(0, true)
+    }
+
+    private fun resetTitle() {
+        title.text = LocaleController.getString(R.string.HgLockEnterPin)
+        title.setTextColor(textColor)
+    }
+
     private fun biometric() {
-        if (Build.VERSION.SDK_INT < 28) return
+        if (Build.VERSION.SDK_INT < 28 || finished) return
         try {
             BiometricPrompt.Builder(this)
-                .setTitle("100gram")
-                .setNegativeButton("PIN", mainExecutor) { _, _ -> }
+                .setTitle(LocaleController.getString(R.string.HgLockBiometricTitle))
+                .setNegativeButton(LocaleController.getString(R.string.Cancel), mainExecutor) { _, _ -> }
                 .build()
                 .authenticate(CancellationSignal(), mainExecutor, object : BiometricPrompt.AuthenticationCallback() {
                     override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult?) {
@@ -95,13 +253,15 @@ class LockActivity : Activity() {
                     }
                 })
         } catch (t: Throwable) {
-            status.text = "Биометрия недоступна"
+            title.text = LocaleController.getString(R.string.HgLockBiometricUnavailable)
         }
     }
 
     private fun finishUnlocked() {
+        if (finished) return
+        finished = true
         finish()
-        overridePendingTransition(0, 0)
+        overridePendingTransition(0, android.R.anim.fade_out)
     }
 
     @Deprecated("Deprecated in Java")
@@ -109,6 +269,41 @@ class LockActivity : Activity() {
         moveTaskToBack(true)
     }
 
-    private fun dp(v: Int) =
-        TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v.toFloat(), resources.displayMetrics).toInt()
+    private fun dp(v: Int) = AndroidUtilities.dp(v.toFloat())
+
+    /** Telegram-like PIN dots: filled for typed digits, a few hollow ones as a hint. */
+    private inner class DotsView : View(this@LockActivity) {
+        private val fill = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = accentColor }
+        private val stroke = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE
+            strokeWidth = AndroidUtilities.dp(1.5f).toFloat()
+            color = grayColor
+        }
+        private var count = 0
+
+        fun setCount(value: Int, animate: Boolean) {
+            count = value
+            invalidate()
+        }
+
+        override fun onDraw(canvas: Canvas) {
+            val hint = HundredGramConfig.pinLength.takeIf { it in 4..MAX_LEN } ?: 4
+            val total = maxOf(count, hint)
+            val r = dp(6).toFloat()
+            val step = dp(22).toFloat()
+            var x = width / 2f - (total - 1) * step / 2f
+            val y = height / 2f
+            for (i in 0 until total) {
+                if (i < count) canvas.drawCircle(x, y, r, fill) else canvas.drawCircle(x, y, r - stroke.strokeWidth / 2, stroke)
+                x += step
+            }
+        }
+    }
+
+    private companion object {
+        const val KEY = 76
+        const val GAP_H = 14
+        const val GAP_V = 8
+        const val MAX_LEN = 12
+    }
 }

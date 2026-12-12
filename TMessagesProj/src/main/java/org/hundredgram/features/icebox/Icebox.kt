@@ -57,6 +57,12 @@ object Icebox {
         TelegramBridge.reloadDialogs(account)
     }
 
+    /** Turning the filter on/off must redraw every account's chat list. */
+    fun setEnabled(enabled: Boolean) {
+        HundredGramConfig.iceboxEnabled = enabled
+        TelegramBridge.reloadAllDialogs()
+    }
+
     fun entries(): List<IceboxEntry> = HundredGramDatabase.instanceOrNull?.icebox?.all() ?: emptyList()
 
     private fun scheduleReturn(account: Int, dialogId: Long, at: Long) {

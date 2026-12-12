@@ -40,6 +40,9 @@ object HundredGramConfig {
     var pinSalt by StringPref("pin_salt")
     var duressHash by StringPref("duress_hash")
     var duressSalt by StringPref("duress_salt")
+    /** Digit counts let the lock keypad confirm automatically (0 = unknown, set before 1.0.2). */
+    var pinLength by IntPref("pin_length", 0)
+    var duressLength by IntPref("duress_length", 0)
     /** true while the app was unlocked with the duress PIN; cleared by the real PIN. */
     var duressActive by BoolPref("duress_active", false)
 

@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 100gram strings. Author: Tool Exe. -->
+<resources>
+    <string name="HgSettings">100gram</string>
+    <string name="HgSettingsInfo">Ghost Mode, app lock, sober mode</string>
+    <string name="HgPreferences">100gram Preferences</string>
+    <string name="HgVersion">%1$s · by %2$s</string>
+
+    <string name="HgOn">On</string>
+    <string name="HgOff">Off</string>
+    <string name="HgSoon">Coming soon</string>
+    <string name="HgSaved">Saved</string>
+    <string name="HgAddChat">Add chat</string>
+    <string name="HgRemoveChat">Remove from list</string>
+    <string name="HgChatsCount">Chats: %1$d</string>
+    <string name="HgNoChats">No chats yet</string>
+    <string name="HgUnknownChat">Chat %1$d</string>
+
+    <!-- Ghost Mode -->
+    <string name="HgGhost">Ghost Mode</string>
+    <string name="HgGhostAbout">Telegram will not see that you are online, typing, reading messages or viewing stories. Your own app still marks chats as read.</string>
+    <string name="HgGhostEnable">Enable Ghost Mode</string>
+    <string name="HgGhostWhat">What to hide</string>
+    <string name="HgGhostHideOnline">Hide online status</string>
+    <string name="HgGhostHideTyping">Hide «typing…»</string>
+    <string name="HgGhostHideRead">Do not send read receipts</string>
+    <string name="HgGhostHideStories">View stories invisibly</string>
+    <string name="HgGhostReadOnReply">Mark as read when I reply</string>
+    <string name="HgGhostReadOnReplyInfo">The chat is marked as read for the other side as soon as you send a message there</string>
+    <string name="HgGhostWhitelist">Exceptions</string>
+    <string name="HgGhostWhitelistAbout">Ghost Mode does not apply to these chats. You can also type **..ghost** in any chat.</string>
+    <string name="HgAntiRecall">Save deleted messages</string>
+    <string name="HgEditHistory">Keep edit history</string>
+
+    <!-- Protection -->
+    <string name="HgProtection">Protection</string>
+    <string name="HgAppLock">App lock</string>
+    <string name="HgAppLockOn">PIN code is required to open 100gram</string>
+    <string name="HgAppLockNoPin">Set a PIN code first</string>
+    <string name="HgPinChange">Change PIN code</string>
+    <string name="HgPinSet">Set PIN code</string>
+    <string name="HgPinNew">New PIN code</string>
+    <string name="HgPinRepeat">Repeat PIN code</string>
+    <string name="HgPinMismatch">PIN codes do not match</string>
+    <string name="HgPinTooShort">At least 4 digits</string>
+    <string name="HgPinSaved">PIN code saved</string>
+    <string name="HgBiometric">Unlock with fingerprint</string>
+    <string name="HgLockTimeout">Auto-lock</string>
+    <string name="HgLockTimeoutImmediately">Immediately</string>
+    <string name="HgLockTimeoutMinutes">In %1$d min</string>
+    <string name="HgDuress">Duress PIN</string>
+    <string name="HgDuressSet">Set</string>
+    <string name="HgDuressNotSet">Not set</string>
+    <string name="HgDuressRemove">Remove duress PIN</string>
+    <string name="HgDuressAbout">A second PIN code. When it is entered, 100gram opens as usual but hides the chats below. Add a chat here or type **..secret** in it.</string>
+    <string name="HgDuressChats">Hidden with duress PIN</string>
+    <string name="HgScreen">Screen</string>
+    <string name="HgStreamer">Streamer mode</string>
+    <string name="HgStreamerInfo">Blocks screenshots and hides 100gram content in recent apps</string>
+    <string name="HgSecureScreen">Block screenshots</string>
+
+    <!-- Lock screen -->
+    <string name="HgLockEnterPin">Enter your PIN code</string>
+    <string name="HgLockWrongPin">Wrong PIN code</string>
+    <string name="HgLockBiometricTitle">Unlock 100gram</string>
+    <string name="HgLockBiometricUnavailable">Fingerprint is not available</string>
+
+    <!-- Sober mode -->
+    <string name="HgSober">Sober Mode</string>
+    <string name="HgSoberAbout">Blocks sending messages and calls to the selected chats. It can be turned off early only after solving three tasks.</string>
+    <string name="HgSoberManual">Turn on now</string>
+    <string name="HgSoberSchedule">By schedule</string>
+    <string name="HgSoberFrom">From</string>
+    <string name="HgSoberTo">To</string>
+    <string name="HgSoberBlockCalls">Block calls</string>
+    <string name="HgSoberActiveNow">Sober Mode is active now</string>
+    <string name="HgSoberUnlockedUntil">Unlocked until %1$s</string>
+    <string name="HgSoberUnlockEarly">Unlock for 30 minutes</string>
+    <string name="HgSoberChats">Chats</string>
+    <string name="HgSoberChatsAll">If the list is empty, Sober Mode applies to all chats. You can also type **..sober** in any chat.</string>
+    <string name="HgSoberBlockedSend">Sober Mode: sending to this chat is blocked</string>
+    <string name="HgSoberBlockedCall">Sober Mode: calls are blocked</string>
+    <string name="HgSoberEarlyHint">You can unlock early for 30 minutes after a short check.</string>
+    <string name="HgSoberTakeTest">Take the check</string>
+    <string name="HgSoberNotNow">Not now</string>
+    <string name="HgSoberQuiz">Short check</string>
+    <string name="HgSoberCheck">Check</string>
+    <string name="HgSoberUnlocked">Unlocked for 30 minutes</string>
+    <string name="HgSoberWrong">Wrong answer. Try again later</string>
+    <string name="HgQuizArithmetic">%1$d × %2$d − %3$d = ?</string>
+    <string name="HgQuizSequence">Continue: %1$s, …</string>
+    <string name="HgQuizTyping">Type exactly: %1$s</string>
+
+    <!-- Snippets -->
+    <string name="HgSnippets">Snippets</string>
+    <string name="HgSnippetsAbout">Type a command and a space in the message field, and it will be replaced with the text. Placeholders: {date}, {time}.</string>
+    <string name="HgSnippetsEnable">Replace in message field</string>
+    <string name="HgSnippetAdd">Add snippet</string>
+    <string name="HgSnippetNew">New snippet</string>
+    <string name="HgSnippetEdit">Edit snippet</string>
+    <string name="HgSnippetCommand">Command, e.g. /hi</string>
+    <string name="HgSnippetText">Text</string>
+    <string name="HgSnippetInvalid">The command must not contain spaces and the text must not be empty</string>
+
+    <!-- Icebox -->
+    <string name="HgIcebox">Icebox</string>
+    <string name="HgIceboxEnable">Hide frozen chats</string>
+    <string name="HgIceboxAbout">A local shelf for chats: a frozen chat disappears from the list and returns automatically. Nothing is sent to Telegram.</string>
+    <string name="HgIceboxFrozen">Frozen chats</string>
+    <string name="HgIceboxEmpty">Empty. Add a chat or type **..ice 2h** in any chat (s/m/h/d).</string>
+    <string name="HgIceboxReturns">Returns %1$s</string>
+    <string name="HgIceboxUnfreeze">Return now</string>
+    <string name="HgIceboxFreezeFor">Freeze for</string>
+    <string name="HgIceboxHour">1 hour</string>
+    <string name="HgIcebox8Hours">8 hours</string>
+    <string name="HgIceboxDay">1 day</string>
+    <string name="HgIceboxWeek">1 week</string>
+    <string name="HgIceboxFrozenToast">Chat frozen</string>
+
+    <!-- Quick shot -->
+    <string name="HgQuickShot">Quick Shot</string>
+    <string name="HgQuickShotTimer">Auto-delete timer</string>
+    <string name="HgSeconds">%1$d s</string>
+
+    <!-- Appearance -->
+    <string name="HgAppIcon">App icon</string>
+    <string name="HgIconClassic">100g Classic</string>
+    <string name="HgIconFrost">Crystal Frost</string>
+    <string name="HgIconBlack">Black Label</string>
+    <string name="HgIconSilver">Silver Shot</string>
+    <string name="HgIconChanged">The icon will change in a few seconds</string>
+    <string name="HgThemes">Themes Crystal Frost and Black Label</string>
+    <string name="HgThemesInfo">.attheme files on the release page</string>
+
+    <!-- About -->
+    <string name="HgAbout">About</string>
+    <string name="HgLocalCommands">Local commands</string>
+    <string name="HgLocalCommandsAbout">Typed in any chat and never sent:\n**..ice 2h** — freeze the chat\n**..sober** — Sober Mode for the chat\n**..ghost** — Ghost Mode exception\n**..secret** — hide with duress PIN</string>
+    <string name="HgSourceCode">Source code</string>
+    <string name="HgReleases">Releases</string>
+
+    <!-- Local command replies -->
+    <string name="HgCmdIce">Chat frozen until %1$s</string>
+    <string name="HgCmdSoberOn">Chat added to Sober Mode</string>
+    <string name="HgCmdSoberOff">Chat removed from Sober Mode</string>
+    <string name="HgCmdGhostOn">Chat added to Ghost Mode exceptions</string>
+    <string name="HgCmdGhostOff">Chat removed from Ghost Mode exceptions</string>
+    <string name="HgCmdSecretOn">Chat will be hidden with duress PIN</string>
+    <string name="HgCmdSecretOff">Chat will no longer be hidden</string>
+</resources>

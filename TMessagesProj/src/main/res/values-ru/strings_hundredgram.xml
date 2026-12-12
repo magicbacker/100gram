@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 100gram strings. Author: Tool Exe. -->
+<resources>
+    <string name="HgSettings">100gram</string>
+    <string name="HgSettingsInfo">Ghost Mode, блокировка, трезвый режим</string>
+    <string name="HgPreferences">Настройки 100gram</string>
+    <string name="HgVersion">%1$s · автор %2$s</string>
+
+    <string name="HgOn">Вкл.</string>
+    <string name="HgOff">Выкл.</string>
+    <string name="HgSoon">Скоро</string>
+    <string name="HgSaved">Сохранено</string>
+    <string name="HgAddChat">Добавить чат</string>
+    <string name="HgRemoveChat">Убрать из списка</string>
+    <string name="HgChatsCount">Чатов: %1$d</string>
+    <string name="HgNoChats">Пока нет чатов</string>
+    <string name="HgUnknownChat">Чат %1$d</string>
+
+    <!-- Ghost Mode -->
+    <string name="HgGhost">Ghost Mode</string>
+    <string name="HgGhostAbout">Telegram не узнает, что вы в сети, печатаете, читаете сообщения или смотрите истории. У вас чаты по-прежнему отмечаются прочитанными.</string>
+    <string name="HgGhostEnable">Включить Ghost Mode</string>
+    <string name="HgGhostWhat">Что скрывать</string>
+    <string name="HgGhostHideOnline">Скрывать «в сети»</string>
+    <string name="HgGhostHideTyping">Скрывать «печатает…»</string>
+    <string name="HgGhostHideRead">Не отправлять прочтение</string>
+    <string name="HgGhostHideStories">Невидимый просмотр историй</string>
+    <string name="HgGhostReadOnReply">Прочитать при ответе</string>
+    <string name="HgGhostReadOnReplyInfo">Собеседник увидит прочтение, как только вы отправите сообщение в этот чат</string>
+    <string name="HgGhostWhitelist">Исключения</string>
+    <string name="HgGhostWhitelistAbout">На эти чаты Ghost Mode не действует. Также можно написать **..ghost** в любом чате.</string>
+    <string name="HgAntiRecall">Сохранять удалённые сообщения</string>
+    <string name="HgEditHistory">Хранить историю правок</string>
+
+    <!-- Protection -->
+    <string name="HgProtection">Защита</string>
+    <string name="HgAppLock">Блокировка приложения</string>
+    <string name="HgAppLockOn">Для входа в 100gram нужен PIN-код</string>
+    <string name="HgAppLockNoPin">Сначала задайте PIN-код</string>
+    <string name="HgPinChange">Сменить PIN-код</string>
+    <string name="HgPinSet">Задать PIN-код</string>
+    <string name="HgPinNew">Новый PIN-код</string>
+    <string name="HgPinRepeat">Повторите PIN-код</string>
+    <string name="HgPinMismatch">PIN-коды не совпадают</string>
+    <string name="HgPinTooShort">Минимум 4 цифры</string>
+    <string name="HgPinSaved">PIN-код сохранён</string>
+    <string name="HgBiometric">Разблокировка отпечатком</string>
+    <string name="HgLockTimeout">Автоблокировка</string>
+    <string name="HgLockTimeoutImmediately">Сразу</string>
+    <string name="HgLockTimeoutMinutes">Через %1$d мин</string>
+    <string name="HgDuress">Ложный PIN-код</string>
+    <string name="HgDuressSet">Задан</string>
+    <string name="HgDuressNotSet">Не задан</string>
+    <string name="HgDuressRemove">Удалить ложный PIN-код</string>
+    <string name="HgDuressAbout">Второй PIN-код. Если ввести его, 100gram откроется как обычно, но чаты из списка ниже будут скрыты. Добавьте чат здесь или напишите в нём **..secret**.</string>
+    <string name="HgDuressChats">Скрываются при ложном PIN</string>
+    <string name="HgScreen">Экран</string>
+    <string name="HgStreamer">Режим стримера</string>
+    <string name="HgStreamerInfo">Запрещает скриншоты и прячет содержимое 100gram в «Недавних»</string>
+    <string name="HgSecureScreen">Запрет скриншотов</string>
+
+    <!-- Lock screen -->
+    <string name="HgLockEnterPin">Введите PIN-код</string>
+    <string name="HgLockWrongPin">Неверный PIN-код</string>
+    <string name="HgLockBiometricTitle">Разблокировать 100gram</string>
+    <string name="HgLockBiometricUnavailable">Отпечаток недоступен</string>
+
+    <!-- Sober mode -->
+    <string name="HgSober">Трезвый режим</string>
+    <string name="HgSoberAbout">Блокирует отправку сообщений и звонки в выбранные чаты. Выключить досрочно можно только решив три задачи.</string>
+    <string name="HgSoberManual">Включить сейчас</string>
+    <string name="HgSoberSchedule">По расписанию</string>
+    <string name="HgSoberFrom">С</string>
+    <string name="HgSoberTo">До</string>
+    <string name="HgSoberBlockCalls">Блокировать звонки</string>
+    <string name="HgSoberActiveNow">Трезвый режим сейчас активен</string>
+    <string name="HgSoberUnlockedUntil">Разблокировано до %1$s</string>
+    <string name="HgSoberUnlockEarly">Разблокировать на 30 минут</string>
+    <string name="HgSoberChats">Чаты</string>
+    <string name="HgSoberChatsAll">Если список пуст, режим действует на все чаты. Также можно написать **..sober** в любом чате.</string>
+    <string name="HgSoberBlockedSend">Трезвый режим: отправка в этот чат заблокирована</string>
+    <string name="HgSoberBlockedCall">Трезвый режим: звонки заблокированы</string>
+    <string name="HgSoberEarlyHint">Разблокировать досрочно на 30 минут можно после короткой проверки.</string>
+    <string name="HgSoberTakeTest">Пройти проверку</string>
+    <string name="HgSoberNotNow">Не сейчас</string>
+    <string name="HgSoberQuiz">Короткая проверка</string>
+    <string name="HgSoberCheck">Проверить</string>
+    <string name="HgSoberUnlocked">Разблокировано на 30 минут</string>
+    <string name="HgSoberWrong">Неверно. Попробуйте позже</string>
+    <string name="HgQuizArithmetic">%1$d × %2$d − %3$d = ?</string>
+    <string name="HgQuizSequence">Продолжите ряд: %1$s, …</string>
+    <string name="HgQuizTyping">Введите точно: %1$s</string>
+
+    <!-- Snippets -->
+    <string name="HgSnippets">Тост (сниппеты)</string>
+    <string name="HgSnippetsAbout">Напишите команду и пробел в поле ввода — она заменится текстом. Подстановки: {date}, {time}.</string>
+    <string name="HgSnippetsEnable">Автозамена в поле ввода</string>
+    <string name="HgSnippetAdd">Добавить сниппет</string>
+    <string name="HgSnippetNew">Новый сниппет</string>
+    <string name="HgSnippetEdit">Сниппет</string>
+    <string name="HgSnippetCommand">Команда, например /ш</string>
+    <string name="HgSnippetText">Текст</string>
+    <string name="HgSnippetInvalid">Команда без пробелов, текст не может быть пустым</string>
+
+    <!-- Icebox -->
+    <string name="HgIcebox">Заморозка</string>
+    <string name="HgIceboxEnable">Скрывать замороженные чаты</string>
+    <string name="HgIceboxAbout">Локальная полка для чатов: замороженный чат пропадает из списка и сам возвращается по таймеру. На сервер ничего не отправляется.</string>
+    <string name="HgIceboxFrozen">Замороженные чаты</string>
+    <string name="HgIceboxEmpty">Пусто. Добавьте чат или напишите **..ice 2h** в любом чате (s/m/h/d).</string>
+    <string name="HgIceboxReturns">Вернётся %1$s</string>
+    <string name="HgIceboxUnfreeze">Вернуть сейчас</string>
+    <string name="HgIceboxFreezeFor">Заморозить на</string>
+    <string name="HgIceboxHour">1 час</string>
+    <string name="HgIcebox8Hours">8 часов</string>
+    <string name="HgIceboxDay">1 день</string>
+    <string name="HgIceboxWeek">1 неделю</string>
+    <string name="HgIceboxFrozenToast">Чат заморожен</string>
+
+    <!-- Quick shot -->
+    <string name="HgQuickShot">Шот</string>
+    <string name="HgQuickShotTimer">Таймер автоудаления</string>
+    <string name="HgSeconds">%1$d с</string>
+
+    <!-- Appearance -->
+    <string name="HgAppIcon">Иконка приложения</string>
+    <string name="HgIconClassic">100g Classic</string>
+    <string name="HgIconFrost">Crystal Frost</string>
+    <string name="HgIconBlack">Black Label</string>
+    <string name="HgIconSilver">Silver Shot</string>
+    <string name="HgIconChanged">Иконка сменится через несколько секунд</string>
+    <string name="HgThemes">Темы Crystal Frost и Black Label</string>
+    <string name="HgThemesInfo">Файлы .attheme на странице релиза</string>
+
+    <!-- About -->
+    <string name="HgAbout">О приложении</string>
+    <string name="HgLocalCommands">Локальные команды</string>
+    <string name="HgLocalCommandsAbout">Вводятся в любом чате и никуда не отправляются:\n**..ice 2h** — заморозить чат\n**..sober** — трезвый режим для чата\n**..ghost** — исключение Ghost Mode\n**..secret** — скрывать при ложном PIN</string>
+    <string name="HgSourceCode">Исходный код</string>
+    <string name="HgReleases">Релизы</string>
+
+    <!-- Local command replies -->
+    <string name="HgCmdIce">Чат заморожен до %1$s</string>
+    <string name="HgCmdSoberOn">Чат добавлен в трезвый режим</string>
+    <string name="HgCmdSoberOff">Чат убран из трезвого режима</string>
+    <string name="HgCmdGhostOn">Чат добавлен в исключения Ghost Mode</string>
+    <string name="HgCmdGhostOff">Чат убран из исключений Ghost Mode</string>
+    <string name="HgCmdSecretOn">Чат будет скрыт при ложном PIN</string>
+    <string name="HgCmdSecretOff">Чат больше не скрывается</string>
+</resources>
