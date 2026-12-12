@@ -56,20 +56,28 @@ org.hundredgram
 ├── HundredGram.kt            init, lifecycle (FLAG_SECURE, app lock), top activity
 ├── HundredGramConfig.kt      SharedPreferences "hundredgram_config" (отдельно от NekoConfig)
 ├── HundredGramHooks.kt       ЕДИНСТВЕННЫЙ API для апстрима: @JvmStatic, никогда не бросает, fail-open
-├── TelegramBridge.kt         единственный Kotlin-файл, импортирующий org.telegram.* (буфер для merge)
+├── TelegramBridge.kt         единственный Kotlin-«движок», импортирующий org.telegram.* (буфер для merge)
 ├── db/                       HundredGramDatabase (SQLiteOpenHelper), DAO, CryptoBox (AES-GCM, Keystore)
 ├── features/
 │   ├── ghost/GhostMode.kt
 │   ├── antirecall/AntiRecall.kt
 │   ├── applock/AppLock.kt, LockActivity.kt
 │   ├── duress/Duress.kt
-│   ├── soberlock/SoberLock.kt, SoberQuiz.kt, SoberQuizDialog.kt
+│   ├── soberlock/SoberLock.kt, SoberQuiz.kt
 │   ├── quickshot/QuickShot.kt
 │   ├── toast/ToastEngine.kt
 │   ├── icebox/Icebox.kt
 │   └── LocalCommands.kt      ..ice / ..sober / ..ghost / ..secret
-└── ui/HundredGramSettingsActivity.kt, IconSwitcher.kt
+└── ui/                       Java, нативный UI Telegram:
+    ├── HundredGramSettingsActivity.java  BaseNekoSettingsActivity, страницы MAIN/GHOST/PROTECTION/SOBER/SNIPPETS/ICEBOX
+    ├── HgAlerts.java                     диалоги PIN / сниппетов (AlertDialog + EditTextBoldCursor)
+    ├── SoberQuizAlert.java               «Трезвый режим»: блокировка + проверка
+    └── IconSwitcher.kt                   делегат к LauncherIconController
 ```
+
+UI пишется на Java поверх компонентов Telegram (`UniversalRecyclerView`, `UItem`, `TextCheckCell`,
+`BulletinFactory`, `DialogsActivity` как выбор чата), чтобы экраны выглядели и вели себя как остальные
+настройки и следовали текущей теме. Строки — `res/values*/strings_hundredgram.xml` (ключи `Hg*`).
 
 ### Карта хуков (всё помечено `// 100gram`)
 
@@ -84,7 +92,9 @@ org.hundredgram
 | `VoIPHelper` | `startCall(User, …, confirmed)` | `if (user != null && HundredGramHooks.shouldBlockCall(user.id)) return;` |
 | `ChatActivityEnterView` | `TextWatcher.afterTextChanged` | `if (HundredGramHooks.onComposerTextChanged(editable)) return;` |
 | `DialogsAdapter` | сборка списка диалогов | `array = HundredGramHooks.filterDialogs(array, currentAccount, d -> d.id);` |
-| `NekoSettingsActivity` | список + `onItemClick` | строка «100gram Preferences» → `HundredGramHooks.openSettings(...)` |
+| `SettingsActivity` | список + `onClick` | пункт «100gram» (id 51) → `presentSettingFragment(new HundredGramSettingsActivity())` |
+| `NekoSettingsActivity` | список + `onItemClick` | строка «Настройки 100gram» → `presentFragment(new HundredGramSettingsActivity())` |
+| `LauncherIconController` | `enum LauncherIcon`, `setIcon` | только 4 рюмки 100gram; старые Telegram-алиасы отключаются |
 
 Запланированные хуки (Спринты 2–3): `MessagesController.processUpdates` (`TL_updateDeleteMessages`,
 `TL_updateDeleteChannelMessages`, `TL_updateEditMessage`) → `AntiRecall`; `ChatMessageCell` → бейдж «удалено/изменено»;
@@ -124,7 +134,9 @@ org.hundredgram
 | Black Label | `org.telegram.messenger.PremiumIcon` | `icon_3_launcher` |
 | Silver Shot | `org.telegram.messenger.TurboIcon` | `icon_5_launcher` |
 
-Переключение — `IconSwitcher.apply()` (`PackageManager.setComponentEnabledSetting`, сначала включаем цель).
+Переключение — нативный `AppIconsSelectorCell` (Оформление → Иконка, и экран 100gram) →
+`LauncherIconController.setIcon()`: сначала включается цель, затем отключаются остальные, включая
+Telegram-алиасы `NoxIcon … MaterialIcon`, которые остались в манифесте апстрима. `IconSwitcher.apply(id)` — тонкий делегат.
 
 ---
 
