@@ -31,6 +31,14 @@
     <string name="HgGhostWhitelistAbout">Ghost Mode does not apply to these chats. You can also type **..ghost** in any chat.</string>
     <string name="HgAntiRecall">Save deleted messages</string>
     <string name="HgEditHistory">Keep edit history</string>
+    <string name="HgAntiRecallInfo">Messages deleted by others stay in the chat marked “deleted”</string>
+    <string name="HgEditHistoryInfo">Earlier versions of edited messages are kept</string>
+    <string name="HgAntiRecallAbout">Stored only on this device, encrypted. Messages you delete yourself on this device are removed as usual. Long-press a message to see its edit history.</string>
+    <string name="HgEditHistoryTitle">Edit history</string>
+    <string name="HgEditHistoryVersion">Version %1$d · until %2$s</string>
+    <string name="HgEditHistoryCurrent">Now</string>
+    <string name="HgEditHistoryEmpty">(no text)</string>
+    <string name="HgRecalledMark">deleted</string>
 
     <!-- Protection -->
     <string name="HgProtection">Protection</string>
@@ -149,4 +157,15 @@
     <string name="HgCmdGhostOff">Chat removed from Ghost Mode exceptions</string>
     <string name="HgCmdSecretOn">Chat will be hidden with duress PIN</string>
     <string name="HgCmdSecretOff">Chat will no longer be hidden</string>
+    <string name="HgUpdates">Updates</string>
+    <string name="HgUpdateCheck">Check for updates</string>
+    <string name="HgUpdateChecking">Checking…</string>
+    <string name="HgUpdateAuto">Check automatically</string>
+    <string name="HgUpdateAvailable">Update available</string>
+    <string name="HgUpdateVersions">100gram %1$s → %2$s</string>
+    <string name="HgUpdateDownload">Download</string>
+    <string name="HgUpdateLater">Later</string>
+    <string name="HgUpdateSkip">Skip this version</string>
+    <string name="HgUpdateLatest">You have the latest version</string>
+    <string name="HgUpdateFailed">Could not check for updates</string>
 </resources>

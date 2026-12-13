@@ -1,6 +1,6 @@
 # 100gram — архитектура, карта хуков, БД и roadmap
 
-Автор: **Tool Exe**. База: форк `https://github.com/Nekogram/Nekogram` (снимок `9c42485`, Nekogram 13.2.2 / TG 7303).
+Автор: **Tool Exe**. База: форк `https://github.com/Nekogram/Nekogram` (слит с апстримом `059479b`, Nekogram 13.4.6 / TG 7421).
 
 ---
 
@@ -92,6 +92,10 @@ UI пишется на Java поверх компонентов Telegram (`Unive
 | `NotificationsController` | `getNotifyOverride`, `processNewMessages`, `processLoadedUnreadMessages`, `getTotalAllUnreadCount` | `HundredGramHooks.shouldMuteDialog(account, dialogId)` — скрытые (Duress) и замороженные чаты не уведомляют и не входят в бейдж |
 | `SendMessagesHelper` | `sendMessage(SendMessageParams)` | `if (HundredGramHooks.shouldBlockSend(currentAccount, p.peer, p.message)) return;` |
 | `SendMessagesHelper` | `sendMessage(ArrayList<MessageObject>, peer, …)` (пересылка) | `if (HundredGramHooks.shouldBlockForward(peer)) return 0;` |
+| `MessagesController` | `processUpdateArray`: перед применением удалений | `deletedMessages = HundredGramHooks.interceptDeletedMessages(currentAccount, deletedMessages);` (Anti-Recall) |
+| `MessagesController` | `processUpdateArray`: `TL_updateEditMessage`/`TL_updateEditChannelMessage` | `HundredGramHooks.onMessageEdited(...)` — старый текст читается из БД Telegram до записи нового |
+| `ChatMessageCell` | `measureTime` | `HundredGramHooks.recalledMark(...)` — «удалено» перед временем |
+| `ChatActivity` | меню сообщения + `processSelectedOption` | `OPTION_HG_EDIT_HISTORY` → `EditHistoryAlert.show(...)` |
 | `ChatActivityEnterView` | `sendMessageInternal` → `send` до очистки поля | `if (HundredGramHooks.shouldBlockComposerSend(dialog_id, text)) return;` — текст не теряется |
 | `VoIPHelper` | `startCall(User, …, confirmed)` | `if (user != null && HundredGramHooks.shouldBlockCall(user.id)) return;` |
 | `ChatActivityEnterView` | `TextWatcher.afterTextChanged` | `if (HundredGramHooks.onComposerTextChanged(editable)) return;` |
@@ -149,7 +153,7 @@ Telegram-алиасы `NoxIcon … MaterialIcon`, которые осталис�
 | Спринт | Содержание | Статус |
 |---|---|---|
 | **1. Чистая сборка** | форк, ребрендинг, accountType, ARM-only, CI + релиз APK, иконки, отключение апдейтера/аналитики Nekogram | ✅ в v1.0.0 |
-| **2. Приватность и защита** | Ghost Mode (онлайн/typing/read/stories, whitelist, read-on-reply) ✅; App Lock + биометрия ✅; Duress PIN (скрытие чатов) ✅; Streamer/FLAG_SECURE ✅; Anti-Recall: движок+БД ✅, хуки `processUpdates` + бейдж в `ChatMessageCell` ⏳; маскировка номера/имён в Streamer Mode ⏳ | частично |
+| **2. Приватность и защита** | Ghost Mode (онлайн/typing/read/stories, whitelist, read-on-reply) ✅; App Lock + биометрия ✅; Duress PIN (скрытие чатов) ✅; Streamer/FLAG_SECURE ✅; Anti-Recall: хук `processUpdateArray` + пометка в `ChatMessageCell` + история правок ✅; маскировка номера/имён в Streamer Mode ⏳ | частично |
 | **3. Уникальные фичи** | Трезвый режим (расписание, звонки, квиз) ✅; Тост ✅; Заморозка + авто-возврат ✅; Шот: движок ✅, long-press на «Отправить» ⏳; контекстные меню вместо `..команд` ⏳ | частично |
 | **4. UI и релиз** | темы как встроенные (`Theme.java`) вместо `.attheme` ⏳; Material You / шрифты (из Nekogram) ⏳; прокси на аккаунт ⏳; хуки-скрипты (exteraGram-style plugin API поверх `HundredGramHooks`) ⏳; Decoy-профиль (отдельный аккаунт) ⏳; F-Droid-совместимая сборка без GMS (Forkgram) ⏳ | план |
 

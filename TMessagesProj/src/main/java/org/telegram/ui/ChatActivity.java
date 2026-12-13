@@ -1313,6 +1313,7 @@ public class ChatActivity extends BaseFragment implements
     public final static int OPTION_COPY_PHOTO = 86;
     public final static int OPTION_SAVE_TO_GALLERY_STICKER = 87;
     public final static int OPTION_DETAILS = 89;
+    public final static int OPTION_HG_EDIT_HISTORY = 1100; // 100gram
     public final static int OPTION_PRPR = 91;
     public final static int OPTION_CLEAR_FILE = 92;
     public final static int OPTION_SAVE_MESSAGE = 93;
@@ -36528,6 +36529,9 @@ public class ChatActivity extends BaseFragment implements
             } case OPTION_DETAILS: {
                 presentFragment(new MessageDetailsActivity(selectedObject));
                 break;
+            } case OPTION_HG_EDIT_HISTORY: { // 100gram
+                org.hundredgram.ui.EditHistoryAlert.show(this, selectedObject);
+                break;
             } case OPTION_PRPR: {
                 if (checkSlowMode(chatActivityEnterView.getSendButton())) {
                     return;
@@ -48449,6 +48453,11 @@ public class ChatActivity extends BaseFragment implements
                 options.add(OPTION_DETAILS);
                 icons.add(R.drawable.msg_info);
             }
+            if (org.hundredgram.HundredGramHooks.hasEditHistory(currentAccount, selectedObject.getDialogId(), selectedObject.getId())) { // 100gram
+                items.add(LocaleController.getString(R.string.HgEditHistoryTitle));
+                options.add(OPTION_HG_EDIT_HISTORY);
+                icons.add(R.drawable.msg_edit);
+            }
         } else if (type == 20) {
             items.add(LocaleController.getString(R.string.Retry));
             options.add(OPTION_RETRY);
@@ -48906,6 +48915,11 @@ public class ChatActivity extends BaseFragment implements
                     items.add(LocaleController.getString(R.string.MessageDetails));
                     options.add(OPTION_DETAILS);
                     icons.add(R.drawable.msg_info);
+                }
+                if (org.hundredgram.HundredGramHooks.hasEditHistory(currentAccount, selectedObject.getDialogId(), selectedObject.getId())) { // 100gram
+                    items.add(LocaleController.getString(R.string.HgEditHistoryTitle));
+                    options.add(OPTION_HG_EDIT_HISTORY);
+                    icons.add(R.drawable.msg_edit);
                 }
             } else {
                 if ((allowChatActions || isEphemeralFromBot) && (primaryMessage == null || !primaryMessage.isWelcomeMessage()) && !isInsideContainer && chatMode != MODE_WELCOME_MESSAGES) {

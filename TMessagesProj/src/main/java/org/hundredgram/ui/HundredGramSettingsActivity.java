@@ -88,6 +88,9 @@ public class HundredGramSettingsActivity extends BaseNekoSettingsActivity {
     private final int commandsRow = rowId++;
     private final int sourceRow = rowId++;
     private final int releasesRow = rowId++;
+    private final int updateCheckRow = rowId++;
+    private final int updateAutoRow = rowId++;
+    private boolean checkingUpdate;
     // ghost
     private final int ghostEnableRow = rowId++;
     private final int ghostOnlineRow = rowId++;
@@ -279,6 +282,11 @@ public class HundredGramSettingsActivity extends BaseNekoSettingsActivity {
         items.add(UItem.asButton(commandsRow, R.drawable.msg_help, LocaleController.getString(R.string.HgLocalCommands)));
         items.add(UItem.asButton(sourceRow, R.drawable.msg_link, LocaleController.getString(R.string.HgSourceCode), "GitHub"));
         items.add(UItem.asButton(releasesRow, R.drawable.msg_download, LocaleController.getString(R.string.HgReleases)));
+        items.add(UItem.asShadow(null));
+
+        items.add(UItem.asHeader(LocaleController.getString(R.string.HgUpdates)));
+        items.add(UItem.asButton(updateCheckRow, R.drawable.msg_retry, checkingUpdate ? LocaleController.getString(R.string.HgUpdateChecking) : LocaleController.getString(R.string.HgUpdateCheck), org.hundredgram.features.update.Updater.INSTANCE.getCurrentVersion()));
+        items.add(UItem.asCheck(updateAutoRow, LocaleController.getString(R.string.HgUpdateAuto)).setChecked(cfg().getUpdateAutoCheck()));
         items.add(UItem.asShadow("100gram © 2026 " + HundredGram.AUTHOR + " · GPLv2\nNekogram · Telegram for Android"));
     }
 
@@ -301,9 +309,10 @@ public class HundredGramSettingsActivity extends BaseNekoSettingsActivity {
         addChats(items, new ArrayList<>(cfg().getGhostWhitelist()), currentAccount);
         items.add(UItem.asShadow(AndroidUtilities.replaceTags(LocaleController.getString(R.string.HgGhostWhitelistAbout))));
 
-        items.add(UItem.asCheck(antiRecallRow, LocaleController.getString(R.string.HgAntiRecall), LocaleController.getString(R.string.HgSoon)).setEnabled(false));
-        items.add(UItem.asCheck(editHistoryRow, LocaleController.getString(R.string.HgEditHistory), LocaleController.getString(R.string.HgSoon)).setEnabled(false));
-        items.add(UItem.asShadow(null));
+        items.add(UItem.asHeader("Anti-Recall"));
+        items.add(UItem.asCheck(antiRecallRow, LocaleController.getString(R.string.HgAntiRecall), LocaleController.getString(R.string.HgAntiRecallInfo)).setChecked(cfg().getAntiRecall()));
+        items.add(UItem.asCheck(editHistoryRow, LocaleController.getString(R.string.HgEditHistory), LocaleController.getString(R.string.HgEditHistoryInfo)).setChecked(cfg().getKeepEditHistory()));
+        items.add(UItem.asShadow(LocaleController.getString(R.string.HgAntiRecallAbout)));
     }
 
     private void fillProtection(ArrayList<UItem> items) {
@@ -441,6 +450,19 @@ public class HundredGramSettingsActivity extends BaseNekoSettingsActivity {
             presentFragment(new HundredGramSettingsActivity(PAGE_ICEBOX));
         } else if (id == themesRow || id == releasesRow) {
             Browser.openUrl(getParentActivity(), HundredGram.REPO_URL + "/releases/latest");
+        } else if (id == updateCheckRow) {
+            if (checkingUpdate) {
+                return;
+            }
+            checkingUpdate = true;
+            refresh();
+            UpdateAlert.checkNow(this, () -> {
+                checkingUpdate = false;
+                refresh();
+            });
+        } else if (id == updateAutoRow) {
+            cfg().setUpdateAutoCheck(!cfg().getUpdateAutoCheck());
+            refresh();
         } else if (id == sourceRow) {
             Browser.openUrl(getParentActivity(), HundredGram.REPO_URL);
         } else if (id == commandsRow) {
@@ -466,6 +488,12 @@ public class HundredGramSettingsActivity extends BaseNekoSettingsActivity {
             refresh();
         } else if (id == ghostStoriesRow) {
             cfg().setGhostHideStoryViews(!cfg().getGhostHideStoryViews());
+            refresh();
+        } else if (id == antiRecallRow) {
+            cfg().setAntiRecall(!cfg().getAntiRecall());
+            refresh();
+        } else if (id == editHistoryRow) {
+            cfg().setKeepEditHistory(!cfg().getKeepEditHistory());
             refresh();
         } else if (id == ghostReadOnReplyRow) {
             cfg().setGhostReadOnReply(!cfg().getGhostReadOnReply());

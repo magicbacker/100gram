@@ -48,6 +48,7 @@ object HundredGram {
         HundredGramConfig.init(app)
         HundredGramDatabase.get(app)
         Icebox.load()
+        org.hundredgram.features.antirecall.AntiRecall.load()
         AppLock.onProcessStart()
         (app as? Application)?.registerActivityLifecycleCallbacks(Lifecycle)
     }
@@ -94,6 +95,9 @@ object HundredGram {
             currentActivity = WeakReference(activity)
             applyWindowPolicy(activity)
             AppLock.onActivityResumed(activity)
+            if (activity !is org.hundredgram.features.applock.LockActivity) {
+                mainHandler.postDelayed({ org.hundredgram.features.update.Updater.maybeAutoCheck() }, 5_000)
+            }
         }
 
         override fun onActivityPaused(activity: Activity) {

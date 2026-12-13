@@ -10,6 +10,8 @@ data class DeletedMessage(
     val deletedAt: Long,
     val text: String?,
     val mediaType: String?,
+    /** 0 for private chats / basic groups, -channelId for channels (see HundredGramDatabase v2). */
+    val peerKey: Long = 0,
 )
 
 data class MessageEdit(

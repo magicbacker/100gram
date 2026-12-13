@@ -14,7 +14,7 @@ class HundredGramDatabase private constructor(context: Context) :
 
     companion object {
         const val NAME = "hundredgram.db"
-        const val VERSION = 1
+        const val VERSION = 2
 
         @Volatile
         private var instance: HundredGramDatabase? = null
@@ -97,11 +97,21 @@ class HundredGramDatabase private constructor(context: Context) :
 
     override fun onCreate(db: SQLiteDatabase) {
         SCHEMA_V1.forEach { db.execSQL(it) }
+        migrateTo2(db)
         SnippetDao.seed(db)
     }
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
-        // Forward-only migrations go here: if (oldVersion < 2) { ... }
         SCHEMA_V1.forEach { db.execSQL(it) }
+        if (oldVersion < 2) migrateTo2(db)
+    }
+
+    /**
+     * v2: Anti-Recall keys. Message ids are per account for private chats and basic groups and
+     * per channel for channels/supergroups; peer_key is 0 or -channelId, the way updates name them.
+     */
+    private fun migrateTo2(db: SQLiteDatabase) {
+        db.execSQL("ALTER TABLE deleted_messages ADD COLUMN peer_key INTEGER NOT NULL DEFAULT 0")
+        db.execSQL("CREATE INDEX IF NOT EXISTS idx_deleted_peer ON deleted_messages(account, peer_key, message_id)")
     }
 }

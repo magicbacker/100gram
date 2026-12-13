@@ -2,7 +2,9 @@ package org.hundredgram
 
 import android.content.Context
 import android.text.Editable
+import androidx.collection.LongSparseArray
 import org.hundredgram.features.LocalCommands
+import org.hundredgram.features.antirecall.AntiRecall
 import org.hundredgram.features.duress.Duress
 import org.hundredgram.features.ghost.GhostMode
 import org.hundredgram.features.icebox.Icebox
@@ -46,6 +48,42 @@ object HundredGramHooks {
      */
     @JvmStatic
     fun shouldBlockContentRead(dialogId: Long): Boolean = safe(false) { GhostMode.blockContentRead(dialogId) }
+
+    /**
+     * MessagesController.processUpdateArray: deletions that came from the server, keyed by 0
+     * (private chats / basic groups) or -channelId. Returns what Telegram should still delete:
+     * nothing while Anti-Recall is on.
+     */
+    @JvmStatic
+    fun interceptDeletedMessages(account: Int, deleted: LongSparseArray<ArrayList<Int>>?): LongSparseArray<ArrayList<Int>>? =
+        safe(deleted) {
+            if (deleted == null || !AntiRecall.enabled) return@safe deleted
+            for (i in 0 until deleted.size()) {
+                val ids = deleted.valueAt(i) ?: continue
+                AntiRecall.onRecalled(account, deleted.keyAt(i), ids)
+            }
+            null
+        }
+
+    /** MessagesController.processUpdateArray, TL_updateEditMessage / TL_updateEditChannelMessage. */
+    @JvmStatic
+    fun onMessageEdited(account: Int, dialogId: Long, messageId: Int, editDate: Int, newText: String?) =
+        safe(Unit) { AntiRecall.onEdited(account, dialogId, messageId, editDate, newText) }
+
+    /** ChatMessageCell.measureTime(): "deleted" mark in front of the time, or null. */
+    @JvmStatic
+    fun recalledMark(account: Int, channelId: Long, messageId: Int): CharSequence? = safe(null) {
+        if (messageId > 0 && AntiRecall.isRecalled(account, channelId, messageId)) {
+            TelegramBridge.string(org.telegram.messenger.R.string.HgRecalledMark)
+        } else {
+            null
+        }
+    }
+
+    /** ChatActivity message menu: show "Edit history". */
+    @JvmStatic
+    fun hasEditHistory(account: Int, dialogId: Long, messageId: Int): Boolean =
+        safe(false) { AntiRecall.hasEdits(account, dialogId, messageId) }
 
     /** NotificationsController: duress-hidden and frozen chats never notify or count in the badge. */
     @JvmStatic

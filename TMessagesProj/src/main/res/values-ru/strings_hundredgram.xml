@@ -31,6 +31,14 @@
     <string name="HgGhostWhitelistAbout">На эти чаты Ghost Mode не действует. Также можно написать **..ghost** в любом чате.</string>
     <string name="HgAntiRecall">Сохранять удалённые сообщения</string>
     <string name="HgEditHistory">Хранить историю правок</string>
+    <string name="HgAntiRecallInfo">Удалённые собеседником сообщения остаются в чате с пометкой «удалено»</string>
+    <string name="HgEditHistoryInfo">Прежние версии отредактированных сообщений сохраняются</string>
+    <string name="HgAntiRecallAbout">Хранится только на этом устройстве, в зашифрованном виде. Сообщения, которые вы удаляете сами на этом устройстве, удаляются как обычно. Историю правок можно открыть долгим нажатием на сообщение.</string>
+    <string name="HgEditHistoryTitle">История правок</string>
+    <string name="HgEditHistoryVersion">Версия %1$d · до %2$s</string>
+    <string name="HgEditHistoryCurrent">Сейчас</string>
+    <string name="HgEditHistoryEmpty">(без текста)</string>
+    <string name="HgRecalledMark">удалено</string>
 
     <!-- Protection -->
     <string name="HgProtection">Защита</string>
@@ -149,4 +157,15 @@
     <string name="HgCmdGhostOff">Чат убран из исключений Ghost Mode</string>
     <string name="HgCmdSecretOn">Чат будет скрыт при ложном PIN</string>
     <string name="HgCmdSecretOff">Чат больше не скрывается</string>
+    <string name="HgUpdates">Обновления</string>
+    <string name="HgUpdateCheck">Проверить обновления</string>
+    <string name="HgUpdateChecking">Проверка…</string>
+    <string name="HgUpdateAuto">Проверять автоматически</string>
+    <string name="HgUpdateAvailable">Доступно обновление</string>
+    <string name="HgUpdateVersions">100gram %1$s → %2$s</string>
+    <string name="HgUpdateDownload">Скачать</string>
+    <string name="HgUpdateLater">Позже</string>
+    <string name="HgUpdateSkip">Пропустить версию</string>
+    <string name="HgUpdateLatest">У вас последняя версия</string>
+    <string name="HgUpdateFailed">Не удалось проверить обновления</string>
 </resources>

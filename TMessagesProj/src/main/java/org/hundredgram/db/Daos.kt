@@ -26,7 +26,13 @@ class DeletedMessageDao(private val db: HundredGramDatabase) {
         put("deleted_at", m.deletedAt)
         put("text", CryptoBox.encrypt(m.text))
         put("media_type", m.mediaType)
+        put("peer_key", m.peerKey)
     })
+
+    /** (account, peerKey, messageId) of every recalled message, for the in-memory index. */
+    fun allKeys(): List<Triple<Int, Long, Int>> =
+        db.readableDatabase.rawQuery("SELECT account, peer_key, message_id FROM deleted_messages", null)
+            .mapAll { Triple(it.getInt(0), it.getLong(1), it.getInt(2)) }
 
     fun isDeleted(account: Int, dialogId: Long, messageId: Int): Boolean =
         db.readableDatabase.rawQuery(
@@ -47,6 +53,7 @@ class DeletedMessageDao(private val db: HundredGramDatabase) {
         id = c.long("id"), account = c.int("account"), dialogId = c.long("dialog_id"),
         messageId = c.int("message_id"), senderId = c.long("sender_id"), date = c.int("date"),
         deletedAt = c.long("deleted_at"), text = CryptoBox.decrypt(c.blob("text")), mediaType = c.str("media_type"),
+        peerKey = c.long("peer_key"),
     )
 }
 
@@ -72,6 +79,11 @@ class MessageEditDao(private val db: HundredGramDatabase) {
                 oldText = CryptoBox.decrypt(it.blob("old_text")), newText = CryptoBox.decrypt(it.blob("new_text")),
             )
         }
+
+    /** (account, dialogId, messageId) of every message with saved edits. */
+    fun allKeys(): List<Triple<Int, Long, Int>> =
+        db.readableDatabase.rawQuery("SELECT DISTINCT account, dialog_id, message_id FROM message_edits", null)
+            .mapAll { Triple(it.getInt(0), it.getLong(1), it.getInt(2)) }
 
     fun editCount(account: Int, dialogId: Long, messageId: Int): Int =
         db.readableDatabase.rawQuery(

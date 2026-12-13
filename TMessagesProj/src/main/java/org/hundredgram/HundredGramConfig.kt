@@ -49,6 +49,11 @@ object HundredGramConfig {
     /** true while the app was unlocked with the duress PIN; cleared by the real PIN. */
     var duressActive by BoolPref("duress_active", false)
 
+    // --- Updates (GitHub Releases) ---
+    var updateAutoCheck by BoolPref("update_auto_check", true)
+    var updateLastCheck by LongPref("update_last_check", 0L)
+    var updateSkippedVersion by StringPref("update_skipped_version")
+
     // --- Sober Lock ---
     var soberManual by BoolPref("sober_manual", false)
     var soberScheduleEnabled by BoolPref("sober_schedule", false)
