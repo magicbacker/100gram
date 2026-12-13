@@ -3778,7 +3778,7 @@ public class StoriesController {
             TL_stories.TL_stories_incrementStoryViews req = new TL_stories.TL_stories_incrementStoryViews();
             req.peer = MessagesController.getInstance(currentAccount).getInputPeer(dialogId);
             req.id.add(storyId);
-            ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> {});
+            if (!org.hundredgram.HundredGramHooks.shouldBlockStoryRead(dialogId)) ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> {}); // 100gram
             NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.storiesReadUpdated);
             return true;
         }

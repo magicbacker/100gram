@@ -8,6 +8,8 @@ import android.hardware.biometrics.BiometricPrompt
 import android.os.Build
 import android.os.Bundle
 import android.os.CancellationSignal
+import android.os.Handler
+import android.os.Looper
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.HapticFeedbackConstants
@@ -38,6 +40,11 @@ class LockActivity : Activity() {
     @Volatile
     private var attempt = 0
     private var finished = false
+    private var showingLockout = false
+    private val handler = Handler(Looper.getMainLooper())
+    private val lockoutTicker = object : Runnable {
+        override fun run() = updateLockout()
+    }
 
     private val textColor by lazy { Theme.getColor(Theme.key_windowBackgroundWhiteBlackText) }
     private val grayColor by lazy { Theme.getColor(Theme.key_windowBackgroundWhiteGrayText) }
@@ -99,8 +106,19 @@ class LockActivity : Activity() {
         if (biometricAvailable) biometric()
     }
 
+    override fun onResume() {
+        super.onResume()
+        updateLockout()
+    }
+
+    override fun onPause() {
+        super.onPause()
+        handler.removeCallbacks(lockoutTicker)
+    }
+
     override fun onDestroy() {
         super.onDestroy()
+        handler.removeCallbacks(lockoutTicker)
         verifier.shutdownNow()
     }
 
@@ -179,6 +197,10 @@ class LockActivity : Activity() {
 
     private fun type(digit: Int) {
         if (finished || pin.length >= MAX_LEN) return
+        if (AppLock.lockoutRemainingMs() > 0) {
+            updateLockout()
+            return
+        }
         pin.append(digit)
         dots.setCount(pin.length, true)
         resetTitle()
@@ -215,6 +237,10 @@ class LockActivity : Activity() {
                 // a correct PIN always unlocks, even if more digits were typed meanwhile
                 if (result == AppLock.Result.OK || result == AppLock.Result.DURESS) {
                     finishUnlocked()
+                } else if (result == AppLock.Result.LOCKED_OUT) {
+                    pin.setLength(0)
+                    dots.setCount(0, true)
+                    updateLockout()
                 } else if (myAttempt == attempt) {
                     if (lengthsKnown && len >= maxOf(realLen, duressLen)) wrong()
                     else if (!lengthsKnown && len >= MAX_LEN) wrong()
@@ -225,13 +251,40 @@ class LockActivity : Activity() {
 
     private fun wrong() {
         attempt++
-        title.text = LocaleController.getString(R.string.HgLockWrongPin)
+        val lockout = AppLock.registerFailure()
+        val left = AppLock.attemptsLeft()
+        title.text = if (lockout == 0L && left <= 2) {
+            LocaleController.formatString(R.string.HgLockWrongPinLeft, left)
+        } else {
+            LocaleController.getString(R.string.HgLockWrongPin)
+        }
         title.setTextColor(redColor)
         dots.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
         ObjectAnimator.ofFloat(dots, View.TRANSLATION_X, 0f, -dp(10).toFloat(), dp(10).toFloat(), -dp(7).toFloat(), dp(7).toFloat(), -dp(3).toFloat(), 0f)
             .setDuration(380).start()
         pin.setLength(0)
         dots.setCount(0, true)
+        if (lockout > 0L) handler.postDelayed(lockoutTicker, 700)
+    }
+
+    /** Shows the brute-force countdown and keeps it ticking; restores the prompt when it ends. */
+    private fun updateLockout() {
+        handler.removeCallbacks(lockoutTicker)
+        if (finished) return
+        val left = AppLock.lockoutRemainingMs()
+        if (left <= 0L) {
+            if (showingLockout) {
+                showingLockout = false
+                resetTitle()
+            }
+            return
+        }
+        showingLockout = true
+        val sec = (left + 999) / 1000
+        val time = String.format(java.util.Locale.US, "%d:%02d", sec / 60, sec % 60)
+        title.text = LocaleController.formatString(R.string.HgLockTooManyAttempts, time)
+        title.setTextColor(redColor)
+        handler.postDelayed(lockoutTicker, 1000)
     }
 
     private fun resetTitle() {

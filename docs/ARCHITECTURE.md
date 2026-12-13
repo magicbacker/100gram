@@ -87,8 +87,12 @@ UI пишется на Java поверх компонентов Telegram (`Unive
 | `MessagesController` | `sendTyping(..., String emojicon, ...)` | `if (HundredGramHooks.shouldBlockTyping(dialogId)) return false;` |
 | `MessagesController` | `completeReadTask(ReadTask)` | `if (HundredGramHooks.shouldBlockReadReceipt(currentAccount, task.dialogId, task.maxId)) return;` |
 | `MessagesController` | `updateTimerProc()` — условие онлайна | `&& !HundredGramHooks.isOnlineBlocked()` |
-| `StoriesController` | `markStoryAsRead(...)` | `if (!HundredGramHooks.shouldBlockStoryRead(dialogId)) sendRequest(...)` |
+| `MessagesController` | `markMessageContentAsRead`, `markMentionMessageAsRead`, `markMessageAsRead2` | `if (HundredGramHooks.shouldBlockContentRead(dialogId)) return;` (отметка «прослушано/просмотрено»; локально помечается) |
+| `StoriesController` | `markStoryAsRead(...)`, `StoriesList.markAsRead(...)` (`incrementStoryViews`) | `if (!HundredGramHooks.shouldBlockStoryRead(dialogId)) sendRequest(...)` |
+| `NotificationsController` | `getNotifyOverride`, `processNewMessages`, `processLoadedUnreadMessages`, `getTotalAllUnreadCount` | `HundredGramHooks.shouldMuteDialog(account, dialogId)` — скрытые (Duress) и замороженные чаты не уведомляют и не входят в бейдж |
 | `SendMessagesHelper` | `sendMessage(SendMessageParams)` | `if (HundredGramHooks.shouldBlockSend(currentAccount, p.peer, p.message)) return;` |
+| `SendMessagesHelper` | `sendMessage(ArrayList<MessageObject>, peer, …)` (пересылка) | `if (HundredGramHooks.shouldBlockForward(peer)) return 0;` |
+| `ChatActivityEnterView` | `sendMessageInternal` → `send` до очистки поля | `if (HundredGramHooks.shouldBlockComposerSend(dialog_id, text)) return;` — текст не теряется |
 | `VoIPHelper` | `startCall(User, …, confirmed)` | `if (user != null && HundredGramHooks.shouldBlockCall(user.id)) return;` |
 | `ChatActivityEnterView` | `TextWatcher.afterTextChanged` | `if (HundredGramHooks.onComposerTextChanged(editable)) return;` |
 | `DialogsAdapter` | сборка списка диалогов | `array = HundredGramHooks.filterDialogs(array, currentAccount, d -> d.id);` |

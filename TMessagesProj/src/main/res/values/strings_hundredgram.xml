@@ -62,6 +62,8 @@
     <!-- Lock screen -->
     <string name="HgLockEnterPin">Enter your PIN code</string>
     <string name="HgLockWrongPin">Wrong PIN code</string>
+    <string name="HgLockWrongPinLeft">Wrong PIN code. Attempts left: %1$d</string>
+    <string name="HgLockTooManyAttempts">Too many attempts. Try again in %1$s</string>
     <string name="HgLockBiometricTitle">Unlock 100gram</string>
     <string name="HgLockBiometricUnavailable">Fingerprint is not available</string>
 

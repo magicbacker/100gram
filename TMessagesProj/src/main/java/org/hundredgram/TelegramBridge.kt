@@ -1,9 +1,12 @@
 package org.hundredgram
 
+import android.view.Window
 import android.widget.Toast
+import org.telegram.messenger.FlagSecureReason
 import org.telegram.messenger.LocaleController
 import org.telegram.messenger.MessagesController
 import org.telegram.messenger.NotificationCenter
+import org.telegram.messenger.NotificationsController
 import org.telegram.messenger.R
 import org.telegram.messenger.UserConfig
 import org.telegram.ui.Components.BulletinFactory
@@ -30,6 +33,28 @@ internal object TelegramBridge {
     fun reloadAllDialogs() {
         for (account in 0 until UserConfig.MAX_ACCOUNT_COUNT) {
             if (UserConfig.getInstance(account).isClientActivated()) reloadDialogs(account)
+        }
+    }
+
+    /** True when Telegram itself keeps FLAG_SECURE on this window (secret chat, protected content...). */
+    fun isSecuredByTelegram(window: Window): Boolean = FlagSecureReason.isSecuredNow(window)
+
+    /** Drops already-shown notifications of a chat that just got hidden or frozen. */
+    fun clearNotifications(account: Int, dialogId: Long) {
+        if (account < 0 || account >= UserConfig.MAX_ACCOUNT_COUNT) return
+        HundredGram.runOnUi {
+            NotificationsController.getInstance(account).removeNotificationsForDialog(dialogId)
+        }
+    }
+
+    /** Recomputes the launcher badge after chats were hidden/frozen or came back. */
+    fun updateBadges() {
+        HundredGram.runOnUi {
+            for (account in 0 until UserConfig.MAX_ACCOUNT_COUNT) {
+                if (UserConfig.getInstance(account).isClientActivated()) {
+                    NotificationsController.getInstance(account).updateBadge()
+                }
+            }
         }
     }
 

@@ -43,6 +43,9 @@ object HundredGramConfig {
     /** Digit counts let the lock keypad confirm automatically (0 = unknown, set before 1.0.2). */
     var pinLength by IntPref("pin_length", 0)
     var duressLength by IntPref("duress_length", 0)
+    /** Brute-force protection: consecutive wrong PINs and the wall-clock end of the lockout. */
+    var pinFailures by IntPref("pin_failures", 0)
+    var pinLockoutUntil by LongPref("pin_lockout_until", 0L)
     /** true while the app was unlocked with the duress PIN; cleared by the real PIN. */
     var duressActive by BoolPref("duress_active", false)
 

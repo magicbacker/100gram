@@ -36,9 +36,22 @@ object HundredGramHooks {
     fun shouldBlockReadReceipt(account: Int, dialogId: Long, maxId: Int): Boolean =
         safe(false) { GhostMode.blockRead(account, dialogId, maxId) }
 
-    /** StoriesController.markStoryAsRead() */
+    /** StoriesController.markStoryAsRead() / StoriesList.markAsRead() (incrementStoryViews) */
     @JvmStatic
     fun shouldBlockStoryRead(dialogId: Long): Boolean = safe(false) { GhostMode.blockStoryView(dialogId) }
+
+    /**
+     * MessagesController.markMessageContentAsRead / markMentionMessageAsRead / markMessageAsRead2:
+     * the "listened" / "viewed" mark on voice, round videos and view-once media.
+     */
+    @JvmStatic
+    fun shouldBlockContentRead(dialogId: Long): Boolean = safe(false) { GhostMode.blockContentRead(dialogId) }
+
+    /** NotificationsController: duress-hidden and frozen chats never notify or count in the badge. */
+    @JvmStatic
+    fun shouldMuteDialog(account: Int, dialogId: Long): Boolean = safe(false) {
+        Duress.isHidden(account, dialogId) || Icebox.isFrozen(account, dialogId)
+    }
 
     /**
      * SendMessagesHelper.sendMessage(SendMessageParams). Returns true when the message
@@ -54,6 +67,19 @@ object HundredGramHooks {
                 false
             }
         }
+    }
+
+    /** SendMessagesHelper.sendMessage(ArrayList<MessageObject>, peer, ...): forwards. */
+    @JvmStatic
+    fun shouldBlockForward(peer: Long): Boolean = safe(false) { SoberLock.blockOutgoing(peer) }
+
+    /**
+     * ChatActivityEnterView.sendMessageInternal(), before the composer is cleared: Sober Mode
+     * stops the send here so the typed text (or recorded voice) stays. "..commands" pass through.
+     */
+    @JvmStatic
+    fun shouldBlockComposerSend(dialogId: Long, text: CharSequence?): Boolean = safe(false) {
+        !LocalCommands.isCommand(text) && SoberLock.blockOutgoing(dialogId)
     }
 
     /** VoIPHelper.startCall() */

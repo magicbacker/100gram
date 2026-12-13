@@ -62,6 +62,8 @@
     <!-- Lock screen -->
     <string name="HgLockEnterPin">Введите PIN-код</string>
     <string name="HgLockWrongPin">Неверный PIN-код</string>
+    <string name="HgLockWrongPinLeft">Неверный PIN-код. Осталось попыток: %1$d</string>
+    <string name="HgLockTooManyAttempts">Слишком много попыток. Повторите через %1$s</string>
     <string name="HgLockBiometricTitle">Разблокировать 100gram</string>
     <string name="HgLockBiometricUnavailable">Отпечаток недоступен</string>
 

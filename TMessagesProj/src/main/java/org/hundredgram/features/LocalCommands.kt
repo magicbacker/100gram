@@ -20,6 +20,11 @@ import java.util.Date
 object LocalCommands {
     private const val PREFIX = ".."
 
+    fun isCommand(message: CharSequence?): Boolean {
+        val text = message?.toString()?.trim() ?: return false
+        return text.startsWith(PREFIX) && text.length <= 64
+    }
+
     fun handle(account: Int, dialogId: Long, message: String?): Boolean {
         val text = message?.trim() ?: return false
         if (!text.startsWith(PREFIX) || text.length > 64) return false

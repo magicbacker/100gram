@@ -25,8 +25,11 @@ object Duress {
         return hidden.any { it.startsWith("$account:") }
     }
 
-    fun isHidden(account: Int, dialogId: Long): Boolean =
-        HundredGramConfig.duressActive && hidden.contains(key(account, dialogId))
+    fun isHidden(account: Int, dialogId: Long): Boolean {
+        if (!HundredGramConfig.duressActive) return false
+        ensureLoaded() // may be the first caller (notifications run before the chat list)
+        return hidden.contains(key(account, dialogId))
+    }
 
     fun toggleSecret(account: Int, dialogId: Long): Boolean {
         val nowHidden = !isMarked(account, dialogId)
@@ -48,7 +51,11 @@ object Duress {
         } else {
             if (hidden.remove(k)) db.duressHidden.remove(account, dialogId)
         }
-        if (HundredGramConfig.duressActive) TelegramBridge.reloadDialogs(account)
+        if (HundredGramConfig.duressActive) {
+            if (secret) TelegramBridge.clearNotifications(account, dialogId)
+            TelegramBridge.reloadDialogs(account)
+            TelegramBridge.updateBadges()
+        }
     }
 
     /** Dialog ids marked "secret" for [account], for the settings screen. */
@@ -64,5 +71,15 @@ object Duress {
         // was `0 until 16`: Telegram has only UserConfig.MAX_ACCOUNT_COUNT (8) NotificationCenter
         // slots, so unlocking with/after the duress PIN crashed with ArrayIndexOutOfBounds.
         TelegramBridge.reloadAllDialogs()
+        if (active) {
+            ensureLoaded()
+            // notifications that were already in the shade would still show the hidden chats
+            for (k in hidden) {
+                val account = k.substringBefore(':').toIntOrNull() ?: continue
+                val dialogId = k.substringAfter(':').toLongOrNull() ?: continue
+                TelegramBridge.clearNotifications(account, dialogId)
+            }
+        }
+        TelegramBridge.updateBadges()
     }
 }

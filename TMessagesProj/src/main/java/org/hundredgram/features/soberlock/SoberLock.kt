@@ -68,7 +68,14 @@ object SoberLock {
         HundredGramConfig.soberUnlockedUntil = System.currentTimeMillis() + durationMs
     }
 
+    @Volatile
+    private var lastNoticeAt = 0L
+
     private fun notifyBlocked(text: String) {
+        // a forward with a comment hits both the text and the forward check: one alert is enough
+        val now = System.currentTimeMillis()
+        if (now - lastNoticeAt < 1_500L) return
+        lastNoticeAt = now
         HundredGram.runOnUi {
             if (!SoberQuizAlert.showBlocked(text)) TelegramBridge.showBulletin(text, error = true)
         }

@@ -26,6 +26,9 @@ object GhostMode {
 
     fun blockStoryView(dialogId: Long): Boolean = activeFor(dialogId) && HundredGramConfig.ghostHideStoryViews
 
+    /** "Listened"/"viewed" marks on voice, round video and view-once media follow "hide read". */
+    fun blockContentRead(dialogId: Long): Boolean = activeFor(dialogId) && HundredGramConfig.ghostHideRead
+
     fun blockRead(account: Int, dialogId: Long, maxId: Int): Boolean {
         if (!activeFor(dialogId) || !HundredGramConfig.ghostHideRead) return false
         val k = key(account, dialogId)

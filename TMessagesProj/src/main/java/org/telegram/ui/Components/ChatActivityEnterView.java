@@ -7446,6 +7446,9 @@ public class ChatActivityEnterView extends FrameLayout implements
                 }
                 return;
             }
+            if (org.hundredgram.HundredGramHooks.shouldBlockComposerSend(dialog_id, messageEditText == null ? null : messageEditText.getText())) { // 100gram: Sober Mode keeps the draft
+                return;
+            }
             if (parentFragment != null) {
                 TLRPC.Chat chat = parentFragment.getCurrentChat();
                 TLRPC.User user = parentFragment.getCurrentUser();

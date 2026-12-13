@@ -12,9 +12,13 @@ import javax.crypto.spec.PBEKeySpec
 
 /** PIN / biometric app lock with an optional duress PIN. */
 object AppLock {
-    enum class Result { OK, DURESS, WRONG }
+    enum class Result { OK, DURESS, WRONG, LOCKED_OUT }
 
     private const val ITERATIONS = 120_000
+    /** Free attempts before the first lockout; then 30 s, doubling up to an hour. */
+    private const val FREE_ATTEMPTS = 5
+    private const val FIRST_LOCKOUT_MS = 30_000L
+    private const val MAX_LOCKOUT_MS = 60 * 60_000L
     @Volatile
     private var locked = false
     private var backgroundAt = 0L
@@ -43,10 +47,12 @@ object AppLock {
     }
 
     fun verify(pin: String): Result {
+        if (lockoutRemainingMs() > 0) return Result.LOCKED_OUT
         val real = HundredGramConfig.pinHash
         val realSalt = HundredGramConfig.pinSalt
         if (real != null && realSalt != null && constantEq(hash(pin, realSalt), real)) {
             if (HundredGramConfig.pinLength == 0) HundredGramConfig.pinLength = pin.length
+            resetFailures()
             locked = false
             Duress.setActive(false)
             return Result.OK
@@ -55,11 +61,45 @@ object AppLock {
         val duressSalt = HundredGramConfig.duressSalt
         if (duress != null && duressSalt != null && constantEq(hash(pin, duressSalt), duress)) {
             if (HundredGramConfig.duressLength == 0) HundredGramConfig.duressLength = pin.length
+            resetFailures()
             locked = false
             Duress.setActive(true)
             return Result.DURESS
         }
         return Result.WRONG
+    }
+
+    /** Milliseconds until PIN entry is allowed again (0 = not locked out). */
+    fun lockoutRemainingMs(now: Long = System.currentTimeMillis()): Long {
+        val until = HundredGramConfig.pinLockoutUntil
+        if (until <= 0L) return 0L
+        val left = until - now
+        if (left <= 0L) return 0L
+        // clock moved backwards: never wait longer than the longest lockout
+        if (left > MAX_LOCKOUT_MS) {
+            HundredGramConfig.pinLockoutUntil = now + MAX_LOCKOUT_MS
+            return MAX_LOCKOUT_MS
+        }
+        return left
+    }
+
+    /** Counts a fully entered wrong PIN; returns the lockout it started (0 = none yet). */
+    fun registerFailure(now: Long = System.currentTimeMillis()): Long {
+        val failures = HundredGramConfig.pinFailures + 1
+        HundredGramConfig.pinFailures = failures
+        if (failures < FREE_ATTEMPTS) return 0L
+        val step = (failures - FREE_ATTEMPTS).coerceAtMost(7)
+        val lockout = (FIRST_LOCKOUT_MS shl step).coerceAtMost(MAX_LOCKOUT_MS)
+        HundredGramConfig.pinLockoutUntil = now + lockout
+        return lockout
+    }
+
+    /** Wrong PINs left before the next lockout. */
+    fun attemptsLeft(): Int = (FREE_ATTEMPTS - HundredGramConfig.pinFailures).coerceAtLeast(1)
+
+    private fun resetFailures() {
+        HundredGramConfig.pinFailures = 0
+        HundredGramConfig.pinLockoutUntil = 0L
     }
 
     /** Side-effect-free checks used by the settings screen to keep the two PINs distinct. */
@@ -77,6 +117,7 @@ object AppLock {
 
     /** Biometric success never reveals hidden chats if duress mode is already active. */
     fun unlockWithBiometric() {
+        resetFailures()
         locked = false
     }
 
@@ -85,6 +126,7 @@ object AppLock {
         HundredGramConfig.pinSalt = salt
         HundredGramConfig.pinHash = hash(pin, salt)
         HundredGramConfig.pinLength = pin.length
+        resetFailures()
     }
 
     fun setDuressPin(pin: String?) {
@@ -105,6 +147,7 @@ object AppLock {
         HundredGramConfig.pinSalt = null
         HundredGramConfig.pinLength = 0
         HundredGramConfig.appLockEnabled = false
+        resetFailures()
         locked = false
     }
 

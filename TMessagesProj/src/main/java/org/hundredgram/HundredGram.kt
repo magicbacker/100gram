@@ -3,6 +3,7 @@ package org.hundredgram
 import android.app.Activity
 import android.app.Application
 import android.content.Context
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -55,13 +56,29 @@ object HundredGram {
         if (Looper.myLooper() == Looper.getMainLooper()) block() else mainHandler.post(block)
     }
 
+    /**
+     * Streamer Mode / "secure screen" forbid screenshots. App lock does NOT: it only hides the
+     * app's thumbnail in Recents (API 33+ natively, older devices get FLAG_SECURE while paused).
+     * FLAG_SECURE that Telegram itself set (secret chats, protected content, passcode) is kept.
+     */
     fun applyWindowPolicy(activity: Activity) {
-        val secure = HundredGramConfig.streamerMode || HundredGramConfig.secureScreen || AppLock.isEnabled
-        if (secure) {
-            activity.window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
-        } else {
-            activity.window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        val window = activity.window ?: return
+        if (wantsSecure()) {
+            window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        } else if (!TelegramBridge.isSecuredByTelegram(window)) {
+            window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
         }
+        if (Build.VERSION.SDK_INT >= 33) {
+            activity.setRecentsScreenshotEnabled(!AppLock.isEnabled)
+        }
+    }
+
+    private fun wantsSecure() = HundredGramConfig.streamerMode || HundredGramConfig.secureScreen
+
+    /** Pre-33: the Recents snapshot is taken after onPause, so blank it only while we are away. */
+    private fun hideFromRecents(activity: Activity) {
+        if (Build.VERSION.SDK_INT >= 33 || !AppLock.isEnabled || wantsSecure()) return
+        activity.window?.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
     }
 
     private object Lifecycle : Application.ActivityLifecycleCallbacks {
@@ -79,7 +96,9 @@ object HundredGram {
             AppLock.onActivityResumed(activity)
         }
 
-        override fun onActivityPaused(activity: Activity) = Unit
+        override fun onActivityPaused(activity: Activity) {
+            hideFromRecents(activity)
+        }
 
         override fun onActivityStopped(activity: Activity) {
             startedActivities = maxOf(0, startedActivities - 1)

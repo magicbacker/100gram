@@ -1150,6 +1150,9 @@ public class NotificationsController extends BaseController implements Notificat
                 if (messageObject.shouldBlockMessage()) {
                     continue;
                 }
+                if (org.hundredgram.HundredGramHooks.shouldMuteDialog(currentAccount, messageObject.getDialogId())) { // 100gram
+                    continue;
+                }
                 if (messageObject.isStoryPush) {
                     long date = messageObject.messageOwner == null ? System.currentTimeMillis() : messageObject.messageOwner.date * 1000L;
                     long dialogId = messageObject.getDialogId();
@@ -1616,6 +1619,9 @@ public class NotificationsController extends BaseController implements Notificat
                         continue;
                     }
                     MessageObject messageObject = new MessageObject(currentAccount, message, false, false);
+                    if (org.hundredgram.HundredGramHooks.shouldMuteDialog(currentAccount, messageObject.getDialogId())) { // 100gram
+                        continue;
+                    }
                     if (isPersonalMessage(messageObject)) {
                         personalCount++;
                     }
@@ -1688,6 +1694,9 @@ public class NotificationsController extends BaseController implements Notificat
                     MessageObject messageObject = push.get(a);
                     int mid = messageObject.getId();
                     if (pushMessagesDict.indexOfKey(mid) >= 0) {
+                        continue;
+                    }
+                    if (org.hundredgram.HundredGramHooks.shouldMuteDialog(currentAccount, messageObject.getDialogId())) { // 100gram
                         continue;
                     }
                     if (isPersonalMessage(messageObject)) {
@@ -1818,6 +1827,9 @@ public class NotificationsController extends BaseController implements Notificat
                                     continue;
                                 }
                             }
+                            if (dialog != null && org.hundredgram.HundredGramHooks.shouldMuteDialog(a, dialog.id)) { // 100gram
+                                continue;
+                            }
                             if (dialog != null) {
                                 count += MessagesController.getInstance(a).getDialogUnreadCount(dialog);
                             }
@@ -1833,6 +1845,9 @@ public class NotificationsController extends BaseController implements Notificat
                     try {
                         for (int i = 0, N = MessagesController.getInstance(a).allDialogs.size(); i < N; i++) {
                             TLRPC.Dialog dialog = MessagesController.getInstance(a).allDialogs.get(i);
+                            if (org.hundredgram.HundredGramHooks.shouldMuteDialog(a, dialog.id)) { // 100gram
+                                continue;
+                            }
                             if (DialogObject.isChatDialog(dialog.id)) {
                                 TLRPC.Chat chat = getMessagesController().getChat(-dialog.id);
                                 if (ChatObject.isNotInChat(chat) || ChatObject.isCommunity(chat)) {
@@ -3330,6 +3345,7 @@ public class NotificationsController extends BaseController implements Notificat
     }
 
     private int getNotifyOverride(SharedPreferences preferences, long dialog_id, long topicId) {
+        if (org.hundredgram.HundredGramHooks.shouldMuteDialog(currentAccount, dialog_id)) return 2; // 100gram: duress-hidden / frozen
         int notifyOverride = dialogsNotificationsFacade.getProperty(NotificationsSettingsFacade.PROPERTY_NOTIFY, dialog_id, topicId, -1);
         if (notifyOverride == 3) {
             int muteUntil = dialogsNotificationsFacade.getProperty(NotificationsSettingsFacade.PROPERTY_NOTIFY_UNTIL, dialog_id, topicId, 0);

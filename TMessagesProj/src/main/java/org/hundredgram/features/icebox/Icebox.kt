@@ -47,6 +47,10 @@ object Icebox {
         frozen[key(account, dialogId)] = until
         scheduleReturn(account, dialogId, until)
         TelegramBridge.reloadDialogs(account)
+        if (HundredGramConfig.iceboxEnabled) {
+            TelegramBridge.clearNotifications(account, dialogId)
+            TelegramBridge.updateBadges()
+        }
     }
 
     fun unfreeze(account: Int, dialogId: Long) {
@@ -55,12 +59,21 @@ object Icebox {
         scheduled.remove(k)?.let { HundredGram.mainHandler.removeCallbacks(it) }
         HundredGramDatabase.instanceOrNull?.icebox?.unfreeze(account, dialogId)
         TelegramBridge.reloadDialogs(account)
+        TelegramBridge.updateBadges()
     }
 
     /** Turning the filter on/off must redraw every account's chat list. */
     fun setEnabled(enabled: Boolean) {
         HundredGramConfig.iceboxEnabled = enabled
         TelegramBridge.reloadAllDialogs()
+        if (enabled) {
+            for (k in frozen.keys) {
+                val account = k.substringBefore(':').toIntOrNull() ?: continue
+                val dialogId = k.substringAfter(':').toLongOrNull() ?: continue
+                TelegramBridge.clearNotifications(account, dialogId)
+            }
+        }
+        TelegramBridge.updateBadges()
     }
 
     fun entries(): List<IceboxEntry> = HundredGramDatabase.instanceOrNull?.icebox?.all() ?: emptyList()
