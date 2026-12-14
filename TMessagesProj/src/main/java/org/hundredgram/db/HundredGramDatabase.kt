@@ -14,7 +14,7 @@ class HundredGramDatabase private constructor(context: Context) :
 
     companion object {
         const val NAME = "hundredgram.db"
-        const val VERSION = 2
+        const val VERSION = 3
 
         @Volatile
         private var instance: HundredGramDatabase? = null
@@ -98,12 +98,19 @@ class HundredGramDatabase private constructor(context: Context) :
     override fun onCreate(db: SQLiteDatabase) {
         SCHEMA_V1.forEach { db.execSQL(it) }
         migrateTo2(db)
+        migrateTo3(db)
         SnippetDao.seed(db)
     }
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
         SCHEMA_V1.forEach { db.execSQL(it) }
         if (oldVersion < 2) migrateTo2(db)
+        if (oldVersion < 3) migrateTo3(db)
+    }
+
+    /** v3: path of the saved copy of a deleted message's photo / file (app-private storage). */
+    private fun migrateTo3(db: SQLiteDatabase) {
+        db.execSQL("ALTER TABLE deleted_messages ADD COLUMN media_path TEXT")
     }
 
     /**

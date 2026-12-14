@@ -41,10 +41,15 @@
     <string name="HgRecalledCount">Kept messages: %1$d</string>
     <string name="HgRecalledLimit">Showing the latest %1$d.</string>
     <string name="HgRecalledClear">Clear journal</string>
-    <string name="HgRecalledClearInfo">Saved copies of deleted messages and the “deleted” marks will be removed. Messages that are still in the chat cache disappear after Telegram reloads the chat.</string>
+    <string name="HgRecalledClearInfo">All kept messages will be deleted for real: from the chats, from the journal and their saved photos and files.</string>
     <string name="HgRecalledOtherAccount">This message was saved on another account. Switch to it to open the chat.</string>
     <string name="HgRecalledMedia">Media</string>
-    <string name="HgAntiRecallAbout">Stored only on this device, encrypted. Messages you delete yourself on this device are removed as usual. Long-press a message to see its edit history.</string>
+    <string name="HgAntiRecallSaveMedia">Save photos and files</string>
+    <string name="HgAntiRecallSaveMediaInfo">A copy of a deleted photo or file (up to 50 MB) stays in the journal</string>
+    <string name="HgAntiRecallKeep">Keep deleted messages</string>
+    <string name="HgRecalledOpenChat">Show in chat</string>
+    <string name="HgRecalledSaved">Saved</string>
+    <string name="HgAntiRecallAbout">Stored only on this device: texts are encrypted, photos and files sit in the app’s private storage. Messages you delete yourself on this device are removed as usual. Long-press a message to see its edit history.</string>
     <string name="HgEditHistoryTitle">Edit history</string>
     <string name="HgEditHistoryVersion">Version %1$d · until %2$s</string>
     <string name="HgEditHistoryCurrent">Now</string>
@@ -181,4 +186,19 @@
     <string name="HgUpdateSkip">Skip this version</string>
     <string name="HgUpdateLatest">You have the latest version</string>
     <string name="HgUpdateFailed">Could not check for updates</string>
+    <string name="HgFilters">Message filters</string>
+    <string name="HgFiltersEnable">Hide matching messages</string>
+    <string name="HgFiltersEdit">Filter words</string>
+    <string name="HgFiltersAbout">Incoming messages that contain a filter word are collapsed under a spoiler, like messages of blocked users. Applies to newly loaded messages; your own messages are never hidden.</string>
+    <string name="HgFiltersInvalid">Invalid patterns skipped: %1$s</string>
+    <string name="HgFiltersHint">One word or phrase per line. Whole words, any letter case. For a regular expression write /pattern/. Lines starting with # are ignored.</string>
+    <string name="HgFiltersPlaceholder">casino\n/crypto.*bonus/</string>
+    <string name="HgBackup">Backup</string>
+    <string name="HgBackupExport">Export settings</string>
+    <string name="HgBackupImport">Import settings</string>
+    <string name="HgBackupAbout">A JSON file with 100gram settings, lists and snippets. PIN codes, hidden chats and lock state are not included.</string>
+    <string name="HgBackupFailed">Could not save the file</string>
+    <string name="HgBackupBadFile">This is not a 100gram settings file</string>
+    <string name="HgBackupExported">Settings exported</string>
+    <string name="HgBackupImported">Restored: %1$d</string>
 </resources>

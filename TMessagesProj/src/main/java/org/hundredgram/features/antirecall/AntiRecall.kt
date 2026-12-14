@@ -1,10 +1,12 @@
 package org.hundredgram.features.antirecall
 
+import org.hundredgram.HundredGram
 import org.hundredgram.HundredGramConfig
 import org.hundredgram.TelegramBridge
 import org.hundredgram.db.DeletedMessage
 import org.hundredgram.db.HundredGramDatabase
 import org.hundredgram.db.MessageEdit
+import java.io.File
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.Executors
 
@@ -32,11 +34,37 @@ object AntiRecall {
 
     val enabled: Boolean get() = HundredGramConfig.antiRecall
 
+    private const val MAX_MEDIA_BYTES = 50L * 1024 * 1024
+    private const val DAY_MS = 24L * 60 * 60 * 1000
+
+    /** App-private folder with copies of photos / files of deleted messages. */
+    val mediaDir: File get() = File(HundredGram.context.filesDir, "100gram/recalled")
+
     fun load() {
         io.execute {
             val db = HundredGramDatabase.instanceOrNull ?: return@execute
             db.deletedMessages.allKeys().forEach { (a, p, m) -> recalled.add(recalledKey(a, p, m)) }
             db.messageEdits.allKeys().forEach { (a, d, m) -> edited.add(editKey(a, d, m)) }
+            purgeExpired()
+        }
+    }
+
+    /**
+     * Applies the retention setting: kept messages older than it are deleted for real (from the
+     * chat, the journal and the saved media). Call on [runIo].
+     */
+    fun purgeExpired() {
+        val days = HundredGramConfig.antiRecallKeepDays
+        if (days <= 0) return
+        val db = HundredGramDatabase.instanceOrNull ?: return
+        val rows = db.deletedMessages.purgeOlderThan(System.currentTimeMillis() - days * DAY_MS)
+        if (rows.isEmpty()) return
+        rows.forEach { row ->
+            recalled.remove(recalledKey(row.account, row.peerKey, row.messageId))
+            row.mediaPath?.let { File(it).delete() }
+        }
+        rows.groupBy { row -> row.account to row.peerKey }.forEach { (key, list) ->
+            TelegramBridge.applyDeletions(key.first, key.second, list.map { it.messageId })
         }
     }
 
@@ -52,6 +80,8 @@ object AntiRecall {
         TelegramBridge.recallMessages(
             account, peerKey, messageIds,
             keep = { out, fromBot -> !(skipOwn && out) && !(skipBots && fromBot) },
+            mediaDir = if (HundredGramConfig.antiRecallSaveMedia) mediaDir else null,
+            maxMediaBytes = MAX_MEDIA_BYTES,
         ) { snapshots ->
             // before the chat re-binds the messages, so the mark is there on the first draw;
             // a deletion the server sends twice is stored once
@@ -62,11 +92,29 @@ object AntiRecall {
                 val now = System.currentTimeMillis()
                 fresh.forEach {
                     db.deletedMessages.insert(
-                        DeletedMessage(0, account, it.dialogId, it.messageId, it.senderId, it.date, now, it.text, it.mediaType, peerKey)
+                        DeletedMessage(0, account, it.dialogId, it.messageId, it.senderId, it.date, now, it.text, it.mediaType, peerKey, it.mediaPath)
                     )
                 }
             }
         }
+    }
+
+    /**
+     * Ids of kept messages in [dialogId]. Private chats and basic groups share the per-account
+     * id space (peerKey 0); [isChannel] null = unknown, then both kinds are returned, which only
+     * means a few more rows survive a wipe.
+     */
+    fun keptIds(account: Int, dialogId: Long, isChannel: Boolean?): List<Int> {
+        if (recalled.isEmpty()) return emptyList()
+        val prefixes = ArrayList<String>(2)
+        if (isChannel != false && dialogId < 0) prefixes.add("$account:$dialogId:")
+        if (isChannel != true) prefixes.add("$account:0:")
+        val out = ArrayList<Int>()
+        for (key in recalled) {
+            val prefix = prefixes.firstOrNull { key.startsWith(it) } ?: continue
+            key.substring(prefix.length).toIntOrNull()?.let(out::add)
+        }
+        return out
     }
 
     fun isRecalled(account: Int, channelId: Long, messageId: Int): Boolean {
@@ -101,12 +149,18 @@ object AntiRecall {
         HundredGramDatabase.instanceOrNull?.deletedMessages?.recent(limit) ?: emptyList()
 
     /**
-     * Drops the saved copies and the "deleted" marks. The messages themselves stay in the chat
-     * cache until Telegram reloads that chat. Reads the database: call on [runIo].
+     * Deletes every kept message for real: from the chats, the journal and the saved media.
+     * Reads the database: call on [runIo].
      */
     fun clearJournal() {
-        HundredGramDatabase.instanceOrNull?.deletedMessages?.clear()
+        val db = HundredGramDatabase.instanceOrNull ?: return
+        val keys = db.deletedMessages.allKeys()
+        db.deletedMessages.clear()
         recalled.clear()
+        mediaDir.deleteRecursively()
+        keys.groupBy { (a, p, _) -> a to p }.forEach { (key, list) ->
+            TelegramBridge.applyDeletions(key.first, key.second, list.map { it.third })
+        }
     }
 
     fun runIo(block: Runnable) = io.execute(block)

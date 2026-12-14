@@ -27,6 +27,7 @@ class DeletedMessageDao(private val db: HundredGramDatabase) {
         put("text", CryptoBox.encrypt(m.text))
         put("media_type", m.mediaType)
         put("peer_key", m.peerKey)
+        put("media_path", m.mediaPath)
     })
 
     /** (account, peerKey, messageId) of every recalled message, for the in-memory index. */
@@ -46,8 +47,18 @@ class DeletedMessageDao(private val db: HundredGramDatabase) {
             arrayOf(account.toString(), dialogId.toString(), limit.toString())
         ).mapAll(::map)
 
-    fun purgeOlderThan(timestampMs: Long): Int =
-        db.writableDatabase.delete("deleted_messages", "deleted_at < ?", arrayOf(timestampMs.toString()))
+    /** Deletes rows older than [timestampMs] and returns them (for their keys and media files). */
+    fun purgeOlderThan(timestampMs: Long): List<DeletedMessage> {
+        val args = arrayOf(timestampMs.toString())
+        val rows = db.readableDatabase.rawQuery("SELECT * FROM deleted_messages WHERE deleted_at < ?", args).mapAll(::map)
+        if (rows.isNotEmpty()) db.writableDatabase.delete("deleted_messages", "deleted_at < ?", args)
+        return rows
+    }
+
+    /** Every saved media path, to remove the files when the journal is cleared. */
+    fun allMediaPaths(): List<String> =
+        db.readableDatabase.rawQuery("SELECT media_path FROM deleted_messages WHERE media_path IS NOT NULL", null)
+            .mapAll { it.getString(0) }
 
     /** Newest deletions first, for the journal. */
     fun recent(limit: Int = 300): List<DeletedMessage> =
@@ -62,7 +73,7 @@ class DeletedMessageDao(private val db: HundredGramDatabase) {
         id = c.long("id"), account = c.int("account"), dialogId = c.long("dialog_id"),
         messageId = c.int("message_id"), senderId = c.long("sender_id"), date = c.int("date"),
         deletedAt = c.long("deleted_at"), text = CryptoBox.decrypt(c.blob("text")), mediaType = c.str("media_type"),
-        peerKey = c.long("peer_key"),
+        peerKey = c.long("peer_key"), mediaPath = c.str("media_path"),
     )
 }
 

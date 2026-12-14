@@ -1,6 +1,9 @@
 package org.hundredgram.ui;
 
+import android.app.Activity;
 import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.TypedValue;
@@ -19,9 +22,13 @@ import org.hundredgram.db.IceboxEntry;
 import org.hundredgram.db.Snippet;
 import org.hundredgram.features.antirecall.AntiRecall;
 import org.hundredgram.features.applock.AppLock;
+import org.hundredgram.features.backup.SettingsBackup;
+import org.hundredgram.features.filters.FilterRules;
+import org.hundredgram.features.filters.MessageFilters;
 import org.hundredgram.features.duress.Duress;
 import org.hundredgram.features.icebox.Icebox;
 import org.hundredgram.features.soberlock.SoberLock;
+import org.hundredgram.features.toast.ToastEngine;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.BuildConfig;
@@ -29,6 +36,7 @@ import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.MessagesStorage;
 import org.telegram.messenger.R;
+import org.telegram.messenger.Utilities;
 import org.telegram.messenger.browser.Browser;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.AlertDialog;
@@ -72,6 +80,10 @@ public class HundredGramSettingsActivity extends BaseNekoSettingsActivity {
     public static final int PAGE_SNIPPETS = 4;
     public static final int PAGE_ICEBOX = 5;
     public static final int PAGE_RECALLED = 6;
+    public static final int PAGE_FILTERS = 7;
+
+    private static final int REQUEST_EXPORT = 1701;
+    private static final int REQUEST_IMPORT = 1702;
 
     private static final int[] LOCK_TIMEOUTS_SEC = {0, 60, 5 * 60, 15 * 60, 60 * 60};
     private static final long[] ICE_DURATIONS_MS = {60 * 60 * 1000L, 8 * 60 * 60 * 1000L, 24 * 60 * 60 * 1000L, 7 * 24 * 60 * 60 * 1000L};
@@ -81,6 +93,7 @@ public class HundredGramSettingsActivity extends BaseNekoSettingsActivity {
     private static final int SNIPPET_ROWS = 20_000;
     private static final int JOURNAL_ROWS = 30_000;
     private static final int JOURNAL_LIMIT = 300;
+    private static final int[] RECALL_KEEP_DAYS = {0, 7, 30, 90};
 
     private final int page;
 
@@ -90,6 +103,9 @@ public class HundredGramSettingsActivity extends BaseNekoSettingsActivity {
     private final int soberPageRow = rowId++;
     private final int snippetsPageRow = rowId++;
     private final int iceboxPageRow = rowId++;
+    private final int filtersPageRow = rowId++;
+    private final int exportRow = rowId++;
+    private final int importRow = rowId++;
     private final int themesRow = rowId++;
     private final int commandsRow = rowId++;
     private final int sourceRow = rowId++;
@@ -111,11 +127,19 @@ public class HundredGramSettingsActivity extends BaseNekoSettingsActivity {
     private final int recallSkipOwnRow = rowId++;
     private final int recallSkipBotsRow = rowId++;
     private final int journalPageRow = rowId++;
+    private final int recallSaveMediaRow = rowId++;
+    private final int recallKeepRow = rowId++;
+    // filters
+    private final int filtersEnableRow = rowId++;
+    private final int filtersEditRow = rowId++;
+    private final int ignoreBlockedRow = rowId++;
     // journal
     private final int journalClearRow = rowId++;
     /** null while loading. */
     private List<DeletedMessage> journal;
     private boolean journalLoading;
+    /** Journal rows whose saved photo / file exists (row ids from the database). */
+    private final Set<Long> journalMedia = new HashSet<>();
     // protection
     private final int appLockRow = rowId++;
     private final int pinRow = rowId++;
@@ -225,6 +249,8 @@ public class HundredGramSettingsActivity extends BaseNekoSettingsActivity {
                 return LocaleController.getString(R.string.HgIcebox);
             case PAGE_RECALLED:
                 return LocaleController.getString(R.string.HgRecalledJournal);
+            case PAGE_FILTERS:
+                return LocaleController.getString(R.string.HgFilters);
             default:
                 return LocaleController.getString(R.string.HgSettings);
         }
@@ -270,6 +296,9 @@ public class HundredGramSettingsActivity extends BaseNekoSettingsActivity {
             case PAGE_RECALLED:
                 fillJournal(items);
                 break;
+            case PAGE_FILTERS:
+                fillFilters(items);
+                break;
             default:
                 fillMain(items);
                 break;
@@ -289,6 +318,7 @@ public class HundredGramSettingsActivity extends BaseNekoSettingsActivity {
         items.add(UItem.asButton(soberPageRow, R.drawable.menu_premium_clock, LocaleController.getString(R.string.HgSober), onOff(SoberLock.INSTANCE.isActiveNow(System.currentTimeMillis()))));
         items.add(UItem.asButton(snippetsPageRow, R.drawable.menu_quickreply, LocaleController.getString(R.string.HgSnippets), String.valueOf(snippets().size())));
         items.add(UItem.asButton(iceboxPageRow, R.drawable.msg_archive, LocaleController.getString(R.string.HgIcebox), String.valueOf(Icebox.INSTANCE.entries().size())));
+        items.add(UItem.asButton(filtersPageRow, R.drawable.msg_block2, LocaleController.getString(R.string.HgFilters), onOff(cfg().getMessageFiltersEnabled())));
         items.add(UItem.asShadow(null));
 
         if (appIconsCell != null) {
@@ -297,6 +327,11 @@ public class HundredGramSettingsActivity extends BaseNekoSettingsActivity {
             items.add(UItem.asButtonSubtext(themesRow, R.drawable.msg_palette, LocaleController.getString(R.string.HgThemes), LocaleController.getString(R.string.HgThemesInfo)));
             items.add(UItem.asShadow(null));
         }
+
+        items.add(UItem.asHeader(LocaleController.getString(R.string.HgBackup)));
+        items.add(UItem.asButton(exportRow, R.drawable.msg_shareout, LocaleController.getString(R.string.HgBackupExport)));
+        items.add(UItem.asButton(importRow, R.drawable.msg_download, LocaleController.getString(R.string.HgBackupImport)));
+        items.add(UItem.asShadow(LocaleController.getString(R.string.HgBackupAbout)));
 
         items.add(UItem.asHeader(LocaleController.getString(R.string.HgAbout)));
         items.add(UItem.asButton(commandsRow, R.drawable.msg_help, LocaleController.getString(R.string.HgLocalCommands)));
@@ -335,6 +370,9 @@ public class HundredGramSettingsActivity extends BaseNekoSettingsActivity {
         items.add(UItem.asCheck(recallSkipOwnRow, LocaleController.getString(R.string.HgAntiRecallSkipOwn), LocaleController.getString(R.string.HgAntiRecallSkipOwnInfo))
                 .setChecked(cfg().getAntiRecallSkipOwn()).setEnabled(recallOn));
         items.add(UItem.asCheck(recallSkipBotsRow, LocaleController.getString(R.string.HgAntiRecallSkipBots)).setChecked(cfg().getAntiRecallSkipBots()).setEnabled(recallOn));
+        items.add(UItem.asCheck(recallSaveMediaRow, LocaleController.getString(R.string.HgAntiRecallSaveMedia), LocaleController.getString(R.string.HgAntiRecallSaveMediaInfo))
+                .setChecked(cfg().getAntiRecallSaveMedia()).setEnabled(recallOn));
+        items.add(TextSettingsCellFactory.of(recallKeepRow, LocaleController.getString(R.string.HgAntiRecallKeep), keepDaysText(cfg().getAntiRecallKeepDays())));
         items.add(UItem.asButton(journalPageRow, R.drawable.msg_delete, LocaleController.getString(R.string.HgRecalledJournal)));
         items.add(UItem.asCheck(editHistoryRow, LocaleController.getString(R.string.HgEditHistory), LocaleController.getString(R.string.HgEditHistoryInfo)).setChecked(cfg().getKeepEditHistory()));
         items.add(UItem.asCheck(viewOnceRow, LocaleController.getString(R.string.HgKeepViewOnce), LocaleController.getString(R.string.HgKeepViewOnceInfo)).setChecked(cfg().getKeepViewOnce()));
@@ -428,6 +466,120 @@ public class HundredGramSettingsActivity extends BaseNekoSettingsActivity {
         items.add(UItem.asShadow(entries.isEmpty() ? AndroidUtilities.replaceTags(LocaleController.getString(R.string.HgIceboxEmpty)) : null));
     }
 
+    private void fillFilters(ArrayList<UItem> items) {
+        boolean on = cfg().getMessageFiltersEnabled();
+        FilterRules rules = MessageFilters.INSTANCE.current();
+        items.add(UItem.asCheck(filtersEnableRow, LocaleController.getString(R.string.HgFiltersEnable)).setChecked(on));
+        items.add(TextSettingsCellFactory.of(filtersEditRow, LocaleController.getString(R.string.HgFiltersEdit), String.valueOf(rules.getSize())).setEnabled(on));
+        String about = LocaleController.getString(R.string.HgFiltersAbout);
+        if (!rules.getInvalidLines().isEmpty()) {
+            about = LocaleController.formatString(R.string.HgFiltersInvalid, TextUtils.join(", ", rules.getInvalidLines())) + "\n\n" + about;
+        }
+        items.add(UItem.asShadow(AndroidUtilities.replaceTags(about)));
+        items.add(UItem.asCheck(ignoreBlockedRow, LocaleController.getString(R.string.IgnoreBlocked), LocaleController.getString(R.string.IgnoreBlockedAbout))
+                .setChecked(tw.nekomimi.nekogram.NekoConfig.ignoreBlocked));
+        items.add(UItem.asShadow(null));
+    }
+
+    private void editFilters() {
+        Context context = getParentActivity();
+        if (context == null) {
+            return;
+        }
+        AlertDialog.Builder builder = new AlertDialog.Builder(context, resourcesProvider);
+        builder.setTitle(LocaleController.getString(R.string.HgFiltersEdit));
+        builder.setMessage(LocaleController.getString(R.string.HgFiltersHint));
+        org.telegram.ui.Components.EditTextBoldCursor input = HgAlerts.createInput(context, resourcesProvider, LocaleController.getString(R.string.HgFiltersPlaceholder), false);
+        input.setText(cfg().getMessageFilters());
+        input.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE | android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        input.setMaxLines(10);
+        input.setSingleLine(false);
+        builder.setView(input);
+        builder.setCustomViewOffset(12);
+        builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
+        builder.setPositiveButton(LocaleController.getString(R.string.Save), (d, w) -> {
+            cfg().setMessageFilters(input.getText() == null ? "" : input.getText().toString());
+            refresh();
+        });
+        AlertDialog dialog = builder.create();
+        showDialog(dialog);
+        input.requestFocus();
+        input.setSelection(input.length());
+    }
+
+    private void exportSettings() {
+        Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+        intent.addCategory(Intent.CATEGORY_OPENABLE);
+        intent.setType("application/json");
+        intent.putExtra(Intent.EXTRA_TITLE, "100gram-settings.json");
+        try {
+            startActivityForResult(intent, REQUEST_EXPORT);
+        } catch (Exception e) {
+            BulletinFactory.of(this).createErrorBulletin(LocaleController.getString(R.string.HgBackupFailed)).show();
+        }
+    }
+
+    private void importSettings() {
+        Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+        intent.addCategory(Intent.CATEGORY_OPENABLE);
+        intent.setType("*/*");
+        try {
+            startActivityForResult(intent, REQUEST_IMPORT);
+        } catch (Exception e) {
+            BulletinFactory.of(this).createErrorBulletin(LocaleController.getString(R.string.HgBackupFailed)).show();
+        }
+    }
+
+    @Override
+    public void onActivityResultFragment(int requestCode, int resultCode, Intent data) {
+        if ((requestCode != REQUEST_EXPORT && requestCode != REQUEST_IMPORT) || resultCode != Activity.RESULT_OK || data == null || data.getData() == null) {
+            return;
+        }
+        Uri uri = data.getData();
+        Context context = ApplicationLoader.applicationContext;
+        boolean export = requestCode == REQUEST_EXPORT;
+        Utilities.globalQueue.postRunnable(() -> {
+            int restored = -1;
+            boolean ok;
+            try {
+                if (export) {
+                    try (java.io.OutputStream out = context.getContentResolver().openOutputStream(uri, "wt")) {
+                        out.write(SettingsBackup.INSTANCE.export().getBytes(java.nio.charset.StandardCharsets.UTF_8));
+                    }
+                } else {
+                    String json;
+                    try (java.io.InputStream in = context.getContentResolver().openInputStream(uri)) {
+                        java.io.ByteArrayOutputStream buffer = new java.io.ByteArrayOutputStream();
+                        byte[] chunk = new byte[8192];
+                        int n;
+                        while ((n = in.read(chunk)) > 0 && buffer.size() < 4 * 1024 * 1024) {
+                            buffer.write(chunk, 0, n);
+                        }
+                        json = buffer.toString("UTF-8");
+                    }
+                    restored = SettingsBackup.INSTANCE.importSettings(json);
+                }
+                ok = true;
+            } catch (Exception e) {
+                org.telegram.messenger.FileLog.e(e);
+                ok = false;
+            }
+            boolean success = ok;
+            int count = restored;
+            AndroidUtilities.runOnUIThread(() -> {
+                if (!success) {
+                    BulletinFactory.of(this).createErrorBulletin(LocaleController.getString(export ? R.string.HgBackupFailed : R.string.HgBackupBadFile)).show();
+                } else if (export) {
+                    BulletinFactory.of(this).createSimpleBulletin(R.raw.done, LocaleController.getString(R.string.HgBackupExported)).show();
+                } else {
+                    ToastEngine.INSTANCE.invalidate();
+                    BulletinFactory.of(this).createSimpleBulletin(R.raw.done, LocaleController.formatString(R.string.HgBackupImported, count)).show();
+                    refresh();
+                }
+            });
+        });
+    }
+
     private void fillJournal(ArrayList<UItem> items) {
         if (journal == null) {
             loadJournal();
@@ -445,11 +597,22 @@ public class HundredGramSettingsActivity extends BaseNekoSettingsActivity {
         for (int i = 0; i < journal.size(); i++) {
             DeletedMessage m = journal.get(i);
             String body = journalText(m);
-            String status = format.format(new Date(m.getDeletedAt())) + (TextUtils.isEmpty(body) ? "" : " · " + body);
+            String status = format.format(new Date(m.getDeletedAt())) + (journalMedia.contains(m.getId()) ? " · 📎" : "") + (TextUtils.isEmpty(body) ? "" : " · " + body);
             items.add(ChatCellFactory.of(JOURNAL_ROWS + i, m.getAccount(), m.getDialogId(), status));
         }
         items.add(UItem.asShadow(journal.size() >= JOURNAL_LIMIT
                 ? LocaleController.formatString(R.string.HgRecalledLimit, JOURNAL_LIMIT) : null));
+    }
+
+    private static String keepDaysText(int days) {
+        if (days <= 0) {
+            return LocaleController.getString(R.string.KeepMediaForever);
+        } else if (days % 30 == 0) {
+            return LocaleController.formatPluralString("Months", days / 30);
+        } else if (days % 7 == 0) {
+            return LocaleController.formatPluralString("Weeks", days / 7);
+        }
+        return LocaleController.formatPluralString("Days", days);
     }
 
     private static String journalText(DeletedMessage m) {
@@ -483,12 +646,42 @@ public class HundredGramSettingsActivity extends BaseNekoSettingsActivity {
         journalLoading = true;
         AntiRecall.INSTANCE.runIo(() -> {
             List<DeletedMessage> list = AntiRecall.INSTANCE.journal(JOURNAL_LIMIT);
+            Set<Long> withMedia = new HashSet<>();
+            for (DeletedMessage m : list) {
+                if (m.getMediaPath() != null && new java.io.File(m.getMediaPath()).exists()) {
+                    withMedia.add(m.getId());
+                }
+            }
             AndroidUtilities.runOnUIThread(() -> {
+                journalMedia.clear();
+                journalMedia.addAll(withMedia);
                 journal = list;
                 journalLoading = false;
                 refresh();
             });
         });
+    }
+
+    private void onJournalClick(View view, DeletedMessage m) {
+        if (!journalMedia.contains(m.getId())) {
+            openJournalEntry(m);
+            return;
+        }
+        java.io.File file = new java.io.File(m.getMediaPath());
+        boolean photo = m.getMediaType() != null && m.getMediaType().contains("Photo");
+        ItemOptions options = ItemOptions.makeOptions(this, view).setScrimViewBackground(listView.getClipBackground(view));
+        options.add(R.drawable.msg_message, LocaleController.getString(R.string.HgRecalledOpenChat), () -> openJournalEntry(m));
+        options.add(R.drawable.msg_openin, LocaleController.getString(R.string.OpenFile), () ->
+                AndroidUtilities.openForView(file, file.getName(), null, getParentActivity(), resourcesProvider, false));
+        options.add(R.drawable.msg_download, LocaleController.getString(photo ? R.string.SaveToGallery : R.string.SaveToDownloads), () -> {
+            String name = file.getName();
+            String mime = android.webkit.MimeTypeMap.getSingleton().getMimeTypeFromExtension(
+                    name.lastIndexOf('.') >= 0 ? name.substring(name.lastIndexOf('.') + 1).toLowerCase(Locale.ROOT) : "");
+            boolean video = mime != null && mime.startsWith("video/");
+            org.telegram.messenger.MediaController.saveFile(file.getAbsolutePath(), getParentActivity(), photo || video ? (video ? 1 : 0) : 2, photo || video ? null : name, mime, uri -> AndroidUtilities.runOnUIThread(() ->
+                    BulletinFactory.of(this).createSimpleBulletin(R.raw.done, LocaleController.getString(R.string.HgRecalledSaved)).show()));
+        });
+        options.setMinWidth(190).show();
     }
 
     private void openJournalEntry(DeletedMessage m) {
@@ -530,7 +723,7 @@ public class HundredGramSettingsActivity extends BaseNekoSettingsActivity {
         if (id >= JOURNAL_ROWS) {
             int index = id - JOURNAL_ROWS;
             if (journal != null && index < journal.size()) {
-                openJournalEntry(journal.get(index));
+                onJournalClick(view, journal.get(index));
             }
             return;
         }
@@ -560,11 +753,43 @@ public class HundredGramSettingsActivity extends BaseNekoSettingsActivity {
             presentFragment(new HundredGramSettingsActivity(PAGE_SNIPPETS));
         } else if (id == iceboxPageRow) {
             presentFragment(new HundredGramSettingsActivity(PAGE_ICEBOX));
+        } else if (id == filtersPageRow) {
+            presentFragment(new HundredGramSettingsActivity(PAGE_FILTERS));
+        } else if (id == filtersEnableRow) {
+            cfg().setMessageFiltersEnabled(!cfg().getMessageFiltersEnabled());
+            refresh();
+        } else if (id == filtersEditRow) {
+            editFilters();
+        } else if (id == ignoreBlockedRow) {
+            tw.nekomimi.nekogram.NekoConfig.toggleIgnoreBlocked();
+            refresh();
+        } else if (id == exportRow) {
+            exportSettings();
+        } else if (id == importRow) {
+            importSettings();
         } else if (id == journalPageRow) {
             presentFragment(new HundredGramSettingsActivity(PAGE_RECALLED));
         } else if (id == recallSkipOwnRow) {
             cfg().setAntiRecallSkipOwn(!cfg().getAntiRecallSkipOwn());
             refresh();
+        } else if (id == recallSaveMediaRow) {
+            cfg().setAntiRecallSaveMedia(!cfg().getAntiRecallSaveMedia());
+            refresh();
+        } else if (id == recallKeepRow) {
+            ArrayList<String> entries = new ArrayList<>();
+            int checked = 0;
+            for (int i = 0; i < RECALL_KEEP_DAYS.length; i++) {
+                entries.add(keepDaysText(RECALL_KEEP_DAYS[i]));
+                if (RECALL_KEEP_DAYS[i] == cfg().getAntiRecallKeepDays()) {
+                    checked = i;
+                }
+            }
+            showPopup(entries, checked, item, view, i -> {
+                cfg().setAntiRecallKeepDays(RECALL_KEEP_DAYS[i]);
+                AntiRecall.INSTANCE.runIo(AntiRecall.INSTANCE::purgeExpired);
+                journal = null;
+                refresh();
+            });
         } else if (id == recallSkipBotsRow) {
             cfg().setAntiRecallSkipBots(!cfg().getAntiRecallSkipBots());
             refresh();

@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 100gram strings. Author: Tool Exe. -->
+<resources>
+    <string name="HgSettings">100gram</string>
+    <string name="HgSettingsInfo">Ghost Mode, блокування, тверезий режим</string>
+    <string name="HgPreferences">Налаштування 100gram</string>
+    <string name="HgVersion">%1$s · автор %2$s</string>
+
+    <string name="HgOn">Увімк.</string>
+    <string name="HgOff">Вимк.</string>
+    <string name="HgSoon">Незабаром</string>
+    <string name="HgSaved">Збережено</string>
+    <string name="HgAddChat">Додати чат</string>
+    <string name="HgRemoveChat">Прибрати зі списку</string>
+    <string name="HgChatsCount">Чатів: %1$d</string>
+    <string name="HgNoChats">Поки немає чатів</string>
+    <string name="HgUnknownChat">Чат %1$d</string>
+
+    <!-- Ghost Mode -->
+    <string name="HgGhost">Ghost Mode</string>
+    <string name="HgGhostAbout">Telegram не дізнається, що ви в мережі, друкуєте, читаєте повідомлення чи дивитеся історії. У вас чати, як і раніше, позначаються прочитаними.</string>
+    <string name="HgGhostEnable">Увімкнути Ghost Mode</string>
+    <string name="HgGhostWhat">Що приховувати</string>
+    <string name="HgGhostHideOnline">Приховувати «в мережі»</string>
+    <string name="HgGhostHideTyping">Приховувати «друкує…»</string>
+    <string name="HgGhostHideRead">Не надсилати прочитання</string>
+    <string name="HgGhostHideStories">Невидимий перегляд історій</string>
+    <string name="HgGhostReadOnReply">Прочитати під час відповіді</string>
+    <string name="HgGhostReadOnReplyInfo">Співрозмовник побачить прочитання, щойно ви надішлете повідомлення в цей чат</string>
+    <string name="HgGhostWhitelist">Винятки</string>
+    <string name="HgGhostWhitelistAbout">На ці чати Ghost Mode не діє. Також можна написати **..ghost** у будь-якому чаті.</string>
+    <string name="HgAntiRecall">Зберігати видалені повідомлення</string>
+    <string name="HgEditHistory">Зберігати історію редагувань</string>
+    <string name="HgAntiRecallInfo">Видалені співрозмовником повідомлення залишаються в чаті з позначкою «видалено»</string>
+    <string name="HgEditHistoryInfo">Попередні версії відредагованих повідомлень зберігаються</string>
+    <string name="HgAntiRecallSkipOwn">Видаляти мої повідомлення</string>
+    <string name="HgAntiRecallSkipOwnInfo">Якщо ви видалили своє повідомлення з іншого пристрою, воно зникне й тут</string>
+    <string name="HgAntiRecallSkipBots">Видаляти повідомлення ботів</string>
+    <string name="HgRecalledJournal">Видалені повідомлення</string>
+    <string name="HgRecalledEmpty">Тут поки порожньо.\n\nСюди потрапляють повідомлення, які співрозмовник або адміни видалили, поки ввімкнено **Anti-Recall**.</string>
+    <string name="HgRecalledCount">Збережено повідомлень: %1$d</string>
+    <string name="HgRecalledLimit">Показано останні %1$d.</string>
+    <string name="HgRecalledClear">Очистити журнал</string>
+    <string name="HgRecalledClearInfo">Усі збережені видалені повідомлення буде видалено остаточно: з чатів, із журналу, разом зі збереженими фото та файлами.</string>
+    <string name="HgRecalledOtherAccount">Повідомлення збережено в іншому акаунті. Перемкніться на нього, щоб відкрити чат.</string>
+    <string name="HgRecalledMedia">Медіа</string>
+    <string name="HgAntiRecallSaveMedia">Зберігати фото й файли</string>
+    <string name="HgAntiRecallSaveMediaInfo">Копія видаленого фото чи файлу (до 50 МБ) залишається в журналі</string>
+    <string name="HgAntiRecallKeep">Зберігати видалені повідомлення</string>
+    <string name="HgRecalledOpenChat">Показати в чаті</string>
+    <string name="HgRecalledSaved">Збережено</string>
+    <string name="HgAntiRecallAbout">Зберігається лише на цьому пристрої: тексти зашифровані, фото й файли лежать у закритій папці застосунку. Повідомлення, які ви видаляєте самі на цьому пристрої, видаляються як звичайно. Історію редагувань можна відкрити довгим натисканням на повідомлення.</string>
+    <string name="HgEditHistoryTitle">Історія редагувань</string>
+    <string name="HgEditHistoryVersion">Версія %1$d · до %2$s</string>
+    <string name="HgEditHistoryCurrent">Зараз</string>
+    <string name="HgEditHistoryEmpty">(без тексту)</string>
+    <string name="HgRecalledMark">видалено</string>
+    <string name="HgKeepViewOnce">Зберігати одноразові медіа</string>
+    <string name="HgKeepViewOnceInfo">Фото, відео, голосові та кружечки «на один перегляд» відкриваються як звичайні, не видаляються, і їх можна зберегти</string>
+
+    <!-- Protection -->
+    <string name="HgProtection">Захист</string>
+    <string name="HgAppLock">Блокування застосунку</string>
+    <string name="HgAppLockOn">Для входу в 100gram потрібен PIN-код</string>
+    <string name="HgAppLockNoPin">Спершу задайте PIN-код</string>
+    <string name="HgPinChange">Змінити PIN-код</string>
+    <string name="HgPinSet">Задати PIN-код</string>
+    <string name="HgPinNew">Новий PIN-код</string>
+    <string name="HgPinRepeat">Повторіть PIN-код</string>
+    <string name="HgPinMismatch">PIN-коди не збігаються</string>
+    <string name="HgPinTooShort">Мінімум 4 цифри</string>
+    <string name="HgPinSaved">PIN-код збережено</string>
+    <string name="HgBiometric">Розблокування відбитком</string>
+    <string name="HgLockTimeout">Автоблокування</string>
+    <string name="HgLockTimeoutImmediately">Одразу</string>
+    <string name="HgLockTimeoutMinutes">Через %1$d хв</string>
+    <string name="HgDuress">Хибний PIN-код</string>
+    <string name="HgDuressSet">Задано</string>
+    <string name="HgDuressNotSet">Не задано</string>
+    <string name="HgDuressRemove">Видалити хибний PIN-код</string>
+    <string name="HgDuressAbout">Другий PIN-код. Якщо ввести його, 100gram відкриється як звичайно, але чати зі списку нижче буде приховано. Додайте чат тут або напишіть у ньому **..secret**.</string>
+    <string name="HgDuressChats">Приховуються за хибного PIN</string>
+    <string name="HgScreen">Екран</string>
+    <string name="HgStreamer">Режим стримера</string>
+    <string name="HgStreamerInfo">Забороняє знімки екрана й ховає вміст 100gram у «Нещодавніх»</string>
+    <string name="HgSecureScreen">Заборона знімків екрана</string>
+
+    <!-- Lock screen -->
+    <string name="HgLockEnterPin">Введіть PIN-код</string>
+    <string name="HgLockWrongPin">Неправильний PIN-код</string>
+    <string name="HgLockWrongPinLeft">Неправильний PIN-код. Залишилося спроб: %1$d</string>
+    <string name="HgLockTooManyAttempts">Забагато спроб. Повторіть через %1$s</string>
+    <string name="HgLockBiometricTitle">Розблокувати 100gram</string>
+    <string name="HgLockBiometricUnavailable">Відбиток недоступний</string>
+
+    <!-- Sober mode -->
+    <string name="HgSober">Тверезий режим</string>
+    <string name="HgSoberAbout">Блокує надсилання повідомлень і дзвінки у вибрані чати. Вимкнути достроково можна, лише розвʼязавши три задачі.</string>
+    <string name="HgSoberManual">Увімкнути зараз</string>
+    <string name="HgSoberSchedule">За розкладом</string>
+    <string name="HgSoberFrom">З</string>
+    <string name="HgSoberTo">До</string>
+    <string name="HgSoberBlockCalls">Блокувати дзвінки</string>
+    <string name="HgSoberActiveNow">Тверезий режим зараз активний</string>
+    <string name="HgSoberUnlockedUntil">Розблоковано до %1$s</string>
+    <string name="HgSoberUnlockEarly">Розблокувати на 30 хвилин</string>
+    <string name="HgSoberChats">Чати</string>
+    <string name="HgSoberChatsAll">Якщо список порожній, режим діє на всі чати. Також можна написати **..sober** у будь-якому чаті.</string>
+    <string name="HgSoberBlockedSend">Тверезий режим: надсилання в цей чат заблоковано</string>
+    <string name="HgSoberBlockedCall">Тверезий режим: дзвінки заблоковано</string>
+    <string name="HgSoberEarlyHint">Розблокувати достроково на 30 хвилин можна після короткої перевірки.</string>
+    <string name="HgSoberTakeTest">Пройти перевірку</string>
+    <string name="HgSoberNotNow">Не зараз</string>
+    <string name="HgSoberQuiz">Коротка перевірка</string>
+    <string name="HgSoberCheck">Перевірити</string>
+    <string name="HgSoberUnlocked">Розблоковано на 30 хвилин</string>
+    <string name="HgSoberWrong">Неправильно. Спробуйте пізніше</string>
+    <string name="HgQuizArithmetic">%1$d × %2$d − %3$d = ?</string>
+    <string name="HgQuizSequence">Продовжте ряд: %1$s, …</string>
+    <string name="HgQuizTyping">Введіть точно: %1$s</string>
+
+    <!-- Snippets -->
+    <string name="HgSnippets">Тост (сніпети)</string>
+    <string name="HgSnippetsAbout">Напишіть команду й пробіл у полі введення — вона заміниться текстом. Підстановки: {date}, {time}.</string>
+    <string name="HgSnippetsEnable">Автозаміна в полі введення</string>
+    <string name="HgSnippetAdd">Додати сніпет</string>
+    <string name="HgSnippetNew">Новий сніпет</string>
+    <string name="HgSnippetEdit">Сніпет</string>
+    <string name="HgSnippetCommand">Команда, наприклад /ш</string>
+    <string name="HgSnippetText">Текст</string>
+    <string name="HgSnippetInvalid">Команда без пробілів, текст не може бути порожнім</string>
+
+    <!-- Icebox -->
+    <string name="HgIcebox">Заморожування</string>
+    <string name="HgIceboxEnable">Приховувати заморожені чати</string>
+    <string name="HgIceboxAbout">Локальна полиця для чатів: заморожений чат зникає зі списку й сам повертається за таймером. На сервер нічого не надсилається.</string>
+    <string name="HgIceboxFrozen">Заморожені чати</string>
+    <string name="HgIceboxEmpty">Порожньо. Додайте чат або напишіть **..ice 2h** у будь-якому чаті (s/m/h/d).</string>
+    <string name="HgIceboxReturns">Повернеться %1$s</string>
+    <string name="HgIceboxUnfreeze">Повернути зараз</string>
+    <string name="HgIceboxFreezeFor">Заморозити на</string>
+    <string name="HgIceboxHour">1 годину</string>
+    <string name="HgIcebox8Hours">8 годин</string>
+    <string name="HgIceboxDay">1 день</string>
+    <string name="HgIceboxWeek">1 тиждень</string>
+    <string name="HgIceboxFrozenToast">Чат заморожено</string>
+
+    <!-- Quick shot -->
+    <string name="HgQuickShot">Шот</string>
+    <string name="HgQuickShotTimer">Таймер автовидалення</string>
+    <string name="HgSeconds">%1$d с</string>
+
+    <!-- Appearance -->
+    <string name="HgAppIcon">Іконка застосунку</string>
+    <string name="HgIconClassic">100g Classic</string>
+    <string name="HgIconFrost">Crystal Frost</string>
+    <string name="HgIconBlack">Black Label</string>
+    <string name="HgIconSilver">Silver Shot</string>
+    <string name="HgIconChanged">Іконка зміниться за кілька секунд</string>
+    <string name="HgThemes">Теми Crystal Frost і Black Label</string>
+    <string name="HgThemesInfo">Файли .attheme на сторінці релізу</string>
+
+    <!-- About -->
+    <string name="HgAbout">Про застосунок</string>
+    <string name="HgLocalCommands">Локальні команди</string>
+    <string name="HgLocalCommandsAbout">Вводяться в будь-якому чаті й нікуди не надсилаються:\n**..ice 2h** — заморозити чат\n**..sober** — тверезий режим для чату\n**..ghost** — виняток Ghost Mode\n**..secret** — приховувати за хибного PIN</string>
+    <string name="HgSourceCode">Вихідний код</string>
+    <string name="HgReleases">Релізи</string>
+
+    <!-- Local command replies -->
+    <string name="HgCmdIce">Чат заморожено до %1$s</string>
+    <string name="HgCmdSoberOn">Чат додано до тверезого режиму</string>
+    <string name="HgCmdSoberOff">Чат прибрано з тверезого режиму</string>
+    <string name="HgCmdGhostOn">Чат додано до винятків Ghost Mode</string>
+    <string name="HgCmdGhostOff">Чат прибрано з винятків Ghost Mode</string>
+    <string name="HgCmdSecretOn">Чат буде приховано за хибного PIN</string>
+    <string name="HgCmdSecretOff">Чат більше не приховується</string>
+    <string name="HgUpdates">Оновлення</string>
+    <string name="HgUpdateCheck">Перевірити оновлення</string>
+    <string name="HgUpdateChecking">Перевірка…</string>
+    <string name="HgUpdateAuto">Перевіряти автоматично</string>
+    <string name="HgUpdateAvailable">Доступне оновлення</string>
+    <string name="HgUpdateVersions">100gram %1$s → %2$s</string>
+    <string name="HgUpdateDownload">Завантажити</string>
+    <string name="HgUpdateLater">Пізніше</string>
+    <string name="HgUpdateSkip">Пропустити версію</string>
+    <string name="HgUpdateLatest">У вас остання версія</string>
+    <string name="HgUpdateFailed">Не вдалося перевірити оновлення</string>
+    <string name="HgFilters">Фільтри повідомлень</string>
+    <string name="HgFiltersEnable">Приховувати збіги</string>
+    <string name="HgFiltersEdit">Слова для фільтра</string>
+    <string name="HgFiltersAbout">Вхідні повідомлення зі словом із фільтра згортаються під спойлер, як повідомлення заблокованих. Діє на щойно завантажені повідомлення; ваші повідомлення ніколи не приховуються.</string>
+    <string name="HgFiltersInvalid">Пропущено помилкові шаблони: %1$s</string>
+    <string name="HgFiltersHint">Одне слово чи фраза на рядок. Шукаються цілі слова без урахування регістру. Регулярний вираз — у вигляді /шаблон/. Рядки, що починаються з #, не враховуються.</string>
+    <string name="HgFiltersPlaceholder">казино\n/крипт.*бонус/</string>
+    <string name="HgBackup">Резервна копія</string>
+    <string name="HgBackupExport">Експорт налаштувань</string>
+    <string name="HgBackupImport">Імпорт налаштувань</string>
+    <string name="HgBackupAbout">Файл JSON із налаштуваннями 100gram, списками й сніпетами. PIN-коди, приховані чати та стан блокування до нього не потрапляють.</string>
+    <string name="HgBackupFailed">Не вдалося зберегти файл</string>
+    <string name="HgBackupBadFile">Це не файл налаштувань 100gram</string>
+    <string name="HgBackupExported">Налаштування експортовано</string>
+    <string name="HgBackupImported">Відновлено: %1$d</string>
+</resources>

@@ -65,6 +65,23 @@ object HundredGramHooks {
             null
         }
 
+    /**
+     * MessagesStorage.overwriteChannel() / clearLocalDatabase(): these wipe a chat's local
+     * messages (a channel that was offline too long, "clear local database"). Messages kept by
+     * Anti-Recall are not on the server any more, so they are left in place:
+     * returns " AND mid NOT IN (...)" for the DELETE, or "".
+     */
+    @JvmStatic
+    fun keepRecalledSql(account: Int, dialogId: Long): String = safe("") {
+        val ids = AntiRecall.keptIds(account, dialogId, TelegramBridge.isChannel(account, dialogId))
+        if (ids.isEmpty()) "" else ids.joinToString(",", " AND mid NOT IN (", ")")
+    }
+
+    /** MessageFilterHelper.shouldBlockMessage(): incoming message text matches a 100gram filter. */
+    @JvmStatic
+    fun isFilteredText(out: Boolean, text: CharSequence?): Boolean =
+        safe(false) { org.hundredgram.features.filters.MessageFilters.isFiltered(out, text) }
+
     /** MessagesController.processUpdateArray, TL_updateEditMessage / TL_updateEditChannelMessage. */
     @JvmStatic
     fun onMessageEdited(account: Int, dialogId: Long, messageId: Int, editDate: Int, newText: String?) =

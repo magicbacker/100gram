@@ -41,10 +41,15 @@
     <string name="HgRecalledCount">Сохранено сообщений: %1$d</string>
     <string name="HgRecalledLimit">Показаны последние %1$d.</string>
     <string name="HgRecalledClear">Очистить журнал</string>
-    <string name="HgRecalledClearInfo">Сохранённые копии удалённых сообщений и отметки «удалено» будут стёрты. Сообщения, которые ещё лежат в кэше чата, пропадут, когда Telegram перезагрузит чат.</string>
+    <string name="HgRecalledClearInfo">Все сохранённые удалённые сообщения будут удалены окончательно: из чатов, из журнала, вместе с сохранёнными фото и файлами.</string>
     <string name="HgRecalledOtherAccount">Сообщение сохранено в другом аккаунте. Переключитесь на него, чтобы открыть чат.</string>
     <string name="HgRecalledMedia">Медиа</string>
-    <string name="HgAntiRecallAbout">Хранится только на этом устройстве, в зашифрованном виде. Сообщения, которые вы удаляете сами на этом устройстве, удаляются как обычно. Историю правок можно открыть долгим нажатием на сообщение.</string>
+    <string name="HgAntiRecallSaveMedia">Сохранять фото и файлы</string>
+    <string name="HgAntiRecallSaveMediaInfo">Копия удалённого фото или файла (до 50 МБ) остаётся в журнале</string>
+    <string name="HgAntiRecallKeep">Хранить удалённые сообщения</string>
+    <string name="HgRecalledOpenChat">Показать в чате</string>
+    <string name="HgRecalledSaved">Сохранено</string>
+    <string name="HgAntiRecallAbout">Хранится только на этом устройстве: тексты зашифрованы, фото и файлы лежат в закрытой папке приложения. Сообщения, которые вы удаляете сами на этом устройстве, удаляются как обычно. Историю правок можно открыть долгим нажатием на сообщение.</string>
     <string name="HgEditHistoryTitle">История правок</string>
     <string name="HgEditHistoryVersion">Версия %1$d · до %2$s</string>
     <string name="HgEditHistoryCurrent">Сейчас</string>
@@ -181,4 +186,19 @@
     <string name="HgUpdateSkip">Пропустить версию</string>
     <string name="HgUpdateLatest">У вас последняя версия</string>
     <string name="HgUpdateFailed">Не удалось проверить обновления</string>
+    <string name="HgFilters">Фильтры сообщений</string>
+    <string name="HgFiltersEnable">Скрывать совпадения</string>
+    <string name="HgFiltersEdit">Слова для фильтра</string>
+    <string name="HgFiltersAbout">Входящие сообщения со словом из фильтра сворачиваются под спойлер, как сообщения заблокированных. Действует на заново загруженные сообщения; ваши сообщения никогда не скрываются.</string>
+    <string name="HgFiltersInvalid">Пропущены ошибочные шаблоны: %1$s</string>
+    <string name="HgFiltersHint">Одно слово или фраза на строку. Ищутся целые слова без учёта регистра. Регулярное выражение — в виде /шаблон/. Строки, начинающиеся с #, не учитываются.</string>
+    <string name="HgFiltersPlaceholder">казино\n/крипт.*бонус/</string>
+    <string name="HgBackup">Резервная копия</string>
+    <string name="HgBackupExport">Экспорт настроек</string>
+    <string name="HgBackupImport">Импорт настроек</string>
+    <string name="HgBackupAbout">Файл JSON с настройками 100gram, списками и сниппетами. PIN-коды, скрытые чаты и состояние блокировки в него не попадают.</string>
+    <string name="HgBackupFailed">Не удалось сохранить файл</string>
+    <string name="HgBackupBadFile">Это не файл настроек 100gram</string>
+    <string name="HgBackupExported">Настройки экспортированы</string>
+    <string name="HgBackupImported">Восстановлено: %1$d</string>
 </resources>

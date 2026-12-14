@@ -36,6 +36,9 @@ public class MessageFilterHelper {
         if (message.messageOwner == null || message.storyItem != null) {
             return false;
         }
+        if (org.hundredgram.HundredGramHooks.isFilteredText(message.messageOwner.out, message.messageOwner.message)) { // 100gram
+            return true;
+        }
         if (!NekoConfig.ignoreBlocked) {
             return false;
         }

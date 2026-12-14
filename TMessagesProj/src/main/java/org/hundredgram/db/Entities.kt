@@ -12,6 +12,8 @@ data class DeletedMessage(
     val mediaType: String?,
     /** 0 for private chats / basic groups, -channelId for channels (see HundredGramDatabase v2). */
     val peerKey: Long = 0,
+    /** Saved copy of the photo / file, if any (it may still be downloading or have failed). */
+    val mediaPath: String? = null,
 )
 
 data class MessageEdit(

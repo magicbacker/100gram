@@ -218,7 +218,7 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
         } else if (id == donateRow) {
             presentFragment(new NekoDonateActivity());
         } else if (id == translationRow) {
-            Browser.openUrl(getParentActivity(), "https://neko.crowdin.com/nekogram");
+            Browser.openUrl(getParentActivity(), org.hundredgram.HundredGram.REPO_URL); // 100gram
         } else if (id == websiteRow) {
             Browser.openUrl(getParentActivity(), org.hundredgram.HundredGram.REPO_URL);
         } else if (id == sourceCodeRow) {

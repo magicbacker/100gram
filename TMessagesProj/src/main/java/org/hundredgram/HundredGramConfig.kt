@@ -17,6 +17,16 @@ object HundredGramConfig {
         if (prefs == null) prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
     }
 
+    /** Bumped when prefs are replaced underneath (settings import): in-memory caches re-read. */
+    @Volatile
+    internal var generation = 0
+        private set
+
+    internal fun reloadCaches() {
+        keepViewOnceCache = null
+        generation++
+    }
+
     // --- Ghost Mode (NullcoreGram-style) ---
     var ghostMode by BoolPref("ghost_mode", false)
     var ghostHideOnline by BoolPref("ghost_hide_online", true)
@@ -32,6 +42,10 @@ object HundredGramConfig {
     /** Apply deletions of my own messages (other devices) and of bot messages as usual. */
     var antiRecallSkipOwn by BoolPref("anti_recall_skip_own", true)
     var antiRecallSkipBots by BoolPref("anti_recall_skip_bots", true)
+    /** Copy photos and files of deleted messages (up to 50 MB each) to app-private storage. */
+    var antiRecallSaveMedia by BoolPref("anti_recall_save_media", true)
+    /** How long deleted messages are kept, in days; 0 = forever. Older ones are deleted for real. */
+    var antiRecallKeepDays by IntPref("anti_recall_keep_days", 0)
 
     /**
      * View-once / timed photos, videos, voice and round messages behave like normal media
@@ -90,6 +104,11 @@ object HundredGramConfig {
     // --- Icebox ---
     var iceboxEnabled by BoolPref("icebox_enabled", true)
 
+    // --- Message filters (AyuGram-style) ---
+    var messageFiltersEnabled by BoolPref("message_filters_enabled", false)
+    /** One word, phrase or /regex/ per line. */
+    var messageFilters by StringPref("message_filters", "")
+
     // --- Appearance ---
     var launcherIcon by StringPref("launcher_icon", "classic")
 }
@@ -133,15 +152,19 @@ private class StringPref(private val key: String, private val def: String? = nul
 private class LongSetPref(private val key: String) : ReadWriteProperty<Any?, Set<Long>> {
     @Volatile
     private var cache: Set<Long>? = null
+    @Volatile
+    private var cacheGeneration = -1
 
     override fun getValue(thisRef: Any?, property: KProperty<*>): Set<Long> {
-        cache?.let { return it }
+        if (cacheGeneration == HundredGramConfig.generation) cache?.let { return it }
         val raw = HundredGramConfig.prefs?.getStringSet(key, emptySet()) ?: emptySet()
+        cacheGeneration = HundredGramConfig.generation
         return raw.mapNotNull { it.toLongOrNull() }.toSet().also { cache = it }
     }
 
     override fun setValue(thisRef: Any?, property: KProperty<*>, value: Set<Long>) {
         cache = value.toSet()
+        cacheGeneration = HundredGramConfig.generation
         HundredGramConfig.prefs?.edit()?.putStringSet(key, value.map { it.toString() }.toSet())?.apply()
     }
 }
