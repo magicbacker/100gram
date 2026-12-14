@@ -183,14 +183,14 @@
     <string name="TabletMode">Modo tablet</string>
     <string name="TabletModeAuto">Auto</string>
     <string name="DeleteAllFromSelfDone">Todos tus mensajes han sido borrados</string>
-    <string name="UnknownNekoSettingsOption">No existe esa opción en los Ajustes de Neko.</string>
+    <string name="UnknownNekoSettingsOption">No existe esa opción en los Ajustes de 100gram.</string>
     <string name="ProviderYouDaoTranslate">Traductor YouDao</string>
     <string name="ProviderBaiduTranslate">Traductor Baidu</string>
     <string name="ProviderSogouTranslate">Traductor Sogou</string>
     <string name="Translated">traducido</string>
     <string name="PasscodeNeeded">Primero tienes que activar el código de bloqueo</string>
     <string name="PasscodeNeko">Código de acceso</string>
-    <string name="PasscodeShowInSettings">Mostrar en Ajustes Neko</string>
+    <string name="PasscodeShowInSettings">Mostrar en Ajustes 100gram</string>
     <string name="PasscodeShowInSettingsAbout">Después de ocultar, puede **SOLO** abrir esta página por enlace:</string>
     <string name="PasscodeSet">Establecer código</string>
     <string name="PasscodeEdit">Cambiar contraseña</string>
@@ -272,7 +272,7 @@
     <string name="NavigationAnimationBezier">Clásica</string>
     <string name="NavigationAnimationSpring">Natural</string>
     <string name="CloudConfig">Ajustes de la nube</string>
-    <string name="CloudConfigDesc">Guarda tus ajustes de Neko en la nube de Telegram.</string>
+    <string name="CloudConfigDesc">Guarda tus ajustes de 100gram en la nube de Telegram.</string>
     <string name="CloudConfigLastSyncDate">Última sincronización</string>
     <string name="CloudConfigCloudDate">Nube %1$s</string>
     <string name="CloudConfigSyncDateNever">nunca</string>
@@ -282,7 +282,7 @@
     <string name="CloudConfigRestoreShort">Restaurar</string>
     <string name="CloudConfigSyncing">Sincronizando...</string>
     <string name="CloudConfigAutoSync">Sincronización automática</string>
-    <string name="CloudConfigAutoSyncDesc">. Sincronizar después de modificar la configuración de Neko.</string>
+    <string name="CloudConfigAutoSyncDesc">. Sincronizar después de modificar la configuración de 100gram.</string>
     <string name="CloudConfigSyncFailed">Error al sincronizar los ajustes en la nube.</string>
     <string name="CloudConfigRestoreFailed">Error al restaurar los ajustes desde la nube.</string>
     <string name="ReducedColors">Reducir colores</string>
@@ -342,7 +342,7 @@
     <string name="PassQRNewPassword">Protege este código QR con una contraseña</string>
     <string name="ConfirmNewPassword">Confirmar contraseña</string>
     <string name="PassQRAbout">Guarda tu clave de acceso como un código QR cifrado. Puedes escanearlo para iniciar sesión en otro dispositivo.</string>
-    <string name="PassQREncryption">Escanea con Nekogram para iniciar sesión.</string>
+    <string name="PassQREncryption">Escanea con 100gram para iniciar sesión.</string>
     <string name="InvalidPassQr">QR de clave de acceso no válido</string>
     <!-- Accessibility -->
     <string name="AccessibilitySettings">Ajustes de accesibilidad</string>

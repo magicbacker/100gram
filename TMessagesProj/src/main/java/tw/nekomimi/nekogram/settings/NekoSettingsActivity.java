@@ -310,11 +310,9 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
             fragment.scrollToRow("useSystemEmoji", null);
         }));
 
-        searchResultList.add(new SearchResult(20000, LocaleController.getString(R.string.OfficialChannel), "@" + LocaleController.getString(R.string.OfficialChannelUsername), R.drawable.msg2_help, () -> getMessagesController().openByUserName(LocaleController.getString(R.string.OfficialChannelUsername), this, 1)));
-        searchResultList.add(new SearchResult(20001, LocaleController.getString(R.string.OfficialSite), "nekogram.app", R.drawable.msg2_help, () -> Browser.openUrl(getParentActivity(), "https://nekogram.app")));
-        searchResultList.add(new SearchResult(20002, LocaleController.getString(R.string.ViewSourceCode), "GitHub", R.drawable.msg2_help, () -> Browser.openUrl(getParentActivity(), "https://github.com/Nekogram/Nekogram")));
-        searchResultList.add(new SearchResult(20003, LocaleController.getString(R.string.Translation), LocaleController.getString(R.string.TranslationAbout), R.drawable.msg2_help, () -> Browser.openUrl(getParentActivity(), "https://neko.crowdin.com/nekogram")));
-        searchResultList.add(new SearchResult(20004, LocaleController.getString(R.string.Donate), LocaleController.getString(R.string.DonateAbout), R.drawable.msg2_help, () -> presentFragment(new NekoDonateActivity())));
+        // 100gram: only 100gram links (no Nekogram channel, site, translation or donations)
+        searchResultList.add(new SearchResult(20001, LocaleController.getString(R.string.OfficialSite), org.hundredgram.HundredGram.REPO_URL.replace("https://", ""), R.drawable.msg2_help, () -> Browser.openUrl(getParentActivity(), org.hundredgram.HundredGram.REPO_URL)));
+        searchResultList.add(new SearchResult(20002, LocaleController.getString(R.string.ViewSourceCode), "GitHub", R.drawable.msg2_help, () -> Browser.openUrl(getParentActivity(), org.hundredgram.HundredGram.REPO_URL)));
 
         return searchResultList;
     }

@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="NekoSettings">Neko sozlamalari</string>
     <string name="PreferIPv6">IPv6 orqali ulanish afzalroq</string>
     <string name="MessageMenu">Xabarlar menyusi</string>
     <string name="HidePhone">Telefon raqamimni yashirish</string>
@@ -183,14 +182,14 @@
     <string name="TabletMode">Ekran rejimi</string>
     <string name="TabletModeAuto">Avto</string>
     <string name="DeleteAllFromSelfDone">Barcha xabarlaringiz o\'chirib tashlandi</string>
-    <string name="UnknownNekoSettingsOption">Boshqa Neko sozlamalari mavjud emas.</string>
+    <string name="UnknownNekoSettingsOption">Boshqa 100gram sozlamalari mavjud emas.</string>
     <string name="ProviderYouDaoTranslate">YouDao Tarjimon</string>
     <string name="ProviderBaiduTranslate">Baidu Tarjimon</string>
     <string name="ProviderSogouTranslate">Sogou Tarjimon</string>
     <string name="Translated">tarjima qilindi</string>
     <string name="PasscodeNeeded">Avval parolli qulflashni yoqishingiz kerak</string>
     <string name="PasscodeNeko">Parol</string>
-    <string name="PasscodeShowInSettings">Neko sozlamalarida ko\'rsatish</string>
+    <string name="PasscodeShowInSettings">100gram sozlamalarida ko\'rsatish</string>
     <string name="PasscodeShowInSettingsAbout">Yashirgandan keyin siz **FAQAT** ushbu sahifani havola orqali ochishingiz mumkin:</string>
     <string name="PasscodeSet">Parol o\'rnatish</string>
     <string name="PasscodeEdit">Parolni almashtirish</string>
@@ -269,7 +268,7 @@
     <string name="NavigationAnimationBezier">Klassik</string>
     <string name="NavigationAnimationSpring">Tabiiy</string>
     <string name="CloudConfig">Bulut Sozlamalari</string>
-    <string name="CloudConfigDesc">Neko sozlamalarini Telegram bulutga saqlash.</string>
+    <string name="CloudConfigDesc">100gram sozlamalarini Telegram bulutga saqlash.</string>
     <string name="CloudConfigSyncDateNever">hech qachon</string>
     <string name="CloudConfigSyncShort">Sinxronlash</string>
     <string name="CloudConfigRestoreShort">Tiklash</string>

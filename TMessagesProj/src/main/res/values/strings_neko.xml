@@ -2,7 +2,7 @@
 <resources>
     <string name="Nekogram" translatable="false">100gram</string>
     <string name="NekogramBeta" translatable="false">100gram Beta</string>
-    <string name="NekoSettings">Neko Settings</string>
+    <string name="NekoSettings">Advanced settings</string>
     <string name="PreferIPv6">Prefer connecting through IPv6</string>
     <string name="MessageMenu">Message menu</string>
     <string name="HidePhone">Hide my phone number</string>
@@ -187,14 +187,14 @@
     <string name="TabletMode">Tablet mode</string>
     <string name="TabletModeAuto">Auto</string>
     <string name="DeleteAllFromSelfDone">All your messages are deleted</string>
-    <string name="UnknownNekoSettingsOption">There is no such Neko Settings option.</string>
+    <string name="UnknownNekoSettingsOption">There is no such option in Advanced settings.</string>
     <string name="ProviderYouDaoTranslate">YouDao Translator</string>
     <string name="ProviderBaiduTranslate">Baidu Translate</string>
     <string name="ProviderSogouTranslate">Sogou Translate</string>
     <string name="Translated">translated</string>
     <string name="PasscodeNeeded">You have to enable passcode lock first</string>
     <string name="PasscodeNeko">Passcode</string>
-    <string name="PasscodeShowInSettings">Show in Neko Settings</string>
+    <string name="PasscodeShowInSettings">Show in Advanced settings</string>
     <string name="PasscodeShowInSettingsAbout">After hiding, you can **ONLY** open this page by link:</string>
     <string name="PasscodeSet">Set passcode</string>
     <string name="PasscodeEdit">Change passcode</string>
@@ -276,7 +276,7 @@
     <string name="NavigationAnimationBezier">Classic</string>
     <string name="NavigationAnimationSpring">Natural</string>
     <string name="CloudConfig">Cloud Settings</string>
-    <string name="CloudConfigDesc">Save your Neko Settings to Telegram cloud.</string>
+    <string name="CloudConfigDesc">Save your Advanced settings to Telegram cloud.</string>
     <string name="CloudConfigLastSyncDate">Last sync: %1$s</string>
     <string name="CloudConfigCloudDate">Cloud: %1$s</string>
     <string name="CloudConfigSyncDateNever">never</string>
@@ -286,7 +286,7 @@
     <string name="CloudConfigRestoreShort">Restore</string>
     <string name="CloudConfigSyncing">Syncing...</string>
     <string name="CloudConfigAutoSync">Auto Sync</string>
-    <string name="CloudConfigAutoSyncDesc">Sync after modifying Neko Settings.</string>
+    <string name="CloudConfigAutoSyncDesc">Sync after modifying Advanced settings.</string>
     <string name="CloudConfigSyncFailed">Failed to sync settings to cloud.</string>
     <string name="CloudConfigRestoreFailed">Failed to restore settings from cloud.</string>
     <string name="ReducedColors">Reduce colors</string>

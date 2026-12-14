@@ -154,7 +154,7 @@ Telegram-алиасы `NoxIcon … MaterialIcon`, которые осталис�
 | Спринт | Содержание | Статус |
 |---|---|---|
 | **1. Чистая сборка** | форк, ребрендинг, accountType, ARM-only, CI + релиз APK, иконки, отключение апдейтера/аналитики Nekogram | ✅ в v1.0.0 |
-| **2. Приватность и защита** | Ghost Mode (онлайн/typing/read/stories, whitelist, read-on-reply) ✅; App Lock + биометрия ✅; Duress PIN (скрытие чатов) ✅; Streamer/FLAG_SECURE ✅; Anti-Recall: хук `processUpdateArray` + пометка в `ChatMessageCell` + история правок ✅; маскировка номера/имён в Streamer Mode ⏳ | частично |
+| **2. Приватность и защита** | Ghost Mode (онлайн/typing/read/stories, whitelist, read-on-reply) ✅; App Lock + биометрия ✅; Duress PIN (скрытие чатов) ✅; Streamer/FLAG_SECURE ✅; Anti-Recall: хук `processUpdateArray` (фильтр своих/ботов, остальное удаляется через `TelegramBridge.recallMessages`) + пометка в `ChatMessageCell` + журнал + история правок ✅; маскировка номера/имён в Streamer Mode ⏳ | частично |
 | **3. Уникальные фичи** | Трезвый режим (расписание, звонки, квиз) ✅; Тост ✅; Заморозка + авто-возврат ✅; Шот: движок ✅, long-press на «Отправить» ⏳; контекстные меню вместо `..команд` ⏳ | частично |
 | **4. UI и релиз** | темы как встроенные (`Theme.java`) вместо `.attheme` ⏳; Material You / шрифты (из Nekogram) ⏳; прокси на аккаунт ⏳; хуки-скрипты (exteraGram-style plugin API поверх `HundredGramHooks`) ⏳; Decoy-профиль (отдельный аккаунт) ⏳; F-Droid-совместимая сборка без GMS (Forkgram) ⏳ | план |
 

@@ -183,14 +183,14 @@
     <string name="TabletMode">Tablet modu</string>
     <string name="TabletModeAuto">Otomatik</string>
     <string name="DeleteAllFromSelfDone">Tüm mesajlarınız silindi</string>
-    <string name="UnknownNekoSettingsOption">Böyle bir Neko Ayarlar seçeneği yok.</string>
+    <string name="UnknownNekoSettingsOption">Böyle bir 100gram Ayarlar seçeneği yok.</string>
     <string name="ProviderYouDaoTranslate">YouDao Çeviri</string>
     <string name="ProviderBaiduTranslate">Baidu Çeviri</string>
     <string name="ProviderSogouTranslate">Sogou Çeviri</string>
     <string name="Translated">çevrildi</string>
     <string name="PasscodeNeeded">Önce uygulama kilidini etkinleştirmelisiniz</string>
     <string name="PasscodeNeko">Parola</string>
-    <string name="PasscodeShowInSettings">Neko Ayarlarında Göster</string>
+    <string name="PasscodeShowInSettings">100gram Ayarlarında Göster</string>
     <string name="PasscodeShowInSettingsAbout">Gizledikten sonra, bu sayfayı **YALNIZCA** bağlantıyla açabilirsiniz:</string>
     <string name="PasscodeSet">Parola ayarla</string>
     <string name="PasscodeEdit">Parolayı değiştir</string>
@@ -272,7 +272,7 @@
     <string name="NavigationAnimationBezier">Klasik</string>
     <string name="NavigationAnimationSpring">Doğal</string>
     <string name="CloudConfig">Bulut Ayarları</string>
-    <string name="CloudConfigDesc">Neko Ayarlarınızı Telegram bulutuna kaydedin.</string>
+    <string name="CloudConfigDesc">100gram Ayarlarınızı Telegram bulutuna kaydedin.</string>
     <string name="CloudConfigSyncDateNever">asla</string>
     <string name="CloudConfigSyncShort">Senkronize et</string>
     <string name="CloudConfigRestoreShort">Geri Yükle</string>

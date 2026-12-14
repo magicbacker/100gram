@@ -29,6 +29,9 @@ object HundredGramConfig {
     // --- Anti-Recall ---
     var antiRecall by BoolPref("anti_recall", true)
     var keepEditHistory by BoolPref("keep_edit_history", true)
+    /** Apply deletions of my own messages (other devices) and of bot messages as usual. */
+    var antiRecallSkipOwn by BoolPref("anti_recall_skip_own", true)
+    var antiRecallSkipBots by BoolPref("anti_recall_skip_bots", true)
 
     /**
      * View-once / timed photos, videos, voice and round messages behave like normal media

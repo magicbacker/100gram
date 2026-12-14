@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="NekoSettings">Neko баптауы</string>
     <string name="PreferIPv6">IPv6 арқылы қосылу</string>
     <string name="MessageMenu">Хабарлама мәзірі</string>
     <string name="HidePhone">Телефон нөмірімді жасыру</string>
@@ -164,7 +163,7 @@
     <string name="SaveToDownloadCount_few">%1$d файлды жүктеулерге сақтау</string>
     <string name="SaveToDownloadCount_many">%1$d файлды жүктеулерге сақтау</string>
     <string name="SaveToDownloadCount_other">%1$d файлды жүктеулерге сақтау</string>
-    <string name="CloudConfigDesc">Neko параметрлерін Telegram бұлтына сақтаңыз.</string>
+    <string name="CloudConfigDesc">100gram параметрлерін Telegram бұлтына сақтаңыз.</string>
     <string name="CloudConfigSyncDateNever">ешқашан</string>
     <string name="CloudConfigSyncShort">Синхрондау</string>
     <string name="CloudConfigRestoreShort">Қалпына келтіру</string>

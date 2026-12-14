@@ -33,6 +33,17 @@
     <string name="HgEditHistory">Хранить историю правок</string>
     <string name="HgAntiRecallInfo">Удалённые собеседником сообщения остаются в чате с пометкой «удалено»</string>
     <string name="HgEditHistoryInfo">Прежние версии отредактированных сообщений сохраняются</string>
+    <string name="HgAntiRecallSkipOwn">Удалять мои сообщения</string>
+    <string name="HgAntiRecallSkipOwnInfo">Если вы удалили своё сообщение с другого устройства, оно исчезнет и здесь</string>
+    <string name="HgAntiRecallSkipBots">Удалять сообщения ботов</string>
+    <string name="HgRecalledJournal">Удалённые сообщения</string>
+    <string name="HgRecalledEmpty">Здесь пока пусто.\n\nСюда попадают сообщения, которые собеседник или админы удалили, пока включён **Anti-Recall**.</string>
+    <string name="HgRecalledCount">Сохранено сообщений: %1$d</string>
+    <string name="HgRecalledLimit">Показаны последние %1$d.</string>
+    <string name="HgRecalledClear">Очистить журнал</string>
+    <string name="HgRecalledClearInfo">Сохранённые копии удалённых сообщений и отметки «удалено» будут стёрты. Сообщения, которые ещё лежат в кэше чата, пропадут, когда Telegram перезагрузит чат.</string>
+    <string name="HgRecalledOtherAccount">Сообщение сохранено в другом аккаунте. Переключитесь на него, чтобы открыть чат.</string>
+    <string name="HgRecalledMedia">Медиа</string>
     <string name="HgAntiRecallAbout">Хранится только на этом устройстве, в зашифрованном виде. Сообщения, которые вы удаляете сами на этом устройстве, удаляются как обычно. Историю правок можно открыть долгим нажатием на сообщение.</string>
     <string name="HgEditHistoryTitle">История правок</string>
     <string name="HgEditHistoryVersion">Версия %1$d · до %2$s</string>

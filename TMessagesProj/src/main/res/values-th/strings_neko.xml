@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="NekoSettings">การตั้งค่า Neko</string>
     <string name="PreferIPv6">ขอเชื่อมต่อผ่าน IPv6</string>
     <string name="MessageMenu">เมนูข้อความ</string>
     <string name="HidePhone">ซ่อนหมายเลขโทรศัพท์ของฉัน</string>
@@ -183,14 +182,14 @@
     <string name="TabletMode">โหมดแท็บเล็ต</string>
     <string name="TabletModeAuto">อัตโนมัติ</string>
     <string name="DeleteAllFromSelfDone">ข้อความทั้งหมดของคุณถูกลบออกแล้ว</string>
-    <string name="UnknownNekoSettingsOption">ไม่มีตัวเลือกการตั้งค่า Neko ดังกล่าว</string>
+    <string name="UnknownNekoSettingsOption">ไม่มีตัวเลือกการตั้งค่า 100gram ดังกล่าว</string>
     <string name="ProviderYouDaoTranslate">YouDao Translator</string>
     <string name="ProviderBaiduTranslate">Baidu Translate</string>
     <string name="ProviderSogouTranslate">Sogou Translate</string>
     <string name="Translated">แปลแล้ว</string>
     <string name="PasscodeNeeded">คุณจะต้องเปิดใช้งานการล็อครหัสผ่านก่อน</string>
     <string name="PasscodeNeko">รหัสผ่าน</string>
-    <string name="PasscodeShowInSettings">แสดงในการตั้งค่า Neko</string>
+    <string name="PasscodeShowInSettings">แสดงในการตั้งค่า 100gram</string>
     <string name="PasscodeShowInSettingsAbout">หลังจากซ่อนแล้ว คุณสามารถ **เปิดหน้านี้ได้** โดยใช้ลิงก์เท่านั้น:</string>
     <string name="PasscodeSet">ตั้งรหัสผ่าน</string>
     <string name="PasscodeEdit">เปลี่ยนรหัสผ่าน</string>
@@ -270,7 +269,7 @@
     <string name="NavigationAnimationBezier">คลาสสิก</string>
     <string name="NavigationAnimationSpring">เป็นธรรมชาติ</string>
     <string name="CloudConfig">การตั้งค่าคลาวด์</string>
-    <string name="CloudConfigDesc">บันทึกการตั้งค่า Neko ของคุณไปยังคลาวด์ Telegram</string>
+    <string name="CloudConfigDesc">บันทึกการตั้งค่า 100gram ของคุณไปยังคลาวด์ Telegram</string>
     <string name="CloudConfigSyncDateNever">ไม่เคย</string>
     <string name="CloudConfigSyncShort">ซิงค์</string>
     <string name="CloudConfigRestoreShort">คืนค่า</string>

@@ -274,7 +274,7 @@
     <string name="NavigationAnimationBezier">عَتِيق</string>
     <string name="NavigationAnimationSpring">طبيعي</string>
     <string name="CloudConfig">إعدادات السحابة</string>
-    <string name="CloudConfigDesc">احفظ إعدادات Neko الخاصة بك في سحابة Telegram.</string>
+    <string name="CloudConfigDesc">احفظ إعدادات 100gram الخاصة بك في سحابة Telegram.</string>
     <string name="CloudConfigSyncDateNever">أبداً</string>
     <string name="CloudConfigSyncShort">مزامنة</string>
     <string name="CloudConfigRestoreShort">استعادة</string>

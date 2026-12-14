@@ -49,6 +49,15 @@ class DeletedMessageDao(private val db: HundredGramDatabase) {
     fun purgeOlderThan(timestampMs: Long): Int =
         db.writableDatabase.delete("deleted_messages", "deleted_at < ?", arrayOf(timestampMs.toString()))
 
+    /** Newest deletions first, for the journal. */
+    fun recent(limit: Int = 300): List<DeletedMessage> =
+        db.readableDatabase.rawQuery(
+            "SELECT * FROM deleted_messages ORDER BY deleted_at DESC, id DESC LIMIT ?",
+            arrayOf(limit.toString())
+        ).mapAll(::map)
+
+    fun clear(): Int = db.writableDatabase.delete("deleted_messages", null, null)
+
     private fun map(c: Cursor) = DeletedMessage(
         id = c.long("id"), account = c.int("account"), dialogId = c.long("dialog_id"),
         messageId = c.int("message_id"), senderId = c.long("sender_id"), date = c.int("date"),

@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="NekoSettings">Neko বিশদ</string>
     <string name="PreferIPv6">IPv6 এর মাধ্যমে ছন্দের কানেকশন</string>
     <string name="MessageMenu">মেসেজ মেন্যু</string>
     <string name="HidePhone">আমার ফোন নাম্বার লুকিয়ে রাখুন</string>

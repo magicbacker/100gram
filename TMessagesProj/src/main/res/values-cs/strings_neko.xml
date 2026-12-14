@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="NekoSettings">Nastavení Neko</string>
     <string name="PreferIPv6">Preferovat připojení přes IPv6</string>
     <string name="MessageMenu">Menu zpráv</string>
     <string name="HidePhone">Skrýt mé telefonní číslo</string>
@@ -139,8 +138,7 @@
     <string name="OfficialSite">Oficiální web stránky</string>
     <string name="MutualContact">Vzájemný kontakt</string>
     <string name="MutualContactDescription">Tento kontakt je vzájemný.</string>
-    <string name="InviteTextNeko">TextPozvánkyNeko</string>
-    <string name="ShareNekogram">PodílNekoGram...</string>
+    <string name="ShareNekogram">Sdílet 100gram...</string>
     <string name="NekogramVersion">Verze100gram</string>
     <string name="UpdateInstalling">InstalaceAktualizace</string>
     <string name="UpdateInstallingNotification">UpozorněníNaInstalaciAktualizace</string>
@@ -180,14 +178,14 @@
     <string name="TabletMode">Režim tabletu</string>
     <string name="TabletModeAuto">Automaticky</string>
     <string name="DeleteAllFromSelfDone">Všechny vaše zprávy jsou smazány</string>
-    <string name="UnknownNekoSettingsOption">Taková možnost nastavení Neko neexistuje.</string>
+    <string name="UnknownNekoSettingsOption">Taková možnost nastavení 100gram neexistuje.</string>
     <string name="ProviderYouDaoTranslate">Překladač YouDao</string>
     <string name="ProviderBaiduTranslate">Překladač Baidu</string>
     <string name="ProviderSogouTranslate">Překladač Sogou</string>
     <string name="Translated">přeloženo</string>
     <string name="PasscodeNeeded">Nejprve musíte zapnout blokování kódem</string>
     <string name="PasscodeNeko">Kód</string>
-    <string name="PasscodeShowInSettings">Zobrazit v nastavení Neko</string>
+    <string name="PasscodeShowInSettings">Zobrazit v nastavení 100gram</string>
     <string name="PasscodeShowInSettingsAbout">Po skrytí můžete **POUZE** otevřít tuto stránku odkazem:</string>
     <string name="PasscodeSet">Nastavit kód</string>
     <string name="PasscodeEdit">Změnit kód</string>

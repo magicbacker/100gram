@@ -40,16 +40,27 @@ object AntiRecall {
         }
     }
 
-    /** Server deletions for [peerKey]: mark them, keep a copy, refresh the open chat. */
+    /**
+     * Server deletions for [peerKey]. Kept ones get the mark and an encrypted copy; my own
+     * messages (usually deleted from my other device) and bot messages (bots delete and resend
+     * status messages all the time) are deleted for real unless the filters are switched off.
+     */
     fun onRecalled(account: Int, peerKey: Long, messageIds: List<Int>) {
         if (messageIds.isEmpty()) return
-        messageIds.forEach { recalled.add(recalledKey(account, peerKey, it)) }
-        TelegramBridge.snapshotMessages(account, peerKey, messageIds) { snapshots ->
-            if (snapshots.isEmpty()) return@snapshotMessages
+        val skipOwn = HundredGramConfig.antiRecallSkipOwn
+        val skipBots = HundredGramConfig.antiRecallSkipBots
+        TelegramBridge.recallMessages(
+            account, peerKey, messageIds,
+            keep = { out, fromBot -> !(skipOwn && out) && !(skipBots && fromBot) },
+        ) { snapshots ->
+            // before the chat re-binds the messages, so the mark is there on the first draw;
+            // a deletion the server sends twice is stored once
+            val fresh = snapshots.filter { recalled.add(recalledKey(account, peerKey, it.messageId)) }
+            if (fresh.isEmpty()) return@recallMessages
             io.execute {
                 val db = HundredGramDatabase.instanceOrNull ?: return@execute
                 val now = System.currentTimeMillis()
-                snapshots.forEach {
+                fresh.forEach {
                     db.deletedMessages.insert(
                         DeletedMessage(0, account, it.dialogId, it.messageId, it.senderId, it.date, now, it.text, it.mediaType, peerKey)
                     )
@@ -84,6 +95,19 @@ object AntiRecall {
     /** Oldest first. Reads the 100gram database; call off the UI thread when possible. */
     fun editHistory(account: Int, dialogId: Long, messageId: Int): List<MessageEdit> =
         HundredGramDatabase.instanceOrNull?.messageEdits?.history(account, dialogId, messageId) ?: emptyList()
+
+    /** Journal of kept deletions, newest first. Reads the database: call on [runIo]. */
+    fun journal(limit: Int): List<DeletedMessage> =
+        HundredGramDatabase.instanceOrNull?.deletedMessages?.recent(limit) ?: emptyList()
+
+    /**
+     * Drops the saved copies and the "deleted" marks. The messages themselves stay in the chat
+     * cache until Telegram reloads that chat. Reads the database: call on [runIo].
+     */
+    fun clearJournal() {
+        HundredGramDatabase.instanceOrNull?.deletedMessages?.clear()
+        recalled.clear()
+    }
 
     fun runIo(block: Runnable) = io.execute(block)
 }

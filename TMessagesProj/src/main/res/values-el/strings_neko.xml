@@ -183,14 +183,14 @@
     <string name="TabletMode">Λειτουργία tablet</string>
     <string name="TabletModeAuto">Αυτόματα</string>
     <string name="DeleteAllFromSelfDone">Όλα τα μηνύματά σας έχουν διαγραφεί</string>
-    <string name="UnknownNekoSettingsOption">Δεν υπάρχει τέτοια επιλογή Ρυθμίσεων Neko.</string>
+    <string name="UnknownNekoSettingsOption">Δεν υπάρχει τέτοια επιλογή Ρυθμίσεων 100gram.</string>
     <string name="ProviderYouDaoTranslate">YouDao</string>
     <string name="ProviderBaiduTranslate">Baidu</string>
     <string name="ProviderSogouTranslate">Sogou</string>
     <string name="Translated">μεταφράστηκε</string>
     <string name="PasscodeNeeded">Πρώτα ενεργοποιήστε το κλείδωμα με κωδικό</string>
     <string name="PasscodeNeko">Κωδικός</string>
-    <string name="PasscodeShowInSettings">Εμφάνιση στις ρυθμίσεις Neko</string>
+    <string name="PasscodeShowInSettings">Εμφάνιση στις ρυθμίσεις 100gram</string>
     <string name="PasscodeShowInSettingsAbout">Μετά την απόκρυψη, μπορείτε να ανοίξετε αυτή τη σελίδα **ΜΟΝΟ** μέσω συνδέσμου:</string>
     <string name="PasscodeSet">Ορισμός κωδικού</string>
     <string name="PasscodeEdit">Αλλαγή κωδικού</string>
@@ -272,7 +272,7 @@
     <string name="NavigationAnimationBezier">Κλασική</string>
     <string name="NavigationAnimationSpring">Φυσική</string>
     <string name="CloudConfig">Ρυθμίσεις Cloud</string>
-    <string name="CloudConfigDesc">Αποθήκευση ρυθμίσεων Neko στο Telegram cloud.</string>
+    <string name="CloudConfigDesc">Αποθήκευση ρυθμίσεων 100gram στο Telegram cloud.</string>
     <string name="CloudConfigSyncDateNever">ποτέ</string>
     <string name="CloudConfigSyncShort">Συγχρονισμός</string>
     <string name="CloudConfigRestoreShort">Επαναφορά</string>

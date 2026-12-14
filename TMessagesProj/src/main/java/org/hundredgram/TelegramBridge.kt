@@ -74,16 +74,24 @@ internal object TelegramBridge {
     )
 
     /**
-     * Reads messages that the server just deleted (they are still in Telegram's database because
-     * Anti-Recall skipped the deletion), hands back plain snapshots and re-binds them in an open
-     * chat so the "deleted" mark appears at once. Runs on Telegram's storage queue.
+     * Server deletions that Anti-Recall intercepted. On Telegram's storage queue every stored
+     * message is either kept ([keep] returns true: snapshot + re-bind with the "deleted" mark)
+     * or deleted for real exactly as Telegram would have done (own messages, bots, unknown ids).
      */
-    fun snapshotMessages(account: Int, peerKey: Long, ids: List<Int>, done: (List<MessageSnapshot>) -> Unit) {
+    fun recallMessages(
+        account: Int,
+        peerKey: Long,
+        ids: List<Int>,
+        keep: (out: Boolean, fromBot: Boolean) -> Boolean,
+        kept: (List<MessageSnapshot>) -> Unit,
+    ) {
         if (account < 0 || account >= UserConfig.MAX_ACCOUNT_COUNT || ids.isEmpty()) return
         val storage = MessagesStorage.getInstance(account)
+        val controller = MessagesController.getInstance(account)
         storage.storageQueue.postRunnable {
-            val out = ArrayList<MessageSnapshot>()
+            val snapshots = ArrayList<MessageSnapshot>()
             val refresh = HashMap<Long, ArrayList<MessageObject>>()
+            val keptIds = HashSet<Int>()
             val inList = ids.joinToString(",")
             val sql = if (peerKey != 0L) {
                 "SELECT uid, data FROM messages_v2 WHERE uid = $peerKey AND mid IN ($inList)"
@@ -101,12 +109,13 @@ internal object TelegramBridge {
                     if (message == null) continue
                     // private chats and basic groups share one id space per account; channels don't
                     if (peerKey == 0L && (message.peer_id?.channel_id ?: 0L) != 0L) continue
+                    val fromId = MessageObject.getFromChatId(message)
+                    val fromBot = fromId > 0 && controller.getUser(fromId)?.bot == true
+                    if (!keep(message.out, fromBot)) continue
                     message.dialog_id = uid
-                    out.add(
-                        MessageSnapshot(
-                            uid, message.id, MessageObject.getFromChatId(message), message.date,
-                            message.message, message.media?.javaClass?.simpleName
-                        )
+                    keptIds.add(message.id)
+                    snapshots.add(
+                        MessageSnapshot(uid, message.id, fromId, message.date, message.message, message.media?.javaClass?.simpleName)
                     )
                     refresh.getOrPut(uid) { ArrayList() }.add(MessageObject(account, message, true, true))
                 }
@@ -115,13 +124,36 @@ internal object TelegramBridge {
             } finally {
                 cursor?.dispose()
             }
-            done(out)
-            if (refresh.isNotEmpty()) {
-                AndroidUtilities.runOnUIThread {
-                    val center = NotificationCenter.getInstance(account)
-                    for ((dialogId, objects) in refresh) {
-                        center.postNotificationName(NotificationCenter.replaceMessagesObjects, dialogId, objects)
+            kept(snapshots)
+
+            val apply = ArrayList<Int>()
+            ids.forEach { if (it !in keptIds) apply.add(it) }
+            if (apply.isNotEmpty()) {
+                try {
+                    val dialogIds = storage.markMessagesAsDeleted(peerKey, apply, false, true, 0, 0)
+                    storage.updateDialogsWithDeletedMessages(peerKey, -peerKey, apply, dialogIds)
+                } catch (t: Throwable) {
+                    FileLog.e(t)
+                }
+            }
+            AndroidUtilities.runOnUIThread {
+                val center = NotificationCenter.getInstance(account)
+                for ((dialogId, objects) in refresh) {
+                    center.postNotificationName(NotificationCenter.replaceMessagesObjects, dialogId, objects)
+                }
+                if (apply.isNotEmpty()) {
+                    center.postNotificationName(NotificationCenter.messagesDeleted, apply, -peerKey, false)
+                    // as MessagesController does: dialog previews must not show these any more
+                    if (peerKey == 0L) {
+                        apply.forEach { controller.dialogMessagesByIds.get(it)?.deleted = true }
+                    } else {
+                        controller.dialogMessage.get(peerKey)?.forEach { obj ->
+                            if (obj != null && obj.id in apply) obj.deleted = true
+                        }
                     }
+                    val deleted = androidx.collection.LongSparseArray<ArrayList<Int>>()
+                    deleted.put(peerKey, apply)
+                    NotificationsController.getInstance(account).removeDeletedMessagesFromNotifications(deleted, false)
                 }
             }
         }

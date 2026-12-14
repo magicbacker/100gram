@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="NekoSettings">Configurações Neko</string>
     <string name="PreferIPv6">Conectar  de preferência no IPv6</string>
     <string name="MessageMenu">Menu de mensagens</string>
     <string name="HidePhone">Ocultar meu número de telefone</string>
@@ -183,14 +182,14 @@
     <string name="TabletMode">Modo Tablet</string>
     <string name="TabletModeAuto">Auto</string>
     <string name="DeleteAllFromSelfDone">Todas as suas mensagens são apagadas</string>
-    <string name="UnknownNekoSettingsOption">Não existe essa opção de Configurações Neko.</string>
+    <string name="UnknownNekoSettingsOption">Não existe essa opção de Configurações 100gram.</string>
     <string name="ProviderYouDaoTranslate">Tradutor YouDao</string>
     <string name="ProviderBaiduTranslate">Tradutor Baidu</string>
     <string name="ProviderSogouTranslate">Tradutor Sogou</string>
     <string name="Translated">traduzido</string>
     <string name="PasscodeNeeded">Tem de activar primeiro o bloqueio do código de acesso</string>
     <string name="PasscodeNeko">Código de acesso</string>
-    <string name="PasscodeShowInSettings">Mostrar nas Configurações Neko</string>
+    <string name="PasscodeShowInSettings">Mostrar nas Configurações 100gram</string>
     <string name="PasscodeShowInSettingsAbout">Depois de se esconder, pode **SOMENTE** abrir esta página por link:</string>
     <string name="PasscodeSet">Definir senha</string>
     <string name="PasscodeEdit">Alterar senha</string>
@@ -270,7 +269,7 @@
     <string name="NavigationAnimationBezier">Clássica</string>
     <string name="NavigationAnimationSpring">Natural</string>
     <string name="CloudConfig">Configurações da Nuvem</string>
-    <string name="CloudConfigDesc">Salve suas configurações do Neko na nuvem do Telegram.</string>
+    <string name="CloudConfigDesc">Salve suas configurações do 100gram na nuvem do Telegram.</string>
     <string name="CloudConfigSyncDateNever">nunca</string>
     <string name="CloudConfigSyncShort">Sincronizar</string>
     <string name="CloudConfigRestoreShort">Restaurar</string>

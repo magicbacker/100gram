@@ -33,6 +33,17 @@
     <string name="HgEditHistory">Keep edit history</string>
     <string name="HgAntiRecallInfo">Messages deleted by others stay in the chat marked “deleted”</string>
     <string name="HgEditHistoryInfo">Earlier versions of edited messages are kept</string>
+    <string name="HgAntiRecallSkipOwn">Apply deletions of my messages</string>
+    <string name="HgAntiRecallSkipOwnInfo">When you delete your own message from another device, it disappears here too</string>
+    <string name="HgAntiRecallSkipBots">Apply deletions of bot messages</string>
+    <string name="HgRecalledJournal">Deleted messages</string>
+    <string name="HgRecalledEmpty">Nothing here yet.\n\nMessages deleted by the other side or by admins while **Anti-Recall** is on will be listed here.</string>
+    <string name="HgRecalledCount">Kept messages: %1$d</string>
+    <string name="HgRecalledLimit">Showing the latest %1$d.</string>
+    <string name="HgRecalledClear">Clear journal</string>
+    <string name="HgRecalledClearInfo">Saved copies of deleted messages and the “deleted” marks will be removed. Messages that are still in the chat cache disappear after Telegram reloads the chat.</string>
+    <string name="HgRecalledOtherAccount">This message was saved on another account. Switch to it to open the chat.</string>
+    <string name="HgRecalledMedia">Media</string>
     <string name="HgAntiRecallAbout">Stored only on this device, encrypted. Messages you delete yourself on this device are removed as usual. Long-press a message to see its edit history.</string>
     <string name="HgEditHistoryTitle">Edit history</string>
     <string name="HgEditHistoryVersion">Version %1$d · until %2$s</string>

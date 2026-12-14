@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="NekoSettings">Pengaturan Neko</string>
     <string name="PreferIPv6">Lebih suka terhubung melalui IPv6</string>
     <string name="MessageMenu">Menu pesan</string>
     <string name="HidePhone">Sembunyikan nomor telepon saya</string>
@@ -183,14 +182,14 @@
     <string name="TabletMode">Mode tablet</string>
     <string name="TabletModeAuto">Otomatis</string>
     <string name="DeleteAllFromSelfDone">Semua pesan Anda telah dihapus</string>
-    <string name="UnknownNekoSettingsOption">There is no such Neko Settings option.</string>
+    <string name="UnknownNekoSettingsOption">There is no such 100gram Settings option.</string>
     <string name="ProviderYouDaoTranslate">Penerjemah YouDao</string>
     <string name="ProviderBaiduTranslate">Penerjemah Baidu</string>
     <string name="ProviderSogouTranslate">Penerjemah Sogou</string>
     <string name="Translated">diterjemahkan</string>
     <string name="PasscodeNeeded">Anda harus mengaktifkan sandi terlebih dahulu</string>
     <string name="PasscodeNeko">Sandi</string>
-    <string name="PasscodeShowInSettings">Tampilkan di Pengaturan Neko</string>
+    <string name="PasscodeShowInSettings">Tampilkan di Pengaturan 100gram</string>
     <string name="PasscodeShowInSettingsAbout">Setelah disembunyikan, Anda dapat **HANYA** membuka halaman ini dengan tautan:</string>
     <string name="PasscodeSet">Atur sandi</string>
     <string name="PasscodeEdit">Ganti sandi</string>
@@ -272,7 +271,7 @@
     <string name="NavigationAnimationBezier">Klasik</string>
     <string name="NavigationAnimationSpring">Natural</string>
     <string name="CloudConfig">Pengaturan cloud</string>
-    <string name="CloudConfigDesc">Simpan pengaturan Neko Anda ke Telegram cloud.</string>
+    <string name="CloudConfigDesc">Simpan pengaturan 100gram Anda ke Telegram cloud.</string>
     <string name="CloudConfigSyncDateNever">tidak pernah</string>
     <string name="CloudConfigSyncShort">Sinkronisasi</string>
     <string name="CloudConfigRestoreShort">Pulihkan</string>

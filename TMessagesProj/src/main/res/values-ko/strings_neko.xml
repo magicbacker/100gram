@@ -178,7 +178,7 @@
     <string name="TabletMode">태블릿 모드</string>
     <string name="TabletModeAuto">자동</string>
     <string name="DeleteAllFromSelfDone">모든 메세지가 삭제 되었습니다</string>
-    <string name="UnknownNekoSettingsOption">그러한 Neko 설정 옵션이 없습니다.</string>
+    <string name="UnknownNekoSettingsOption">그러한 100gram 설정 옵션이 없습니다.</string>
     <string name="ProviderYouDaoTranslate">유다오 번역</string>
     <string name="ProviderBaiduTranslate">바이두 번역</string>
     <string name="ProviderSogouTranslate">소고우 번역</string>

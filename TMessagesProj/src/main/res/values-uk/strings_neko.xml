@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="NekoSettings">Налаштування Neko</string>
+    <string name="NekoSettings">Розширені налаштування</string>
     <string name="PreferIPv6">Надавати перевагу підключенню через IPv6</string>
     <string name="MessageMenu">Меню повідомлення</string>
     <string name="HidePhone">Приховати мій номер телефону</string>
@@ -183,14 +183,14 @@
     <string name="TabletMode">Режим планшету</string>
     <string name="TabletModeAuto">Авто</string>
     <string name="DeleteAllFromSelfDone">Видалити свої повідомлення</string>
-    <string name="UnknownNekoSettingsOption">Немає такої опції Налаштування Neko.</string>
+    <string name="UnknownNekoSettingsOption">Немає такої опції Налаштування 100gram.</string>
     <string name="ProviderYouDaoTranslate">YouDao Перекладач</string>
     <string name="ProviderBaiduTranslate">Baidu Перекласти</string>
     <string name="ProviderSogouTranslate">Sogou Перекласти</string>
     <string name="Translated">перекладено</string>
     <string name="PasscodeNeeded">Спочатку потрібно ввімкнути блокування паролем</string>
     <string name="PasscodeNeko">Пароль</string>
-    <string name="PasscodeShowInSettings">Показати в налаштуваннях Neko</string>
+    <string name="PasscodeShowInSettings">Показати в налаштуваннях 100gram</string>
     <string name="PasscodeShowInSettingsAbout">Після приховування, ви можете відкрити **ЛИШЕ** цю сторінку за посиланням:</string>
     <string name="PasscodeSet">Встановити пароль</string>
     <string name="PasscodeEdit">Змінити пароль</string>
@@ -272,7 +272,7 @@
     <string name="NavigationAnimationBezier">Класична</string>
     <string name="NavigationAnimationSpring">Природна</string>
     <string name="CloudConfig">Налаштування хмарного сховища</string>
-    <string name="CloudConfigDesc">Зберігайте ваші налаштування Neko у хмарному сховищі Telegram.</string>
+    <string name="CloudConfigDesc">Зберігайте ваші налаштування 100gram у хмарному сховищі Telegram.</string>
     <string name="CloudConfigLastSyncDate">Остання синхронізація: %1$s</string>
     <string name="CloudConfigCloudDate">Хмара: %1$s</string>
     <string name="CloudConfigSyncDateNever">ніколи</string>
@@ -282,7 +282,7 @@
     <string name="CloudConfigRestoreShort">Відновити</string>
     <string name="CloudConfigSyncing">Виконується синхронізація...</string>
     <string name="CloudConfigAutoSync">Автоматична синхронізація</string>
-    <string name="CloudConfigAutoSyncDesc">Синхронізувати після зміни налаштувань Neko.</string>
+    <string name="CloudConfigAutoSyncDesc">Синхронізувати після зміни налаштувань 100gram.</string>
     <string name="CloudConfigSyncFailed">Не вдалося зберегти налаштування до хмарного сховища.</string>
     <string name="CloudConfigRestoreFailed">Не вдалося відновити налаштування з хмарного сховища.</string>
     <string name="ReducedColors">Приглушити кольори</string>

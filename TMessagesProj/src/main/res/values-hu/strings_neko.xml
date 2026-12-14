@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="NekoSettings">Neko Beállítások</string>
     <string name="PreferIPv6">IPv6-on keresztül történő csatlakozás előnyben részesítése</string>
     <string name="MessageMenu">Üzenet menü</string>
     <string name="HidePhone">Saját telefonszám elrejtése</string>
@@ -183,14 +182,14 @@
     <string name="TabletMode">Tablet üzemmód</string>
     <string name="TabletModeAuto">Automata</string>
     <string name="DeleteAllFromSelfDone">Az összes üzenete törlődik</string>
-    <string name="UnknownNekoSettingsOption">Nincs ilyen Neko Beállítások opció.</string>
+    <string name="UnknownNekoSettingsOption">Nincs ilyen 100gram Beállítások opció.</string>
     <string name="ProviderYouDaoTranslate">YouDao Fordító</string>
     <string name="ProviderBaiduTranslate">Baidu Fordító</string>
     <string name="ProviderSogouTranslate">Sogou Fordító</string>
     <string name="Translated">lefordítva</string>
     <string name="PasscodeNeeded">Először engedélyeznie kell a jelszó zárolást</string>
     <string name="PasscodeNeko">Jelszó</string>
-    <string name="PasscodeShowInSettings">Megjelenítés a Neko beállításaiban</string>
+    <string name="PasscodeShowInSettings">Megjelenítés a 100gram beállításaiban</string>
     <string name="PasscodeShowInSettingsAbout">Az elrejtés után **KIZÁRÓLAG** a linkre kattintva nyithatja meg az oldalt:</string>
     <string name="PasscodeSet">Jelszó beállítása</string>
     <string name="PasscodeEdit">Jelszó módosítása</string>
@@ -269,7 +268,7 @@
     <string name="NavigationAnimationBezier">Klasszikus</string>
     <string name="NavigationAnimationSpring">Természetes</string>
     <string name="CloudConfig">Felhő beállítások</string>
-    <string name="CloudConfigDesc">A Neko beállítások elmentése a Telegram felhőbe.</string>
+    <string name="CloudConfigDesc">A 100gram beállítások elmentése a Telegram felhőbe.</string>
     <string name="CloudConfigSyncDateNever">soha</string>
     <string name="CloudConfigSyncShort">Szinkronizálás</string>
     <string name="CloudConfigRestoreShort">Visszaállítás</string>

@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="NekoSettings">Neko Agordoj</string>
     <string name="PreferIPv6">Estas prefere konektado tra IPV6</string>
     <string name="MessageMenu">Mesaĝa menuo</string>
     <string name="HidePhone">Kaŝi mian telefonnumeron</string>

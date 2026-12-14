@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="NekoSettings">Cài đặt Neko</string>
     <string name="PreferIPv6">Ưu tiên kết nối qua IPv6</string>
     <string name="MessageMenu">Menu tin nhắn</string>
     <string name="HidePhone">Ẩn số điện thoại của tôi</string>
@@ -183,14 +182,14 @@
     <string name="TabletMode">Chế độ máy tính bảng</string>
     <string name="TabletModeAuto">Tự động</string>
     <string name="DeleteAllFromSelfDone">Đã xoá toàn bộ tin nhắn</string>
-    <string name="UnknownNekoSettingsOption">Không có tùy chọn Cài đặt Neko như vậy.</string>
+    <string name="UnknownNekoSettingsOption">Không có tùy chọn Cài đặt 100gram như vậy.</string>
     <string name="ProviderYouDaoTranslate">Trình dịch YouDao</string>
     <string name="ProviderBaiduTranslate">Baidu Dịch</string>
     <string name="ProviderSogouTranslate">Sogou Dịch</string>
     <string name="Translated">đã dịch</string>
     <string name="PasscodeNeeded">Bạn phải bật khóa mật mã trước tiên</string>
     <string name="PasscodeNeko">Mật mã</string>
-    <string name="PasscodeShowInSettings">Hiện trong Cài đặt Neko</string>
+    <string name="PasscodeShowInSettings">Hiện trong Cài đặt 100gram</string>
     <string name="PasscodeShowInSettingsAbout">Sau khi ẩn, bạn có thể **chỉ** mở trang này bằng liên kết:</string>
     <string name="PasscodeSet">Thiết lập mật mã</string>
     <string name="PasscodeEdit">Đổi mật mã</string>
@@ -272,7 +271,7 @@
     <string name="NavigationAnimationBezier">Cổ điển</string>
     <string name="NavigationAnimationSpring">Tự nhiên</string>
     <string name="CloudConfig">Cài đặt đám mây</string>
-    <string name="CloudConfigDesc">Lưu Cài đặt Neko của bạn vào đám mây Telegram.</string>
+    <string name="CloudConfigDesc">Lưu Cài đặt 100gram của bạn vào đám mây Telegram.</string>
     <string name="CloudConfigSyncDateNever">không bao giờ</string>
     <string name="CloudConfigSyncShort">Đồng bộ</string>
     <string name="CloudConfigRestoreShort">Khôi phục</string>
