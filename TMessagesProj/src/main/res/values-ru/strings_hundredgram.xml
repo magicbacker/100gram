@@ -39,6 +39,8 @@
     <string name="HgEditHistoryCurrent">Сейчас</string>
     <string name="HgEditHistoryEmpty">(без текста)</string>
     <string name="HgRecalledMark">удалено</string>
+    <string name="HgKeepViewOnce">Сохранять одноразовые медиа</string>
+    <string name="HgKeepViewOnceInfo">Фото, видео, голосовые и кружки «на один просмотр» открываются как обычные, не удаляются и их можно сохранить</string>
 
     <!-- Protection -->
     <string name="HgProtection">Защита</string>

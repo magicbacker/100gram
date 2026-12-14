@@ -39,6 +39,8 @@
     <string name="HgEditHistoryCurrent">Now</string>
     <string name="HgEditHistoryEmpty">(no text)</string>
     <string name="HgRecalledMark">deleted</string>
+    <string name="HgKeepViewOnce">Keep view-once media</string>
+    <string name="HgKeepViewOnceInfo">“View once” photos, videos, voice and round messages open like normal ones, are not deleted and can be saved</string>
 
     <!-- Protection -->
     <string name="HgProtection">Protection</string>

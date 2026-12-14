@@ -95,6 +95,7 @@ UI пишется на Java поверх компонентов Telegram (`Unive
 | `MessagesController` | `processUpdateArray`: перед применением удалений | `deletedMessages = HundredGramHooks.interceptDeletedMessages(currentAccount, deletedMessages);` (Anti-Recall) |
 | `MessagesController` | `processUpdateArray`: `TL_updateEditMessage`/`TL_updateEditChannelMessage` | `HundredGramHooks.onMessageEdited(...)` — старый текст читается из БД Telegram до записи нового |
 | `ChatMessageCell` | `measureTime` | `HundredGramHooks.recalledMark(...)` — «удалено» перед временем |
+| `MessageObject`, `FileLoader` | `isSecretMedia`, `needDrawBluredPreview`, `isVoiceOnce`/`isRoundOnce`, `getPathToMessage` (только обычные чаты) | `HundredGramHooks.keepViewOnce()` — одноразовые медиа как обычные |
 | `ChatActivity` | меню сообщения + `processSelectedOption` | `OPTION_HG_EDIT_HISTORY` → `EditHistoryAlert.show(...)` |
 | `ChatActivityEnterView` | `sendMessageInternal` → `send` до очистки поля | `if (HundredGramHooks.shouldBlockComposerSend(dialog_id, text)) return;` — текст не теряется |
 | `VoIPHelper` | `startCall(User, …, confirmed)` | `if (user != null && HundredGramHooks.shouldBlockCall(user.id)) return;` |

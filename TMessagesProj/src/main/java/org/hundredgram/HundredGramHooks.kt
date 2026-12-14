@@ -80,6 +80,17 @@ object HundredGramHooks {
         }
     }
 
+    /**
+     * MessageObject.isSecretMedia / needDrawBluredPreview / isVoiceOnce / isRoundOnce and
+     * FileLoader.getPathToMessage (regular chats only): view-once media is kept like normal media.
+     */
+    @JvmStatic
+    fun keepViewOnce(): Boolean = try {
+        HundredGramConfig.keepViewOnce
+    } catch (t: Throwable) {
+        false
+    }
+
     /** ChatActivity message menu: show "Edit history". */
     @JvmStatic
     fun hasEditHistory(account: Int, dialogId: Long, messageId: Int): Boolean =

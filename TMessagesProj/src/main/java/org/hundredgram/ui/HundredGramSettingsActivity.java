@@ -101,6 +101,7 @@ public class HundredGramSettingsActivity extends BaseNekoSettingsActivity {
     private final int ghostAddChatRow = rowId++;
     private final int antiRecallRow = rowId++;
     private final int editHistoryRow = rowId++;
+    private final int viewOnceRow = rowId++;
     // protection
     private final int appLockRow = rowId++;
     private final int pinRow = rowId++;
@@ -312,6 +313,7 @@ public class HundredGramSettingsActivity extends BaseNekoSettingsActivity {
         items.add(UItem.asHeader("Anti-Recall"));
         items.add(UItem.asCheck(antiRecallRow, LocaleController.getString(R.string.HgAntiRecall), LocaleController.getString(R.string.HgAntiRecallInfo)).setChecked(cfg().getAntiRecall()));
         items.add(UItem.asCheck(editHistoryRow, LocaleController.getString(R.string.HgEditHistory), LocaleController.getString(R.string.HgEditHistoryInfo)).setChecked(cfg().getKeepEditHistory()));
+        items.add(UItem.asCheck(viewOnceRow, LocaleController.getString(R.string.HgKeepViewOnce), LocaleController.getString(R.string.HgKeepViewOnceInfo)).setChecked(cfg().getKeepViewOnce()));
         items.add(UItem.asShadow(LocaleController.getString(R.string.HgAntiRecallAbout)));
     }
 
@@ -491,6 +493,9 @@ public class HundredGramSettingsActivity extends BaseNekoSettingsActivity {
             refresh();
         } else if (id == antiRecallRow) {
             cfg().setAntiRecall(!cfg().getAntiRecall());
+            refresh();
+        } else if (id == viewOnceRow) {
+            cfg().setKeepViewOnce(!cfg().getKeepViewOnce());
             refresh();
         } else if (id == editHistoryRow) {
             cfg().setKeepEditHistory(!cfg().getKeepEditHistory());

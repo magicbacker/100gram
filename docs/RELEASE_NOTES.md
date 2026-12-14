@@ -1,8 +1,12 @@
-## 🥃 100gram v1.1.0
+## 🥃 100gram v1.1.1
 
 **100gram** — Android-клиент Telegram на базе [Nekogram](https://github.com/Nekogram/Nekogram) (Nekogram 13.4.6 / Telegram 7421).
 
 **Автор: Tool Exe** · лицензия GPL v2 · основано на Nekogram и Telegram for Android ([NOTICE](https://github.com/magicbacker/100gram/blob/main/NOTICE.md)).
+
+### ✨ Изменения в 1.1.1
+- **📸 Одноразовые медиа (как в AyuGram)**: фото, видео, голосовые и кружки «на один просмотр» открываются как обычные, не удаляются после просмотра и сохраняются в галерею (Настройки 100gram → Ghost Mode). Секретные чаты не затрагиваются.
+- Автопроверка обновлений повторяется при следующем запуске, если проверка не удалась (нет сети).
 
 ### ✨ Изменения в 1.1.0
 - **Новая база: Nekogram 13.4.6 (Telegram 13.4.6, сборка 7421)** — всё новое из Telegram 13.3–13.4 и исправления Nekogram.

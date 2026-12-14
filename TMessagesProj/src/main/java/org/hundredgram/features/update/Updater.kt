@@ -42,14 +42,20 @@ object Updater {
     fun maybeAutoCheck() {
         if (!HundredGramConfig.updateAutoCheck) return
         val now = System.currentTimeMillis()
-        if (now - HundredGramConfig.updateLastCheck < AUTO_INTERVAL_MS) return
-        HundredGramConfig.updateLastCheck = now
+        if (autoInFlight || now - HundredGramConfig.updateLastCheck < AUTO_INTERVAL_MS) return
+        autoInFlight = true
         check { result ->
+            autoInFlight = false
+            // offline / rate-limited: try again on the next start instead of in 24 h
+            if (result !is Result.Failed) HundredGramConfig.updateLastCheck = System.currentTimeMillis()
             if (result is Result.Available && result.release.version != HundredGramConfig.updateSkippedVersion) {
                 org.hundredgram.ui.UpdateAlert.show(result.release)
             }
         }
     }
+
+    @Volatile
+    private var autoInFlight = false
 
     /** Fetches the latest release off the UI thread; [done] runs on the UI thread. */
     fun check(done: (Result) -> Unit) {

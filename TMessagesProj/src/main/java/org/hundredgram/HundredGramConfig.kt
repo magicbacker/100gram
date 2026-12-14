@@ -30,6 +30,19 @@ object HundredGramConfig {
     var antiRecall by BoolPref("anti_recall", true)
     var keepEditHistory by BoolPref("keep_edit_history", true)
 
+    /**
+     * View-once / timed photos, videos, voice and round messages behave like normal media
+     * (AyuGram-style). Checked while messages are drawn, so the value is cached in memory.
+     */
+    @Volatile
+    private var keepViewOnceCache: Boolean? = null
+    var keepViewOnce: Boolean
+        get() = keepViewOnceCache ?: prefs?.getBoolean("keep_view_once", true)?.also { keepViewOnceCache = it } ?: false
+        set(value) {
+            keepViewOnceCache = value
+            prefs?.edit()?.putBoolean("keep_view_once", value)?.apply()
+        }
+
     // --- Device protection (Novagram-style) ---
     var streamerMode by BoolPref("streamer_mode", false)
     var secureScreen by BoolPref("secure_screen", false)
