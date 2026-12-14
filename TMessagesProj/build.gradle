@@ -215,5 +215,8 @@ android {
         }
     }
 
+    // 100gram: unit tests run against the release variant, which CI compiles anyway
+    testBuildType 'release'
+
     namespace 'org.telegram.messenger'
 }
