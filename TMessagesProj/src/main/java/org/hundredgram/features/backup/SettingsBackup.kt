@@ -1,6 +1,5 @@
 package org.hundredgram.features.backup
 
-import org.hundredgram.HundredGram
 import org.hundredgram.HundredGramConfig
 import org.hundredgram.db.HundredGramDatabase
 import org.hundredgram.db.Snippet
@@ -46,7 +45,7 @@ object SettingsBackup {
         return JSONObject()
             .put("format", FORMAT)
             .put("version", VERSION)
-            .put("app", HundredGram.currentVersion)
+            .put("app", org.hundredgram.features.update.Updater.currentVersion)
             .put("prefs", prefs)
             .put("snippets", snippets)
             .toString(2)
