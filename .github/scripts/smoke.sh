@@ -21,4 +21,11 @@ if [ -f smoke/mapping.txt ] && [ -n "$RT" ]; then
   echo "=== RETRACED CRASH"; "$RT" smoke/mapping.txt smoke/crash.txt > smoke/crash-retraced.txt 2>&1; head -150 smoke/crash-retraced.txt
 fi
 echo "=== FIREBASE"; grep -E "FirebaseApp|Firebase-Installations|FirebaseMessaging|FCM|API key not valid" smoke/logcat.txt | head -20
-exit 0
+
+# verdict: the app must be alive and must not have crashed
+status=0
+if grep -q "NOT RUNNING" smoke/pid.txt; then echo "::error::100gram is not running after launch"; status=1; fi
+if grep -q "Process: $PKG" smoke/crash.txt || grep -A2 "FATAL EXCEPTION" smoke/logcat.txt | grep -q "Process: $PKG"; then
+  echo "::error::100gram crashed (see smoke-logs artifact)"; status=1
+fi
+exit $status

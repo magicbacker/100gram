@@ -95,6 +95,8 @@ UI пишется на Java поверх компонентов Telegram (`Unive
 | `MessagesController` | `processUpdateArray`: перед применением удалений | `deletedMessages = HundredGramHooks.interceptDeletedMessages(currentAccount, deletedMessages);` (Anti-Recall) |
 | `MessagesController` | `processUpdateArray`: `TL_updateEditMessage`/`TL_updateEditChannelMessage` | `HundredGramHooks.onMessageEdited(...)` — старый текст читается из БД Telegram до записи нового |
 | `ChatMessageCell` | `measureTime` | `HundredGramHooks.recalledMark(...)` — «удалено» перед временем |
+| `MessagesStorage` | `overwriteChannel`, `clearLocalDatabase`: `DELETE FROM messages_v2` | `+ HundredGramHooks.keepRecalledSql(currentAccount, did)` — сохранённые Anti-Recall сообщения переживают сброс чата |
+| `MessageFilterHelper` (Nekogram) | `shouldBlockMessage` | `HundredGramHooks.isFilteredText(out, text)` — фильтры сообщений сворачивают совпадения, как у заблокированных |
 | `MessageObject`, `FileLoader` | `isSecretMedia`, `needDrawBluredPreview`, `isVoiceOnce`/`isRoundOnce`, `getPathToMessage` (только обычные чаты) | `HundredGramHooks.keepViewOnce()` — одноразовые медиа как обычные |
 | `ChatActivity` | меню сообщения + `processSelectedOption` | `OPTION_HG_EDIT_HISTORY` → `EditHistoryAlert.show(...)` |
 | `ChatActivityEnterView` | `sendMessageInternal` → `send` до очистки поля | `if (HundredGramHooks.shouldBlockComposerSend(dialog_id, text)) return;` — текст не теряется |

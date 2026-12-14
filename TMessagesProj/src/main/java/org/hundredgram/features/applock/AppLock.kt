@@ -87,11 +87,17 @@ object AppLock {
     fun registerFailure(now: Long = System.currentTimeMillis()): Long {
         val failures = HundredGramConfig.pinFailures + 1
         HundredGramConfig.pinFailures = failures
-        if (failures < FREE_ATTEMPTS) return 0L
-        val step = (failures - FREE_ATTEMPTS).coerceAtMost(7)
-        val lockout = (FIRST_LOCKOUT_MS shl step).coerceAtMost(MAX_LOCKOUT_MS)
+        val lockout = lockoutFor(failures)
+        if (lockout == 0L) return 0L
         HundredGramConfig.pinLockoutUntil = now + lockout
         return lockout
+    }
+
+    /** Pause after [failures] wrong PINs in a row: none for the first 4, then 30 s doubling up to 1 h. */
+    fun lockoutFor(failures: Int): Long {
+        if (failures < FREE_ATTEMPTS) return 0L
+        val step = (failures - FREE_ATTEMPTS).coerceAtMost(7)
+        return (FIRST_LOCKOUT_MS shl step).coerceAtMost(MAX_LOCKOUT_MS)
     }
 
     /** Wrong PINs left before the next lockout. */

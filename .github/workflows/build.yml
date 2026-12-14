@@ -113,6 +113,9 @@ jobs:
             bash Tools/100gram/placeholder-google-services.sh > TMessagesProj_App/google-services.json
           fi
 
+      - name: Unit tests (100gram)
+        run: ./gradlew :TMessagesProj:testReleaseUnitTest --tests 'org.hundredgram.*' --stacktrace
+
       - name: Build release APKs (arm64-v8a, armeabi-v7a, universal)
         run: ./gradlew :TMessagesProj_App:assembleRelease --stacktrace
 
